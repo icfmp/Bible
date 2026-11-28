@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bible\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 18:38+0000\n"
+"POT-Creation-Date: 2026-11-28 18:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -641,6 +641,7 @@ msgstr ""
 #: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
 #: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
 #: packaging/io.github.icfmp.Bible.metainfo.xml:4
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
 msgid "Bible"
 msgstr ""
 
@@ -2768,7 +2769,7 @@ msgstr ""
 msgid "Download: {size} MB. Local index: about 275 MB; additional temporary update space is required."
 msgstr ""
 
-#: bible/ui.py:158
+#: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
 msgid "Study"
 msgstr ""
 
@@ -2866,6 +2867,10 @@ msgstr ""
 
 #: packaging/io.github.icfmp.Bible.metainfo.xml:12
 msgid "No complete Bible translation is bundled. Available editions and their download conditions depend on their providers. No Bible account is required for ordinary reading and local annotations."
+msgstr ""
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Scripture"
 msgstr ""
 
 #: packaging/io.github.icfmp.Bible.metainfo.xml:25

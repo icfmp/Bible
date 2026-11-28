@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from io import BytesIO
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -17,6 +18,12 @@ APP_ID = "io.github.icfmp.Bible"
 PO = Path("po")
 TEMPLATE = PO / "bible.pot"
 METADATA = {"desktop": "applications", "metainfo.xml": "metainfo"}
+ITS_DATA = Path("packaging/gettext")
+
+
+def _metainfo_env() -> dict[str, str]:
+    """Use the same AppStream extraction rules with both the CI runner and GNOME SDK."""
+    return dict(os.environ, GETTEXTDATADIR=str(ITS_DATA.resolve()))
 
 
 def extract(destination: Path) -> None:
@@ -44,7 +51,11 @@ def extract(destination: Path) -> None:
         check=True,
     )
     for extension in METADATA:
-        subprocess.run([*options, "--join-existing", f"packaging/{APP_ID}.{extension}"], check=True)
+        subprocess.run(
+            [*options, "--join-existing", f"packaging/{APP_ID}.{extension}"],
+            env=_metainfo_env() if extension == "metainfo.xml" else None,
+            check=True,
+        )
 
 
 def active_catalogues() -> list[Path]:
@@ -80,7 +91,11 @@ def check() -> None:
     with TemporaryDirectory() as tmp:
         current = Path(tmp) / TEMPLATE.name
         extract(current)
-        if message_ids(current) != message_ids(TEMPLATE):
+        extracted, stored = message_ids(current), message_ids(TEMPLATE)
+        if extracted != stored:
+            for label, entries in (("Added", extracted - stored), ("Removed", stored - extracted)):
+                for entry in sorted(entries, key=repr):
+                    print(f"{label}: {entry!r}")
             raise SystemExit("Message sources changed. Run python3 -m tools.localization update.")
     for catalogue in [*active_catalogues(), *sorted((PO / "drafts").glob("*.po"))]:
         subprocess.run(["msgfmt", "--check", "-o", "/dev/null", catalogue], check=True)
@@ -101,6 +116,7 @@ def build(locale_dir: Path, share: Path | None = None) -> None:
         mode = "--desktop" if extension == "desktop" else "--xml"
         subprocess.run(
             ["msgfmt", mode, f"--template=packaging/{filename}", "-d", PO, "-o", output],
+            env=_metainfo_env() if extension == "metainfo.xml" else None,
             check=True,
         )
 

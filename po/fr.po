@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bible 0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 18:38+0000\n"
-"PO-Revision-Date: 2026-11-28 18:39+0000\n"
+"POT-Creation-Date: 2026-11-28 18:42+0000\n"
+"PO-Revision-Date: 2026-11-28 18:42+0000\n"
 "Last-Translator: Bible contributors\n"
 "Language: fr\n"
 "Language-Team: French\n"
@@ -638,6 +638,7 @@ msgstr "Raccourcis clavier"
 #: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
 #: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
 #: packaging/io.github.icfmp.Bible.metainfo.xml:4
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
 msgid "Bible"
 msgstr "Bible"
 
@@ -2765,7 +2766,7 @@ msgstr "Étude des mots grecs et hébreux"
 msgid "Download: {size} MB. Local index: about 275 MB; additional temporary update space is required."
 msgstr "Téléchargement : {size} Mo. Index local : environ 275 Mo ; espace temporaire supplémentaire nécessaire pour les mises à jour."
 
-#: bible/ui.py:158
+#: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
 msgid "Study"
 msgstr "Étude"
 
@@ -2864,6 +2865,10 @@ msgstr "Comparez les traductions côte à côte, explorez les renvois et les mot
 #: packaging/io.github.icfmp.Bible.metainfo.xml:12
 msgid "No complete Bible translation is bundled. Available editions and their download conditions depend on their providers. No Bible account is required for ordinary reading and local annotations."
 msgstr "Aucune traduction biblique complète n’est préinstallée. Les éditions disponibles et les conditions de téléchargement dépendent de leurs fournisseurs. Aucun compte Bible n’est nécessaire pour la lecture courante et les annotations locales."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Scripture"
+msgstr "Écritures"
 
 #: packaging/io.github.icfmp.Bible.metainfo.xml:25
 msgid "Reading and parallel study in the native application"
