@@ -10,6 +10,10 @@ import os
 from pathlib import Path
 import re
 import unicodedata
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from babel import Locale
 
 
 def _application_language() -> str | None:
@@ -106,15 +110,26 @@ def trc(context: str, message: str) -> str:
     return _catalogue(LANGUAGE).pgettext(context, message)
 
 
-def number(value: int | float) -> str:
-    """Format a UI quantity in the effective locale without changing a source reference."""
-    from babel.core import UnknownLocaleError
-    from babel.numbers import format_decimal
+@lru_cache(maxsize=16)
+def formatting_locale(language: str) -> Locale:
+    """Use CLDR for the locale or its language when the region is unrecognized."""
+    from babel import Locale, UnknownLocaleError
 
     try:
-        return format_decimal(value, locale=LANGUAGE)
+        return Locale.parse(language) if "_" in language else Locale(language)
     except (ValueError, UnknownLocaleError):
-        return format_decimal(value, locale="en")
+        base = language.split("_", 1)[0]
+        try:
+            return Locale(base)
+        except (ValueError, UnknownLocaleError):
+            return Locale("en")
+
+
+def number(value: int | float) -> str:
+    """Format a UI quantity in the effective locale without changing a source reference."""
+    from babel.numbers import format_decimal
+
+    return format_decimal(value, locale=formatting_locale(LANGUAGE))
 
 
 def collation_key(text: str) -> str:

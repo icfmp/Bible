@@ -18,6 +18,11 @@ class CatalogueTests(unittest.TestCase):
         with patch.dict(os.environ, {"LANGUAGE": "zz", "LC_ALL": "C.UTF-8"}, clear=True):
             self.assertEqual(i18n.system_language(), "en")
 
+    def test_unrecognized_region_uses_the_primary_language_for_formatting(self):
+        with patch.object(i18n, "LANGUAGE", "fr_XX"):
+            self.assertEqual(i18n.tr("Study"), "Étude")
+            self.assertEqual(i18n.number(1234.5), "1 234,5")
+
     def test_saved_interface_choice_does_not_read_or_rewrite_library_filter(self):
         values = '{"version":1,"ui_language":"en","library_language":"de"}'
         with TemporaryDirectory() as tmp, patch.dict(os.environ, {"XDG_DATA_HOME": tmp}):

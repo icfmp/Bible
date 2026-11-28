@@ -12,7 +12,7 @@ import re
 from babel import Locale, UnknownLocaleError
 from babel.core import get_global
 from babel.localedata import locale_identifiers
-from .i18n import LANGUAGE, tr as tr, collation_key
+from .i18n import LANGUAGE, tr as tr, collation_key, formatting_locale
 
 
 def language_order(
@@ -84,15 +84,6 @@ def iso_translation(interface: str) -> gettext.NullTranslations:
     return gettext.NullTranslations()
 
 
-@lru_cache(maxsize=16)
-def _interface_locale(interface: str) -> Locale:
-    """Cache the CLDR display locale across the Library's language inventory."""
-    try:
-        return Locale.parse(interface) if "_" in interface else Locale(interface)
-    except (ValueError, UnknownLocaleError):
-        return Locale("en")
-
-
 @lru_cache(maxsize=4096)
 def language_info(code: object, interface: str | None = None) -> tuple[str, str]:
     """Return localized and available native names while preserving unknown source codes explicitly.
@@ -101,7 +92,7 @@ def language_info(code: object, interface: str | None = None) -> tuple[str, str]
     provider code for resource identity and catalogue requests.
     """
     interface = (interface or LANGUAGE).replace("-", "_").split(".", 1)[0]
-    locale = _interface_locale(interface)
+    locale = formatting_locale(interface)
     if not isinstance(code, str) or not re.fullmatch(
         r"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*", code
     ):

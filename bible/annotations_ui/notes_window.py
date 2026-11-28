@@ -8,7 +8,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk, Gdk, Pango, Gio, GObject, GLib
 
-from ..i18n import N_, LANGUAGE, number, tr, trc, trn
+from ..i18n import N_, LANGUAGE, formatting_locale, number, tr, trc, trn
 from ..markdown import render
 from ..notes import clean_labels, parts, passage_order
 from ..highlights import COLORS
@@ -1027,21 +1027,22 @@ class NoteItem(GObject.Object):
         self.note = note
 
 
-def readable_date(value):
+def readable_date(value: str) -> tuple[str, str]:
     """Format a stored timestamp for display, retaining unparseable input as text."""
     from datetime import datetime, timedelta
     from babel.dates import format_date, format_datetime
 
     local = datetime.fromisoformat(value).astimezone()
     today = datetime.now().astimezone().date()
+    locale = formatting_locale(LANGUAGE)
     label = (
         tr("Today")
         if local.date() == today
         else tr("Yesterday")
         if local.date() == today - timedelta(days=1)
-        else format_date(local.date(), format="long", locale=LANGUAGE)
+        else format_date(local.date(), format="long", locale=locale)
     )
-    exact = format_datetime(local, format="long", locale=LANGUAGE)
+    exact = format_datetime(local, format="long", locale=locale)
     return label, exact
 
 
