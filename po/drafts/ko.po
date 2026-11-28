@@ -15,28 +15,88 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: bible/annotations_ui/annotation_card.py:132 bible/passage_actions.py:263
-#: bible/passage_actions.py:272 bible/passage_actions.py:274
-#: bible/passage_actions.py:589 bible/reading/reading_tab.py:227
-msgid "Highlight"
-msgstr "강조"
+#: bible/annotations_ui/annotation_card.py:35
+#: bible/annotations_ui/passage_notes.py:539
+msgid "Original translation unavailable."
+msgstr "처음 사용한 번역본을 이용할 수 없습니다."
+
+#: bible/annotations_ui/annotation_card.py:71
+#: bible/annotations_ui/notes_window.py:1766
+msgid "This highlight changed elsewhere. Reopen it before editing."
+msgstr "이 강조 표시가 다른 곳에서 변경되었습니다. 편집하려면 다시 여세요."
+
+#: bible/annotations_ui/annotation_card.py:77
+#: bible/annotations_ui/passage_notes.py:682 bible/reading/reading_tab.py:228
+msgid "Remove highlight"
+msgstr "강조 표시 제거"
+
+#: bible/annotations_ui/annotation_card.py:86
+msgid "Remove this highlight?"
+msgstr "이 강조 표시를 제거할까요?"
+
+#: bible/annotations_ui/annotation_card.py:87
+msgid "The related notes are kept."
+msgstr "연결된 메모는 유지됩니다."
 
 #: bible/annotations_ui/annotation_card.py:132
 #: bible/annotations_ui/annotation_card.py:281
 msgid "Open note"
 msgstr "메모 열기"
 
+#: bible/annotations_ui/annotation_card.py:132 bible/passage_actions.py:263
+#: bible/passage_actions.py:272 bible/passage_actions.py:274
+#: bible/passage_actions.py:589 bible/reading/reading_tab.py:227
+msgid "Highlight"
+msgstr "강조"
+
+#: bible/annotations_ui/annotation_card.py:147
+#: bible/annotations_ui/annotation_card.py:152
+#: bible/annotations_ui/highlight_ui.py:143
+#: bible/annotations_ui/notes_window.py:1229
+msgid "Highlight actions"
+msgstr "강조 표시 작업"
+
+#: bible/annotations_ui/annotation_card.py:174
+#, python-brace-format
+msgid "+{count} passages"
+msgstr "다른 구절 {count}개 더 보기"
+
+#: bible/annotations_ui/annotation_card.py:262
+msgid "Empty note"
+msgstr "빈 메모"
+
 #: bible/annotations_ui/highlight_ui.py:132
 #: bible/annotations_ui/highlight_ui.py:142
 msgid "Highlights"
 msgstr "강조 표시"
 
-#: bible/annotations_ui/highlight_ui.py:269
-#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
-#: bible/catalogue/catalogue_window.py:835
-#: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
-msgid "Open"
-msgstr "열기"
+#: bible/annotations_ui/highlight_ui.py:162
+#: bible/annotations_ui/highlight_ui.py:165
+msgid "Search highlighted passages"
+msgstr "강조한 구절 검색"
+
+#: bible/annotations_ui/highlight_ui.py:225
+#: bible/annotations_ui/notes_window.py:1547
+msgid "Highlights unavailable. The original file is preserved."
+msgstr "강조 표시를 이용할 수 없습니다. 원본 파일을 보존했습니다."
+
+#: bible/annotations_ui/highlight_ui.py:230
+msgid "No highlights yet."
+msgstr "아직 강조 표시가 없습니다."
+
+#: bible/annotations_ui/highlight_ui.py:259
+msgid "No installed translation can open this highlight. The highlight is retained."
+msgstr "이 구절을 열 수 있는 번역본이 설치되어 있지 않습니다. 강조 표시는 유지됩니다."
+
+#: bible/annotations_ui/highlight_ui.py:264
+#: bible/annotations_ui/notes_window.py:1925
+msgid "Back up highlights"
+msgstr "강조 표시 백업"
+
+#: bible/annotations_ui/highlight_ui.py:264
+#: bible/annotations_ui/notes_window.py:1925
+msgid "Restore highlights"
+msgstr "강조 표시 복원"
 
 #: bible/annotations_ui/highlight_ui.py:269
 #: bible/annotations_ui/notes_window.py:221
@@ -45,6 +105,13 @@ msgstr "열기"
 #: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
 msgid "Save"
 msgstr "저장"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+#: bible/catalogue/catalogue_window.py:835
+#: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
+msgid "Open"
+msgstr "열기"
 
 #: bible/annotations_ui/highlight_ui.py:270
 #: bible/annotations_ui/notes_window.py:870
@@ -56,14 +123,46 @@ msgstr "저장"
 msgid "Cancel"
 msgstr "취소"
 
+#: bible/annotations_ui/highlight_ui.py:284
+#: bible/annotations_ui/notes_window.py:886
+#: bible/annotations_ui/notes_window.py:1943 bible/application_surfaces.py:342
+msgid "Choose a local file."
+msgstr "기기에 있는 파일을 선택하세요."
+
 #: bible/annotations_ui/highlight_ui.py:291
 #: bible/annotations_ui/notes_window.py:1950
 msgid "Done"
 msgstr "완료"
 
+#: bible/annotations_ui/highlight_ui.py:298
+#: bible/annotations_ui/notes_window.py:1957
+msgid "Restore highlights?"
+msgstr "강조 표시를 복원할까요?"
+
+#: bible/annotations_ui/highlight_ui.py:300
+#: bible/annotations_ui/notes_window.py:1959
+msgid "Merge the backup with existing highlights. Notes and translations are unchanged."
+msgstr "백업을 기존 강조 표시와 합칩니다. 메모와 번역본은 유지됩니다."
+
+#: bible/annotations_ui/note_editing.py:150
+msgid "Ctrl+click or Ctrl+Enter to preview a Bible reference."
+msgstr "성경 참조를 미리 보려면 Ctrl을 누른 채 클릭하거나 Ctrl+Enter를 누르세요."
+
+#: bible/annotations_ui/note_links.py:26 bible/annotations_ui/note_links.py:31
+msgid "Enter a passage such as John 3:16–18."
+msgstr "John 3:16–18과 같은 구절을 입력하세요."
+
+#: bible/annotations_ui/note_links.py:36
+msgid "Unknown Bible book."
+msgstr "알 수 없는 성경 책입니다."
+
 #: bible/annotations_ui/note_links.py:56
 msgid "Linked passages"
 msgstr "연결된 구절"
+
+#: bible/annotations_ui/note_links.py:62
+msgid "Show linked passages"
+msgstr "연결된 구절 보이기"
 
 #: bible/annotations_ui/note_links.py:71 bible/annotations_ui/note_links.py:103
 #: bible/annotations_ui/notes_window.py:61
@@ -73,6 +172,46 @@ msgstr "추가"
 #: bible/annotations_ui/note_links.py:73 bible/annotations_ui/note_links.py:77
 msgid "Add a linked passage"
 msgstr "성경 구절 연결"
+
+#: bible/annotations_ui/note_links.py:88
+msgid "John 3:16–18"
+msgstr "John 3:16–18"
+
+#: bible/annotations_ui/note_links.py:89
+msgid "Linked passage"
+msgstr "연결된 구절"
+
+#: bible/annotations_ui/note_links.py:94
+msgid "Numbering follows the original passage. Availability is checked when opening."
+msgstr "처음 연결한 구절의 번호 체계를 사용합니다. 열 때 구절을 이용할 수 있는지 확인합니다."
+
+#: bible/annotations_ui/note_links.py:106
+msgid "Suggested passages"
+msgstr "추천 구절"
+
+#: bible/annotations_ui/note_links.py:295
+msgid "Bible excerpt unavailable."
+msgstr "성경 발췌문을 이용할 수 없습니다."
+
+#: bible/annotations_ui/note_links.py:319
+msgid "Unlink passage"
+msgstr "구절 연결 해제"
+
+#: bible/annotations_ui/note_links.py:350
+msgid "This passage is already linked."
+msgstr "이미 연결된 구절입니다."
+
+#: bible/annotations_ui/note_links.py:353
+msgid "Too many linked passages"
+msgstr "연결된 구절이 너무 많습니다"
+
+#: bible/annotations_ui/note_preview.py:68
+msgid "Safe preview"
+msgstr "안전한 미리 보기"
+
+#: bible/annotations_ui/note_preview.py:112
+msgid "Bible references: Tab to choose, Enter to preview."
+msgstr "성경 참조: Tab으로 선택하고 Enter로 미리 봅니다."
 
 #: bible/annotations_ui/notes_window.py:53
 #: bible/annotations_ui/notes_window.py:57
@@ -84,6 +223,10 @@ msgstr "라벨 추가"
 #: bible/annotations_ui/notes_window.py:54
 msgid "Labels"
 msgstr "라벨"
+
+#: bible/annotations_ui/notes_window.py:140
+msgid "Remove label"
+msgstr "라벨 제거"
 
 #: bible/annotations_ui/notes_window.py:177
 msgid "Edit note"
@@ -98,6 +241,15 @@ msgstr "새 메모"
 #: bible/annotations_ui/notes_window.py:1231
 msgid "Open in Bible"
 msgstr "성경에서 열기"
+
+#: bible/annotations_ui/notes_window.py:265
+#: bible/annotations_ui/notes_window.py:1627
+msgid "Excerpt"
+msgstr "발췌문"
+
+#: bible/annotations_ui/notes_window.py:330
+msgid "My note"
+msgstr "내 메모"
 
 #: bible/annotations_ui/notes_window.py:337
 msgid "Bold"
@@ -124,19 +276,59 @@ msgstr "메모 내용"
 msgid "Delete note…"
 msgstr "메모 삭제…"
 
+#: bible/annotations_ui/notes_window.py:464
+msgid "Original translation unavailable. Your note is kept."
+msgstr "처음 사용한 번역본을 이용할 수 없습니다. 메모는 유지됩니다."
+
+#: bible/annotations_ui/notes_window.py:552
+msgid "Saving…"
+msgstr "저장 중…"
+
 #: bible/annotations_ui/notes_window.py:561
 #: bible/annotations_ui/notes_window.py:613
 #: bible/annotations_ui/notes_window.py:618
 msgid "Note saved."
 msgstr "메모를 저장했습니다."
 
+#: bible/annotations_ui/notes_window.py:566
+msgid "Press Enter to add the label before saving."
+msgstr "저장하기 전에 Enter를 눌러 라벨을 추가하세요."
+
+#: bible/annotations_ui/notes_window.py:569
+msgid "Press Enter to add the passage before saving."
+msgstr "저장하기 전에 Enter를 눌러 구절을 추가하세요."
+
+#: bible/annotations_ui/notes_window.py:597
+msgid "Write some text before saving the note."
+msgstr "메모를 저장하기 전에 내용을 입력하세요."
+
+#: bible/annotations_ui/notes_window.py:629
+msgid "Unable to save this note. Your draft is kept."
+msgstr "메모를 저장하지 못했습니다. 초안은 유지됩니다."
+
+#: bible/annotations_ui/notes_window.py:643
+msgid "Delete this note permanently?"
+msgstr "이 메모를 영구적으로 삭제할까요?"
+
+#: bible/annotations_ui/notes_window.py:644
+msgid "This removes the note, its labels and all linked passages."
+msgstr "메모와 라벨, 연결된 구절이 모두 삭제됩니다."
+
 #: bible/annotations_ui/notes_window.py:681
 msgid "Unsaved changes"
 msgstr "저장하지 않은 변경 사항"
 
+#: bible/annotations_ui/notes_window.py:681
+msgid "Save this note before leaving?"
+msgstr "나가기 전에 이 메모를 저장할까요?"
+
 #: bible/annotations_ui/notes_window.py:683
 msgid "Keep editing"
 msgstr "계속 편집"
+
+#: bible/annotations_ui/notes_window.py:684
+msgid "Discard"
+msgstr "변경 사항 버리기"
 
 #: bible/annotations_ui/notes_window.py:685
 #: bible/catalogue/catalogue_window.py:595
@@ -163,6 +355,34 @@ msgstr "백업 및 복원"
 msgid "Search notes or references"
 msgstr "메모 또는 참조 검색"
 
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Bible order"
+msgstr "성경 책 순서"
+
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Most recent"
+msgstr "최신순"
+
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Oldest first"
+msgstr "오래된 순"
+
+#: bible/annotations_ui/notes_window.py:769
+msgid "Sort notes"
+msgstr "메모 정렬"
+
+#: bible/annotations_ui/notes_window.py:777
+msgid "All passages"
+msgstr "모든 구절"
+
+#: bible/annotations_ui/notes_window.py:835
+#, python-brace-format
+msgid "Created: {created} · Modified: {modified}"
+msgstr "생성: {created} · 수정: {modified}"
+
 #: bible/annotations_ui/notes_window.py:847
 msgid "No matching note."
 msgstr "일치하는 메모가 없습니다."
@@ -187,6 +407,19 @@ msgstr "메모 백업"
 msgid "Restore notes"
 msgstr "메모 복원"
 
+#: bible/annotations_ui/notes_window.py:873
+msgid "Notes backup (JSON)"
+msgstr "메모 백업(JSON)"
+
+#: bible/annotations_ui/notes_window.py:897
+msgid "Notes backup saved."
+msgstr "메모 백업을 저장했습니다."
+
+#: bible/annotations_ui/notes_window.py:910
+#, python-brace-format
+msgid "Restore complete. Added / already present / copies kept: {added} / {skipped} / {conflicts}"
+msgstr "복원했습니다. 추가 / 기존 항목 / 보관한 사본: {added} / {skipped} / {conflicts}"
+
 #: bible/annotations_ui/notes_window.py:934
 msgid "Filter by label"
 msgstr "라벨로 필터링"
@@ -194,6 +427,10 @@ msgstr "라벨로 필터링"
 #: bible/annotations_ui/notes_window.py:944
 msgid "Search labels"
 msgstr "라벨 검색"
+
+#: bible/annotations_ui/notes_window.py:1016
+msgid "Remove filter"
+msgstr "필터 제거"
 
 #: bible/annotations_ui/notes_window.py:1038
 msgid "Today"
@@ -207,22 +444,111 @@ msgstr "어제"
 msgid "Notes and highlights"
 msgstr "메모 및 강조 표시"
 
+#: bible/annotations_ui/notes_window.py:1093
+#: bible/annotations_ui/notes_window.py:1095
+msgid "Show filters"
+msgstr "필터 보이기"
+
 #: bible/annotations_ui/notes_window.py:1112
 #: bible/annotations_ui/notes_window.py:1482
 msgid "All"
 msgstr "모두"
 
+#: bible/annotations_ui/notes_window.py:1124
+#: bible/annotations_ui/notes_window.py:1475
+msgid "All books"
+msgstr "모든 성경 책"
+
 #: bible/annotations_ui/notes_window.py:1125
 msgid "Book"
 msgstr "성경 책"
+
+#: bible/annotations_ui/notes_window.py:1134
+msgid "All colors"
+msgstr "모든 색상"
 
 #: bible/annotations_ui/notes_window.py:1137
 msgid "Highlight color"
 msgstr "강조 색상"
 
+#: bible/annotations_ui/notes_window.py:1147
+msgid "Search annotations"
+msgstr "메모 및 강조 표시 검색"
+
+#: bible/annotations_ui/notes_window.py:1157
+msgid "Sort annotations"
+msgstr "메모 및 강조 표시 정렬"
+
+#: bible/annotations_ui/notes_window.py:1163
+msgid "Date sorting uses annotation modification dates. Highlights without dates follow in Bible order."
+msgstr "날짜순으로 정렬할 때는 마지막 수정 날짜를 사용합니다. 날짜가 없는 강조 표시는 맨 뒤에 성경 책 순서로 표시됩니다."
+
+#: bible/annotations_ui/notes_window.py:1201
+msgid "Back to annotations"
+msgstr "메모 및 강조 표시로 돌아가기"
+
+#: bible/annotations_ui/notes_window.py:1274
+msgid "Other annotations on this passage"
+msgstr "이 구절의 다른 메모 및 강조 표시"
+
+#: bible/annotations_ui/notes_window.py:1292
+msgid "Choose an annotation"
+msgstr "메모 또는 강조 표시 선택"
+
+#: bible/annotations_ui/notes_window.py:1293
+msgid "Your annotations remain available offline."
+msgstr "메모와 강조 표시는 오프라인에서도 이용할 수 있습니다."
+
+#: bible/annotations_ui/notes_window.py:1539
+msgid "No matching annotations."
+msgstr "일치하는 메모나 강조 표시가 없습니다."
+
 #: bible/annotations_ui/notes_window.py:1541
 msgid "No annotations yet."
 msgstr "아직 주석이나 강조 표시가 없습니다."
+
+#: bible/annotations_ui/notes_window.py:1604
+msgid "Install a Bible to display this passage. Your annotation is kept."
+msgstr "이 구절을 표시하려면 성경을 설치하세요. 메모와 강조 표시는 유지됩니다."
+
+#: bible/annotations_ui/notes_window.py:1620
+msgid "Displayed in"
+msgstr "표시된 번역본"
+
+#: bible/annotations_ui/notes_window.py:1631
+#: bible/annotations_ui/passage_notes.py:507
+#: bible/annotations_ui/passage_notes.py:536
+msgid "Passage unavailable or no verified alignment."
+msgstr "구절을 사용할 수 없거나 확인된 대응 구절이 없습니다."
+
+#: bible/annotations_ui/notes_window.py:1632
+msgid "Original source"
+msgstr "원래 출처"
+
+#: bible/annotations_ui/notes_window.py:1718
+msgid "See all"
+msgstr "모두 보기"
+
+#: bible/annotations_ui/passage_notes.py:50
+msgid "No annotations"
+msgstr "메모 또는 강조 표시 없음"
+
+#: bible/annotations_ui/passage_notes.py:51
+msgid "No personal notes or highlights in this chapter."
+msgstr "이 장에는 개인 메모나 강조 표시가 없습니다."
+
+#: bible/annotations_ui/passage_notes.py:243
+msgid "Passage notes"
+msgstr "구절 메모"
+
+#: bible/annotations_ui/passage_notes.py:300 bible/application_surfaces.py:317
+#: bible/ui.py:396
+msgid "Notes unavailable. The original file has been preserved."
+msgstr "메모를 이용할 수 없습니다. 원본 파일을 보존했습니다."
+
+#: bible/annotations_ui/passage_notes.py:302
+msgid "No annotations in this chapter."
+msgstr "이 장에는 메모나 강조 표시가 없습니다."
 
 #: bible/application_surfaces.py:27 bible/application_surfaces.py:28
 msgid "Main menu"
@@ -240,9 +566,25 @@ msgstr "환경 설정"
 msgid "General"
 msgstr "일반"
 
+#: bible/application_surfaces.py:108 bible/application_surfaces.py:153
+msgid "Restart Bible to apply the application language."
+msgstr "앱 언어를 적용하려면 Bible을 다시 시작하세요."
+
+#: bible/application_surfaces.py:113
+msgid "Unable to save application preferences."
+msgstr "앱 환경 설정을 저장하지 못했습니다."
+
 #: bible/application_surfaces.py:150
 msgid "Application language"
 msgstr "앱 언어"
+
+#: bible/application_surfaces.py:152
+msgid "English"
+msgstr "영어"
+
+#: bible/application_surfaces.py:152
+msgid "French"
+msgstr "프랑스어"
 
 #: bible/application_surfaces.py:152 bible/application_surfaces.py:158
 #: bible/reading/appearance.py:103 bible/reading/appearance.py:252
@@ -255,18 +597,38 @@ msgid "Interface appearance"
 msgstr "인터페이스 모양"
 
 #: bible/application_surfaces.py:158 bible/reading/appearance.py:103
-#: bible/reading/appearance.py:254 bible/reading/reading_preferences.py:93
-msgid "Dark"
-msgstr "어둡게"
-
-#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
 #: bible/reading/appearance.py:253 bible/reading/reading_preferences.py:93
 msgid "Light"
 msgstr "밝게"
 
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:254 bible/reading/reading_preferences.py:93
+msgid "Dark"
+msgstr "어둡게"
+
+#: bible/application_surfaces.py:159
+msgid "Choose the interface theme."
+msgstr "인터페이스 테마를 선택하세요."
+
+#: bible/application_surfaces.py:163
+msgid "Restore tabs at startup"
+msgstr "시작할 때 탭 복원"
+
+#: bible/application_surfaces.py:164
+msgid "Applies at next launch. Your annotations and downloaded resources are kept."
+msgstr "다음 실행부터 적용됩니다. 메모, 강조 표시 및 다운로드한 자료는 유지됩니다."
+
 #: bible/application_surfaces.py:172
 msgid "Data and backups"
 msgstr "데이터 및 백업"
+
+#: bible/application_surfaces.py:173
+msgid "Notes, labels and highlights only. Bibles and credentials are excluded."
+msgstr "메모, 라벨 및 강조 표시만 포함됩니다. 성경과 로그인 정보는 제외됩니다."
+
+#: bible/application_surfaces.py:184
+msgid "Exported annotations are not encrypted."
+msgstr "내보낸 메모와 강조 표시는 암호화되지 않습니다."
 
 #: bible/application_surfaces.py:202
 msgid "Keyboard Shortcuts"
@@ -279,6 +641,10 @@ msgstr "키보드 단축키"
 msgid "Bible"
 msgstr "Bible"
 
+#: bible/application_surfaces.py:205
+msgid "Reading and application"
+msgstr "읽기 및 앱"
+
 #: bible/application_surfaces.py:215 bible/reading/reading_tab.py:139
 msgid "Previous chapter"
 msgstr "이전 장"
@@ -287,9 +653,33 @@ msgstr "이전 장"
 msgid "Next chapter"
 msgstr "다음 장"
 
+#: bible/application_surfaces.py:219
+msgid "History back"
+msgstr "기록에서 뒤로"
+
+#: bible/application_surfaces.py:220
+msgid "History forward"
+msgstr "기록에서 앞으로"
+
+#: bible/application_surfaces.py:222
+msgid "Passage note"
+msgstr "구절 메모"
+
+#: bible/application_surfaces.py:235
+msgid "Application"
+msgstr "앱"
+
 #: bible/application_surfaces.py:236
 msgid "Quit"
 msgstr "종료"
+
+#: bible/application_surfaces.py:254
+msgid "Read and study the Bible. Downloaded resources keep their own licenses."
+msgstr "성경을 읽고 연구하세요. 다운로드한 자료에는 각 자료의 라이선스가 적용됩니다."
+
+#: bible/application_surfaces.py:258
+msgid "Third-party notices"
+msgstr "타사 고지"
 
 #: bible/application_surfaces.py:276
 msgid "Welcome to Bible"
@@ -315,9 +705,33 @@ msgstr "나중에"
 msgid "Restore a backup…"
 msgstr "백업 복원…"
 
+#: bible/application_surfaces.py:325
+msgid "Export a backup…"
+msgstr "백업 내보내기…"
+
+#: bible/application_surfaces.py:354
+msgid "Backup restored. Existing annotations kept. Safety backup:"
+msgstr "백업을 복원했습니다. 기존 메모와 강조 표시는 유지됩니다. 안전 백업:"
+
 #: bible/application_surfaces.py:359
 msgid "Unable to restore backup."
 msgstr "백업을 복원할 수 없습니다."
+
+#: bible/application_surfaces.py:363
+msgid "Restore annotations?"
+msgstr "메모와 강조 표시를 복원할까요?"
+
+#: bible/application_surfaces.py:365
+msgid "Merge notes and highlights. Existing highlights are kept on conflict; differing notes are copied. A verified safety backup is saved first."
+msgstr "메모와 강조 표시를 합칩니다. 충돌하면 기존 강조 표시를 보존하고 내용이 다른 메모는 사본으로 저장합니다. 먼저 확인된 안전 백업을 저장합니다."
+
+#: bible/application_surfaces.py:372
+msgid "Backup exported."
+msgstr "백업을 내보냈습니다."
+
+#: bible/application_surfaces.py:374
+msgid "Unable to complete backup operation."
+msgstr "백업 작업을 마치지 못했습니다."
 
 #: bible/catalogue/catalogue_window.py:43
 #: bible/catalogue/catalogue_window.py:132
@@ -329,9 +743,31 @@ msgstr "라이브러리"
 msgid "Back"
 msgstr "뒤로"
 
+#: bible/catalogue/catalogue_window.py:134
+#: bible/catalogue/catalogue_window.py:137
+#: bible/catalogue/catalogue_window.py:283
+#: bible/catalogue/catalogue_window.py:595
+msgid "Refresh catalogue"
+msgstr "카탈로그 새로 고침"
+
+#: bible/catalogue/catalogue_window.py:141
+#: bible/catalogue/catalogue_window.py:142
+msgid "Library actions"
+msgstr "라이브러리 작업"
+
 #: bible/catalogue/catalogue_window.py:144
 msgid "Check for module updates"
 msgstr "모듈 업데이트 확인"
+
+#: bible/catalogue/catalogue_window.py:150
+msgid "Update all verified modules"
+msgstr "확인된 모듈 모두 업데이트"
+
+#: bible/catalogue/catalogue_window.py:155
+#: bible/catalogue/module_updates_window.py:33
+#: bible/catalogue/module_updates_window.py:99
+msgid "Installed module information"
+msgstr "설치된 모듈 정보"
 
 #: bible/catalogue/catalogue_window.py:173
 #: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:254
@@ -354,6 +790,10 @@ msgstr "연구 도구"
 #: bible/catalogue/catalogue_window.py:1140
 msgid "Search resources"
 msgstr "자료 검색"
+
+#: bible/catalogue/catalogue_window.py:213
+msgid "Resource type"
+msgstr "자료 유형"
 
 #: bible/catalogue/catalogue_window.py:218
 #: bible/catalogue/catalogue_window.py:645
@@ -400,9 +840,21 @@ msgstr "읽기"
 msgid "Download"
 msgstr "다운로드"
 
+#: bible/catalogue/catalogue_window.py:346
+msgid "Description"
+msgstr "설명"
+
+#: bible/catalogue/catalogue_window.py:352
+msgid "Resource information"
+msgstr "자료 정보"
+
 #: bible/catalogue/catalogue_window.py:365
 msgid "Source and attribution"
 msgstr "출처 및 저작자 표시"
+
+#: bible/catalogue/catalogue_window.py:368
+msgid "Text source"
+msgstr "본문 출처"
 
 #: bible/catalogue/catalogue_window.py:374
 msgid "License and conditions of use"
@@ -412,9 +864,49 @@ msgstr "라이선스 및 이용 조건"
 msgid "License"
 msgstr "라이선스"
 
+#: bible/catalogue/catalogue_window.py:390
+msgid "Technical details"
+msgstr "기술 상세 정보"
+
+#: bible/catalogue/catalogue_window.py:413
+#: bible/catalogue/module_management.py:110
+msgid "Personal notes and highlights are retained when removing a resource."
+msgstr "자료를 제거해도 개인 메모와 강조 표시는 유지됩니다."
+
+#: bible/catalogue/catalogue_window.py:433
+#: bible/catalogue/catalogue_window.py:797
+#: bible/catalogue/catalogue_window.py:1802
+#: bible/catalogue/catalogue_window.py:1993
+msgid "Downloading"
+msgstr "다운로드 중"
+
 #: bible/catalogue/catalogue_window.py:455
 msgid "Cancel download"
 msgstr "다운로드 취소"
+
+#: bible/catalogue/catalogue_window.py:459
+msgid "Resume"
+msgstr "다시 시작"
+
+#: bible/catalogue/catalogue_window.py:461
+msgid "Resume queued downloads"
+msgstr "대기 중인 다운로드 다시 시작"
+
+#: bible/catalogue/catalogue_window.py:482
+msgid "Saved catalogue — available offline."
+msgstr "저장된 카탈로그는 오프라인에서도 이용할 수 있습니다."
+
+#: bible/catalogue/catalogue_window.py:488
+msgid "Loading saved resources…"
+msgstr "저장된 자료를 불러오는 중…"
+
+#: bible/catalogue/catalogue_window.py:610
+msgid "Refreshing sources…"
+msgstr "출처를 새로 고치는 중…"
+
+#: bible/catalogue/catalogue_window.py:612
+msgid "Partial catalogue. Retry to reload unavailable sources."
+msgstr "카탈로그 일부만 불러왔습니다. 이용할 수 없는 출처를 다시 불러오세요."
 
 #: bible/catalogue/catalogue_window.py:618
 msgid "Loading catalogue…"
@@ -424,10 +916,42 @@ msgstr "카탈로그를 불러오는 중…"
 msgid "Catalogue unavailable"
 msgstr "카탈로그를 사용할 수 없습니다"
 
+#: bible/catalogue/catalogue_window.py:624
+msgid "No Bible found"
+msgstr "찾은 성경 없음"
+
+#: bible/catalogue/catalogue_window.py:628
+msgid "Catalogue not loaded"
+msgstr "카탈로그를 불러오지 않았습니다"
+
+#: bible/catalogue/catalogue_window.py:636
+msgid "Retry or open installed resources. No files were removed."
+msgstr "다시 시도하거나 설치된 자료를 여세요. 삭제한 파일은 없습니다."
+
+#: bible/catalogue/catalogue_window.py:639
+msgid "No resources match the current filters. Clear filters, choose another language or refresh."
+msgstr "선택한 필터에 맞는 자료가 없습니다. 필터를 지우거나 다른 언어를 선택하거나 카탈로그를 새로 고치세요."
+
+#: bible/catalogue/catalogue_window.py:642
+msgid "Refresh the catalogue to discover resources."
+msgstr "이용 가능한 자료를 보려면 카탈로그를 새로 고치세요."
+
 #: bible/catalogue/catalogue_window.py:647 bible/study/study_search.py:89
 #: bible/study/study_search.py:90 bible/ui.py:164
 msgid "Search"
 msgstr "검색"
+
+#: bible/catalogue/catalogue_window.py:659
+msgid "Preparing saved resource metadata…"
+msgstr "저장된 자료 정보를 준비하는 중…"
+
+#: bible/catalogue/catalogue_window.py:661
+msgid "Looking for available resources from the selected sources…"
+msgstr "선택한 출처에서 이용할 수 있는 자료를 찾는 중…"
+
+#: bible/catalogue/catalogue_window.py:663
+msgid "Preparing Library…"
+msgstr "라이브러리를 준비하는 중…"
 
 #: bible/catalogue/catalogue_window.py:788
 #: bible/catalogue/catalogue_window.py:833
@@ -435,6 +959,27 @@ msgstr "검색"
 #: bible/catalogue/module_management.py:95
 msgid "Update"
 msgstr "업데이트"
+
+#: bible/catalogue/catalogue_window.py:792
+msgid "Preparing"
+msgstr "준비 중"
+
+#: bible/catalogue/catalogue_window.py:793
+#: bible/catalogue/catalogue_window.py:794
+msgid "Converting"
+msgstr "변환 중"
+
+#: bible/catalogue/catalogue_window.py:795
+msgid "Checking"
+msgstr "확인 중"
+
+#: bible/catalogue/catalogue_window.py:796
+msgid "Installing"
+msgstr "설치 중"
+
+#: bible/catalogue/catalogue_window.py:801
+msgid "Checking resource information…"
+msgstr "자료 정보를 확인하는 중…"
 
 #: bible/catalogue/catalogue_window.py:803
 msgid "Paused"
@@ -460,13 +1005,105 @@ msgstr "보관됨"
 msgid "Installed"
 msgstr "설치됨"
 
+#: bible/catalogue/catalogue_window.py:827
+#: bible/catalogue/catalogue_window.py:1643
+msgid "Dismiss failed download"
+msgstr "다운로드 실패 알림 닫기"
+
+#: bible/catalogue/catalogue_window.py:829
+#: bible/catalogue/catalogue_window.py:1645
+msgid "Cancel queued download"
+msgstr "대기 중인 다운로드 취소"
+
+#: bible/catalogue/catalogue_window.py:936
+msgid "The download queue is unavailable. Existing resources were preserved."
+msgstr "다운로드 대기열을 이용할 수 없습니다. 기존 자료는 보존되었습니다."
+
+#: bible/catalogue/catalogue_window.py:993
+msgid "This queued resource is no longer available from its source."
+msgstr "출처에서 이 대기 자료를 더 이상 제공하지 않습니다."
+
+#: bible/catalogue/catalogue_window.py:1016
+msgid "The queued operation could not start. Review this resource."
+msgstr "대기 중인 작업을 시작하지 못했습니다. 이 자료를 확인하세요."
+
+#: bible/catalogue/catalogue_window.py:1040
+msgid "This reading tab is no longer available. Open Library again from the intended tab."
+msgstr "이 읽기 탭은 더 이상 이용할 수 없습니다. 사용하려는 탭에서 라이브러리를 다시 여세요."
+
+#: bible/catalogue/catalogue_window.py:1142
+msgid "Search commentaries"
+msgstr "주석서 검색"
+
+#: bible/catalogue/catalogue_window.py:1144
+msgid "Search Bibles"
+msgstr "성경 검색"
+
 #: bible/catalogue/catalogue_window.py:1483
 msgid "Commentary"
 msgstr "주석서"
 
+#: bible/catalogue/catalogue_window.py:1484
+msgid "Study resource"
+msgstr "연구 자료"
+
 #: bible/catalogue/catalogue_window.py:1485 bible/resource_details.py:248
 msgid "Dictionary or lexicon"
 msgstr "사전 또는 어휘집"
+
+#: bible/catalogue/catalogue_window.py:1486 bible/resource_details.py:249
+msgid "General book"
+msgstr "일반 도서"
+
+#: bible/catalogue/catalogue_window.py:1513
+msgid "Source and text source"
+msgstr "출처 및 본문 출처"
+
+#: bible/catalogue/catalogue_window.py:1518
+msgid "Open source"
+msgstr "출처 열기"
+
+#: bible/catalogue/catalogue_window.py:1518
+msgid "Open source catalogue"
+msgstr "출처 카탈로그 열기"
+
+#: bible/catalogue/catalogue_window.py:1525
+msgid "Open original text"
+msgstr "원문 열기"
+
+#: bible/catalogue/catalogue_window.py:1531
+msgid "License details"
+msgstr "라이선스 상세 정보"
+
+#: bible/catalogue/catalogue_window.py:1546 bible/resource_details.py:274
+msgid "Loading edition details…"
+msgstr "판본 정보를 불러오는 중…"
+
+#: bible/catalogue/catalogue_window.py:1577
+msgid "Source description language"
+msgstr "출처 설명의 언어"
+
+#: bible/catalogue/catalogue_window.py:1582 bible/resource_details.py:237
+msgid "Profile approval reported by the source"
+msgstr "출처에서 알린 프로필 승인"
+
+#: bible/catalogue/catalogue_window.py:1656
+msgid "Refresh this source to verify whether this removed version is still available."
+msgstr "제거한 버전을 계속 이용할 수 있는지 확인하려면 이 출처를 새로 고치세요."
+
+#: bible/catalogue/catalogue_window.py:1678
+#, python-brace-format
+msgid "{count} paused"
+msgstr "일시 중지: {count}개"
+
+#: bible/catalogue/catalogue_window.py:1680
+#, python-brace-format
+msgid "{count} queued"
+msgstr "대기 중: {count}개"
+
+#: bible/catalogue/catalogue_window.py:1687
+msgid "Downloads paused after restart"
+msgstr "다시 시작한 뒤 다운로드 일시 중지됨"
 
 #: bible/catalogue/catalogue_window.py:1881
 #: bible/catalogue/catalogue_window.py:1883
@@ -476,13 +1113,37 @@ msgstr "사전 또는 어휘집"
 msgid "Download cancelled."
 msgstr "다운로드를 취소했습니다."
 
+#: bible/catalogue/catalogue_window.py:1886
+msgid "The study data could not be verified. Previously installed data was preserved."
+msgstr "연구 데이터를 확인하지 못했습니다. 이전에 설치한 데이터는 보존되었습니다."
+
+#: bible/catalogue/catalogue_window.py:1890
+msgid "The study tool could not be downloaded or installed. Previously installed data was preserved."
+msgstr "연구 도구를 다운로드하거나 설치하지 못했습니다. 이전에 설치한 데이터는 보존되었습니다."
+
 #: bible/catalogue/catalogue_window.py:1896
 msgid "Retry using the same button."
 msgstr "같은 버튼을 눌러 다시 시도하세요."
 
+#: bible/catalogue/catalogue_window.py:1971
+msgid "Preparing the translation…"
+msgstr "번역본을 준비하는 중…"
+
+#: bible/catalogue/catalogue_window.py:1973
+msgid "Preparing study data…"
+msgstr "연구 데이터를 준비하는 중…"
+
 #: bible/catalogue/catalogue_window.py:1979
 msgid "Converting the translation…"
 msgstr "번역본 변환 중…"
+
+#: bible/catalogue/catalogue_window.py:1980
+msgid "Converting to SWORD…"
+msgstr "SWORD 형식으로 변환하는 중…"
+
+#: bible/catalogue/catalogue_window.py:1981
+msgid "Checking all chapters, introductions and translation notes…"
+msgstr "모든 장, 서문, 번역 주석을 확인하는 중…"
 
 #: bible/catalogue/catalogue_window.py:1988
 #: bible/catalogue/catalogue_window.py:1990
@@ -492,6 +1153,49 @@ msgstr "설치 및 확인 중…"
 #: bible/catalogue/catalogue_window.py:1993
 msgid "Downloading…"
 msgstr "다운로드 중…"
+
+#: bible/catalogue/catalogue_window.py:1993
+#: bible/catalogue/catalogue_window.py:2001
+#: bible/catalogue/module_management.py:238
+msgid "Size unknown"
+msgstr "크기 알 수 없음"
+
+#: bible/catalogue/catalogue_window.py:2072
+msgid "The study resource changed. Review this download again."
+msgstr "연구 자료가 변경되었습니다. 다운로드를 다시 확인하세요."
+
+#: bible/catalogue/catalogue_window.py:2081
+msgid "A different version is already installed. Check for updates before retrying."
+msgstr "이미 다른 버전이 설치되어 있습니다. 다시 시도하기 전에 업데이트를 확인하세요."
+
+#: bible/catalogue/catalogue_window.py:2091 bible/resource_details.py:204
+msgid "No offline package supplied by the source."
+msgstr "출처에서 오프라인용 패키지를 제공하지 않습니다."
+
+#: bible/catalogue/catalogue_window.py:2100
+msgid "Source conditions changed. Review this download again."
+msgstr "출처의 이용 조건이 변경되었습니다. 다운로드를 다시 확인하세요."
+
+#: bible/catalogue/catalogue_window.py:2109
+msgid "You are responsible for checking that you have permission to download, convert and use this edition offline."
+msgstr "이 판본을 다운로드하고 변환하여 오프라인으로 이용할 권한이 있는지 직접 확인해야 합니다."
+
+#: bible/catalogue/catalogue_window.py:2113
+#, python-brace-format
+msgid "The source requires an email agreement (version {version}). Satisfy this requirement with the provider before continuing."
+msgstr "출처에서 이메일을 통한 동의(버전 {version})를 요구합니다. 계속하려면 제공처에서 이 요건을 충족하세요."
+
+#: bible/catalogue/catalogue_window.py:2120
+msgid "Bible does not submit an agreement or claim provider approval."
+msgstr "Bible은 동의를 대신 제출하거나 제공처의 승인을 받았다고 표시하지 않습니다."
+
+#: bible/catalogue/catalogue_window.py:2122
+msgid "Download from Bible.com?"
+msgstr "Bible.com에서 다운로드할까요?"
+
+#: bible/catalogue/catalogue_window.py:2148
+msgid "I have the required permission"
+msgstr "필요한 권한을 갖고 있습니다"
 
 #: bible/catalogue/catalogue_window.py:2193
 #, python-brace-format
@@ -508,9 +1212,70 @@ msgstr "설치됨: {name}"
 msgid "All languages"
 msgstr "모든 언어"
 
+#: bible/catalogue/language_picker.py:40 bible/catalogue/language_picker.py:41
+msgid "Search languages"
+msgstr "언어 검색"
+
+#: bible/catalogue/language_picker.py:95
+msgid "Common languages"
+msgstr "자주 쓰는 언어"
+
+#: bible/catalogue/language_picker.py:97
+msgid "Other languages"
+msgstr "다른 언어"
+
+#: bible/catalogue/module_management.py:15
+msgid "Check for updates to compare this installed edition."
+msgstr "설치된 판본과 비교하려면 업데이트를 확인하세요."
+
+#: bible/catalogue/module_management.py:16
+msgid "The installed version matches the checked source catalogue."
+msgstr "설치된 버전이 확인한 출처 카탈로그와 일치합니다."
+
 #: bible/catalogue/module_management.py:17
 msgid "Update available"
 msgstr "업데이트 가능"
+
+#: bible/catalogue/module_management.py:19
+msgid "This installed edition is absent from the checked source catalogue."
+msgstr "확인한 출처 카탈로그에 이 판본이 없습니다."
+
+#: bible/catalogue/module_management.py:20
+msgid "Updates from this source are not supported."
+msgstr "이 출처의 업데이트는 지원되지 않습니다."
+
+#: bible/catalogue/module_management.py:22
+msgid "Source identity or verse numbering changed. The installed module was preserved."
+msgstr "출처의 식별 정보나 절 번호 체계가 변경되었습니다. 설치된 모듈은 보존되었습니다."
+
+#: bible/catalogue/module_management.py:24
+msgid "The source describes a different edition. No replacement is offered."
+msgstr "출처에서 다른 판본을 설명하고 있습니다. 모듈을 교체하지 않습니다."
+
+#: bible/catalogue/module_management.py:26
+#: bible/catalogue/module_management.py:29
+msgid "The source does not supply enough edition identity to verify an update."
+msgstr "출처에서 업데이트를 확인하는 데 필요한 판본 정보를 충분히 제공하지 않습니다."
+
+#: bible/catalogue/module_management.py:32
+msgid "The package changed without a new version. No replacement is offered."
+msgstr "새 버전 번호 없이 패키지가 변경되었습니다. 모듈을 교체하지 않습니다."
+
+#: bible/catalogue/module_management.py:34
+msgid "Encrypted modules cannot be updated safely by this version."
+msgstr "이 버전에서는 암호화된 모듈을 안전하게 업데이트할 수 없습니다."
+
+#: bible/catalogue/module_management.py:35
+msgid "A comparable source version is unavailable."
+msgstr "비교할 수 있는 출처 버전이 없습니다."
+
+#: bible/catalogue/module_management.py:36
+msgid "The checked catalogue version is older than the installed version."
+msgstr "확인한 카탈로그 버전이 설치된 버전보다 오래되었습니다."
+
+#: bible/catalogue/module_management.py:38
+msgid "Original package fingerprints are unavailable or local files changed. No replacement is offered."
+msgstr "원래 패키지의 지문을 이용할 수 없거나 기기의 파일이 변경되었습니다. 모듈을 교체하지 않습니다."
 
 #: bible/catalogue/module_management.py:97
 msgid "Restore previous version"
@@ -527,11 +1292,148 @@ msgstr "제거"
 msgid "Checking for module updates…"
 msgstr "모듈 업데이트 확인 중…"
 
+#: bible/catalogue/module_management.py:138
+msgid "The source check failed. Saved metadata is not proof that this module is up to date."
+msgstr "출처를 확인하지 못했습니다. 저장된 정보만으로 모듈이 최신인지 판단할 수 없습니다."
+
+#: bible/catalogue/module_management.py:141
+msgid "Module check complete."
+msgstr "모듈 확인을 마쳤습니다."
+
+#: bible/catalogue/module_management.py:164
+msgid "Update verified modules?"
+msgstr "확인된 모듈을 업데이트할까요?"
+
+#: bible/catalogue/module_management.py:175
+#: bible/catalogue/update_discovery.py:336
+msgid "Update all"
+msgstr "모두 업데이트"
+
+#: bible/catalogue/module_management.py:204
+msgid "No version notes supplied by the source."
+msgstr "출처에서 버전 정보를 제공하지 않았습니다."
+
+#: bible/catalogue/module_management.py:208
+msgid "Catalogue version notes"
+msgstr "카탈로그 버전 정보"
+
+#: bible/catalogue/module_management.py:227
+msgid "Source catalogue version"
+msgstr "출처 카탈로그 버전"
+
+#: bible/catalogue/module_management.py:227
+#: bible/catalogue/module_updates_window.py:108
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: bible/catalogue/module_management.py:233
+#: bible/catalogue/module_management.py:238
+#: bible/catalogue/update_discovery.py:316
+msgid "Download size"
+msgstr "다운로드 크기"
+
+#: bible/catalogue/module_management.py:273
+msgid "Remove resource?"
+msgstr "자료를 제거할까요?"
+
+#: bible/catalogue/module_management.py:273
+msgid "Restore previous version?"
+msgstr "이전 버전을 복원할까요?"
+
+#: bible/catalogue/module_management.py:282
+msgid "Downloaded resource files will be removed. Personal notes, highlights and the saved reading passage will be retained."
+msgstr "다운로드한 자료 파일이 제거됩니다. 개인 메모와 강조 표시, 저장한 읽기 위치는 유지됩니다."
+
+#: bible/catalogue/module_management.py:289
+msgid "Restore the previous verified package. Personal annotations will be retained."
+msgstr "이전에 확인된 패키지를 복원합니다. 개인 메모와 강조 표시는 유지됩니다."
+
+#: bible/catalogue/module_management.py:297
+msgid "This is the last installed Bible. You can download it again from Library."
+msgstr "마지막으로 설치된 성경입니다. 라이브러리에서 다시 다운로드할 수 있습니다."
+
+#: bible/catalogue/module_management.py:301
+msgid "Restore"
+msgstr "복원"
+
+#: bible/catalogue/module_management.py:374
+msgid "The resource operation completed, but some stored files could not be cleaned up."
+msgstr "작업을 마쳤지만 저장된 파일 일부를 정리하지 못했습니다."
+
+#: bible/catalogue/module_management.py:381
+#: bible/catalogue/module_ui_lifecycle.py:185
+msgid "Updating resource…"
+msgstr "자료 업데이트 중…"
+
+#: bible/catalogue/module_management.py:382
+msgid "Restoring resource…"
+msgstr "자료 복원 중…"
+
+#: bible/catalogue/module_management.py:383
+msgid "Removing resource…"
+msgstr "자료 제거 중…"
+
+#: bible/catalogue/module_management.py:386
+msgid "Resource updated."
+msgstr "자료를 업데이트했습니다."
+
+#: bible/catalogue/module_management.py:387
+msgid "Previous version restored."
+msgstr "이전 버전을 복원했습니다."
+
+#: bible/catalogue/module_management.py:388
+msgid "Resource removed. Personal annotations were retained."
+msgstr "자료를 제거했습니다. 개인 메모와 강조 표시는 유지되었습니다."
+
+#: bible/catalogue/module_updates_window.py:43
+msgid "Checking installed modules…"
+msgstr "설치된 모듈을 확인하는 중…"
+
+#: bible/catalogue/module_updates_window.py:63
+msgid "Externally managed or copied modules are read-only here. Use the resource details in Library for supported module operations."
+msgstr "외부에서 관리하거나 복사한 모듈은 여기에서 읽기 전용입니다. 가능한 작업은 라이브러리의 자료 상세 정보에서 확인하세요."
+
+#: bible/catalogue/module_updates_window.py:106
+msgid "Installed version"
+msgstr "설치된 버전"
+
+#: bible/catalogue/module_updates_window.py:117
+msgid "Edition identity not verified"
+msgstr "판본 식별 정보를 확인하지 못함"
+
+#: bible/catalogue/module_updates_window.py:119
+msgid "No verified curated edition"
+msgstr "카탈로그에서 확인된 판본 없음"
+
+#: bible/catalogue/module_updates_window.py:127
+msgid "No installed SWORD modules found."
+msgstr "설치된 SWORD 모듈을 찾지 못했습니다."
+
+#: bible/catalogue/update_discovery.py:276
+#: bible/catalogue/update_discovery.py:383
+msgid "Resource updates"
+msgstr "자료 업데이트"
+
+#: bible/catalogue/update_discovery.py:326
+msgid "Previously checked catalogue"
+msgstr "이전에 확인한 카탈로그"
+
+#: bible/catalogue/update_discovery.py:328
+msgid "Verified resource updates"
+msgstr "확인된 자료 업데이트"
+
 #: bible/catalogue/version_chooser.py:100
 #: bible/catalogue/version_chooser.py:105
 #: bible/catalogue/version_chooser.py:114
 msgid "Download other translations…"
 msgstr "다른 번역본 다운로드…"
+
+#: bible/catalogue/version_chooser.py:229
+#: bible/catalogue/version_chooser.py:336
+#: bible/catalogue/version_chooser.py:337
+#: bible/catalogue/version_chooser.py:338 bible/study/word_study.py:79
+msgid "Version"
+msgstr "버전"
 
 #: bible/catalogue/version_chooser.py:300
 #: bible/catalogue/version_chooser.py:301
@@ -547,15 +1449,107 @@ msgstr "번역본 없음"
 msgid "Choose a translation"
 msgstr "번역본 선택"
 
+#: bible/commentary_format.py:567 bible/commentary_format.py:576
+#: bible/reading/immersion.py:280
+msgid "Read source preface"
+msgstr "출처 서문 읽기"
+
+#: bible/commentary_index.py:188 bible/reading/navigation.py:105
+msgid "Introduction"
+msgstr "서문"
+
+#: bible/download_queue.py:174
+msgid "A different edition or operation for this resource is already queued."
+msgstr "이 자료에 대한 다른 판본이나 작업이 이미 대기 중입니다."
+
+#: bible/editorial_view.py:148 bible/reading/navigation.py:108
+msgid "Book introduction"
+msgstr "성경 책 서문"
+
+#: bible/editorial_view.py:174
+msgid "No introduction supplied by this edition."
+msgstr "이 판본에는 서문이 없습니다."
+
 #: bible/editorial_view.py:176 bible/reading/immersion.py:606
 #: bible/reading/navigation.py:627 bible/ui.py:1599
 msgid "Unable to read this passage."
 msgstr "이 구절을 읽을 수 없습니다."
 
+#: bible/highlights.py:53 bible/passage_actions.py:591
+#: bible/reading/reading_tab.py:223
+msgid "Yellow"
+msgstr "노란색"
+
+#: bible/highlights.py:54 bible/passage_actions.py:592
+#: bible/reading/reading_tab.py:224
+msgid "Green"
+msgstr "초록색"
+
+#: bible/highlights.py:55 bible/passage_actions.py:593
+#: bible/reading/reading_tab.py:225
+msgid "Blue"
+msgstr "파란색"
+
+#: bible/inline_markers.py:138
+msgid "Notes on this verse"
+msgstr "이 절의 메모"
+
+#: bible/inline_markers.py:138
+msgid "Places in this verse"
+msgstr "이 절에 나오는 장소"
+
+#: bible/inline_markers.py:138
+msgid "note"
+msgstr "메모"
+
 #: bible/languages.py:108 bible/languages.py:118
 #, python-brace-format
 msgid "Unidentified language ({code})"
 msgstr "알 수 없는 언어({code})"
+
+#: bible/notes.py:100 bible/notes.py:103
+msgid "Invalid label"
+msgstr "잘못된 라벨"
+
+#: bible/notes.py:110
+msgid "Invalid labels"
+msgstr "잘못된 라벨"
+
+#: bible/notes.py:132
+msgid "Invalid linked passage"
+msgstr "연결된 구절이 올바르지 않습니다"
+
+#: bible/notes.py:135
+msgid "A linked passage must be ordered within one book"
+msgstr "연결된 구절의 시작과 끝은 같은 성경 책에 속하고 올바른 순서여야 합니다"
+
+#: bible/notes.py:139
+msgid "Invalid linked passage numbering"
+msgstr "연결된 구절의 번호가 올바르지 않습니다"
+
+#: bible/notes.py:187
+msgid "A note passage must be ordered within one book"
+msgstr "메모한 구절의 시작과 끝은 같은 성경 책에 속하고 올바른 순서여야 합니다"
+
+#: bible/notes.py:202
+msgid "A note must contain text (maximum 200000 characters)"
+msgstr "메모에 내용을 입력하세요(최대 200,000자)"
+
+#: bible/notes.py:472 bible/notes.py:497
+msgid "This note changed elsewhere. Your draft has been preserved."
+msgstr "이 메모가 다른 곳에서 변경되었습니다. 초안을 보존했습니다."
+
+#: bible/notes.py:576
+msgid "Choose a backup file different from the notes database"
+msgstr "메모 데이터베이스와 다른 파일을 백업용으로 선택하세요"
+
+#: bible/notes.py:589 bible/notes.py:618
+msgid "Notes backup exceeds the 32 MiB limit"
+msgstr "메모 백업이 32 MiB 제한을 초과합니다"
+
+#: bible/passage_actions.py:241
+msgid "Passage actions"
+msgstr "구절 작업"
 
 #: bible/passage_actions.py:298 bible/passage_actions.py:300
 msgid "Copy formats"
@@ -590,6 +1584,15 @@ msgstr "읽기 모양"
 msgid "Text"
 msgstr "본문"
 
+#: bible/reading/appearance.py:66
+msgid "Simple"
+msgstr "간단히"
+
+#: bible/reading/appearance.py:70 bible/reading/appearance.py:76
+#: bible/reading/appearance.py:303
+msgid "Reading font"
+msgstr "읽기 글꼴"
+
 #: bible/reading/appearance.py:85 bible/reading/appearance.py:87
 msgid "Decrease text size"
 msgstr "글자 크기 줄이기"
@@ -605,6 +1608,38 @@ msgstr "글자 크기"
 #: bible/reading/appearance.py:97
 msgid "Appearance"
 msgstr "모양"
+
+#: bible/reading/appearance.py:105
+msgid "Reading mode"
+msgstr "읽기 모드"
+
+#: bible/reading/appearance.py:122 bible/reading/reading_preferences.py:107
+msgid "Day palettes"
+msgstr "밝은 색 구성"
+
+#: bible/reading/appearance.py:123 bible/reading/reading_preferences.py:108
+msgid "Paper (sepia)"
+msgstr "종이(세피아)"
+
+#: bible/reading/appearance.py:123 bible/reading/reading_preferences.py:108
+msgid "White"
+msgstr "흰색"
+
+#: bible/reading/appearance.py:127 bible/reading/reading_preferences.py:112
+msgid "Night palettes"
+msgstr "어두운 색 구성"
+
+#: bible/reading/appearance.py:128 bible/reading/reading_preferences.py:113
+msgid "Black"
+msgstr "검은색"
+
+#: bible/reading/appearance.py:128 bible/reading/reading_preferences.py:113
+msgid "Dark grey"
+msgstr "짙은 회색"
+
+#: bible/reading/appearance.py:161
+msgid "Visible elements"
+msgstr "표시할 항목"
 
 #: bible/reading/appearance.py:176
 msgid "Chapter headings"
@@ -622,6 +1657,10 @@ msgstr "강조 표시 보이기"
 msgid "Show note indicators"
 msgstr "메모 표시 보이기"
 
+#: bible/reading/appearance.py:180
+msgid "Show place markers"
+msgstr "장소 표시 보이기"
+
 #: bible/reading/appearance.py:205
 msgid "More reading settings…"
 msgstr "읽기 설정 더 보기…"
@@ -630,6 +1669,28 @@ msgstr "읽기 설정 더 보기…"
 #, python-brace-format
 msgid "{size} pt"
 msgstr "{size} pt"
+
+#: bible/reading/appearance.py:311
+#, python-brace-format
+msgid "Text size: {size} (allowed range: {minimum}–{maximum} pt)"
+msgstr "글자 크기: {size} (허용 범위: {minimum}–{maximum} pt)"
+
+#: bible/reading/appearance.py:336
+msgid "Colors follow the system high contrast setting."
+msgstr "색상은 시스템의 고대비 설정을 따릅니다."
+
+#: bible/reading/comparison_rows.py:118
+msgid "No verse in this edition."
+msgstr "이 판본에는 이 절이 없습니다."
+
+#: bible/reading/immersion.py:96
+msgid "Reading page"
+msgstr "읽기 페이지"
+
+#: bible/reading/immersion.py:150 bible/reading/immersion.py:153
+#: bible/reading/immersion.py:608
+msgid "Preparing reading pages…"
+msgstr "읽기 페이지를 준비하는 중…"
 
 #: bible/reading/immersion.py:191 bible/reading/immersion.py:194
 msgid "Leave immersive mode"
@@ -641,9 +1702,37 @@ msgstr "몰입 모드 종료"
 msgid "Choose a passage"
 msgstr "구절 선택"
 
+#: bible/reading/immersion.py:224 bible/reading/immersion.py:752
+msgid "Previous available entry"
+msgstr "이전 항목"
+
+#: bible/reading/immersion.py:225 bible/reading/immersion.py:754
+msgid "Next available entry"
+msgstr "다음 항목"
+
 #: bible/reading/immersion.py:226 bible/reading/immersion.py:258
 msgid "Open this passage in the Bible"
 msgstr "이 구절을 성경에서 열기"
+
+#: bible/reading/immersion.py:234
+msgid "Commentary actions"
+msgstr "주석서 작업"
+
+#: bible/reading/immersion.py:262
+msgid "Source and conditions"
+msgstr "출처 및 이용 조건"
+
+#: bible/reading/immersion.py:340 bible/reading/immersion.py:353
+msgid "Next pages"
+msgstr "다음 페이지"
+
+#: bible/reading/immersion.py:340 bible/reading/immersion.py:353
+msgid "Previous pages"
+msgstr "이전 페이지"
+
+#: bible/reading/navigation.py:36
+msgid "John 3:16 · Jn 3 · Ps 23"
+msgstr "John 3:16 · Jn 3 · Ps 23"
 
 #: bible/reading/navigation.py:41
 msgid "Direct reference"
@@ -653,9 +1742,17 @@ msgstr "구절 직접 입력"
 msgid "Book suggestions"
 msgstr "추천 성경 책"
 
+#: bible/reading/navigation.py:52
+msgid "Tab completes the selected book. Enter opens the passage."
+msgstr "Tab을 누르면 선택한 책 이름이 완성되고 Enter를 누르면 구절이 열립니다."
+
 #: bible/reading/navigation.py:70 bible/reading/navigation.py:71
 msgid "Search books"
 msgstr "성경 책 검색"
+
+#: bible/reading/navigation.py:88
+msgid "No matching book."
+msgstr "일치하는 성경 책이 없습니다."
 
 #: bible/reading/navigation.py:121
 msgid "Chapters"
@@ -670,6 +1767,14 @@ msgstr "성경 책 목록"
 msgid "History"
 msgstr "기록"
 
+#: bible/reading/navigation.py:304
+msgid "No passage history yet."
+msgstr "아직 구절을 연 기록이 없습니다."
+
+#: bible/reading/navigation.py:418
+msgid "No readable passage in this translation."
+msgstr "이 번역본에 읽을 수 있는 구절이 없습니다."
+
 #: bible/reading/navigation.py:458
 msgid "New Testament"
 msgstr "신약"
@@ -683,13 +1788,136 @@ msgstr "구약"
 msgid "Chapter {chapter}"
 msgstr "{chapter}장"
 
+#: bible/reading/navigation.py:610 bible/reading/navigation.py:616
+#: bible/reading/navigation.py:623 bible/reading/navigation.py:669
+#: bible/reading/reading_tab.py:355 bible/ui.py:1100
+msgid "This passage is not available in this translation."
+msgstr "이 번역본에서 이 구절을 이용할 수 없습니다."
+
+#: bible/reading/navigation.py:620
+msgid "Unrecognized or out-of-range reference."
+msgstr "구절 참조를 인식할 수 없거나 범위를 벗어났습니다."
+
+#: bible/reading/navigation.py:661 bible/study/study_panel.py:515
+msgid "Different versifications. Automatic alignment is unavailable."
+msgstr "절 번호 체계가 달라 자동으로 맞출 수 없습니다."
+
+#: bible/reading/navigation.py:663 bible/reading/navigation.py:671
+msgid "Choose a chapter in this translation to start reading."
+msgstr "이 번역본에서 읽을 장을 선택하세요."
+
 #: bible/reading/reading_preferences.py:24
 msgid "Reading"
 msgstr "읽기"
 
+#: bible/reading/reading_preferences.py:32
+msgid "Typography"
+msgstr "글자 설정"
+
+#: bible/reading/reading_preferences.py:34
+msgid "Bible reading"
+msgstr "성경 읽기"
+
+#: bible/reading/reading_preferences.py:36
+msgid "Serif font"
+msgstr "세리프 글꼴"
+
+#: bible/reading/reading_preferences.py:37
+msgid "Sans-serif font"
+msgstr "산세리프 글꼴"
+
+#: bible/reading/reading_preferences.py:38
+msgid "Text size (pt)"
+msgstr "글자 크기(pt)"
+
 #: bible/reading/reading_preferences.py:40
 msgid "Study content"
 msgstr "연구 콘텐츠"
+
+#: bible/reading/reading_preferences.py:42
+msgid "Notes, references and commentaries. Interface controls keep the system font."
+msgstr "메모, 참조 및 주석서에 적용됩니다. 인터페이스는 시스템 글꼴을 사용합니다."
+
+#: bible/reading/reading_preferences.py:46
+msgid "Font family"
+msgstr "글꼴 모음"
+
+#: bible/reading/reading_preferences.py:47
+msgid "Study text size (pt)"
+msgstr "연구 글자 크기(pt)"
+
+#: bible/reading/reading_preferences.py:48
+msgid "Use the default study font"
+msgstr "기본 연구 글꼴 사용"
+
+#: bible/reading/reading_preferences.py:52
+msgid "Layout"
+msgstr "배치"
+
+#: bible/reading/reading_preferences.py:55
+msgid "Extra line spacing (px)"
+msgstr "추가 줄 간격(px)"
+
+#: bible/reading/reading_preferences.py:59
+msgid "Maximum text width (px)"
+msgstr "최대 본문 너비(px)"
+
+#: bible/reading/reading_preferences.py:64
+msgid "The window may make the text column narrower."
+msgstr "창 너비에 따라 본문 열이 좁아질 수 있습니다."
+
+#: bible/reading/reading_preferences.py:68
+msgid "Minimum scrolling margin (px)"
+msgstr "스크롤 최소 여백(px)"
+
+#: bible/reading/reading_preferences.py:73
+msgid "Space at each side. Small windows may reduce it."
+msgstr "양쪽 여백입니다. 창이 좁으면 줄어들 수 있습니다."
+
+#: bible/reading/reading_preferences.py:77
+msgid "Text alignment"
+msgstr "본문 정렬"
+
+#: bible/reading/reading_preferences.py:79
+msgid "Justified"
+msgstr "양쪽 맞춤"
+
+#: bible/reading/reading_preferences.py:79
+msgid "Start of line"
+msgstr "줄 시작에 맞춤"
+
+#: bible/reading/reading_preferences.py:83
+msgid "Immersive columns"
+msgstr "몰입 모드 열"
+
+#: bible/reading/reading_preferences.py:85
+msgid "Automatic"
+msgstr "자동"
+
+#: bible/reading/reading_preferences.py:85
+msgid "One column"
+msgstr "한 열"
+
+#: bible/reading/reading_preferences.py:87
+msgid "Colors"
+msgstr "색상"
+
+#: bible/reading/reading_preferences.py:135
+msgid "Reset reading settings"
+msgstr "읽기 설정 초기화"
+
+#: bible/reading/reading_preferences.py:172
+msgid "Unable to open the font chooser."
+msgstr "글꼴 선택 창을 열지 못했습니다."
+
+#: bible/reading/reading_preferences.py:281
+#, python-brace-format
+msgid "Unavailable font: {family}. A fallback is used."
+msgstr "{family} 글꼴을 이용할 수 없어 대체 글꼴을 사용합니다."
+
+#: bible/reading/reading_sync.py:273
+msgid "Introduction has no verified verse alignment."
+msgstr "서문에 대응하는 절을 확인하지 못했습니다."
 
 #: bible/reading/reading_tab.py:217
 msgid "Add a passage note"
@@ -699,6 +1927,14 @@ msgstr "구절에 메모 추가"
 #: bible/study/passage_study.py:91 bible/study/word_study.py:251
 msgid "Original text"
 msgstr "원문"
+
+#: bible/reading/reading_tab.py:219
+msgid "Copy verses without numbers"
+msgstr "절 번호 없이 복사"
+
+#: bible/reading/reading_tab.py:220
+msgid "Copy verses with reference"
+msgstr "참조와 함께 구절 복사"
 
 #: bible/reading/reading_tab.py:221
 msgid "Copy reference"
@@ -713,11 +1949,67 @@ msgstr "새 탭"
 msgid "Translation not installed"
 msgstr "번역본이 설치되지 않았습니다."
 
+#: bible/reading/reading_tab.py:314
+msgid "Choose or download a Bible. Downloaded texts are available offline."
+msgstr "성경을 선택하거나 다운로드하세요. 다운로드한 본문은 오프라인에서 읽을 수 있습니다."
+
+#: bible/reading/reading_tab.py:321
+msgid "This translation is no longer installed. Download it again or choose another translation."
+msgstr "이 번역본이 더 이상 설치되어 있지 않습니다. 다시 다운로드하거나 다른 번역본을 선택하세요."
+
+#: bible/reading/reading_tab.py:334
+msgid "This passage is unavailable. Opened the first available passage."
+msgstr "이 구절을 이용할 수 없어 읽을 수 있는 첫 구절을 열었습니다."
+
+#: bible/reading/reading_tab.py:379
+msgid "Ready"
+msgstr "준비됨"
+
+#: bible/reading/reading_tab.py:611
+msgid "Comparison translation unavailable."
+msgstr "비교 번역본을 이용할 수 없습니다."
+
+#: bible/reading/reading_tab.py:619 bible/study/study_panel.py:488
+msgid "Open a Bible passage to read its commentary."
+msgstr "주석을 읽으려면 성경 구절을 여세요."
+
+#: bible/reading/reading_tab.py:648
+msgid "This chapter is not available in this translation."
+msgstr "이 번역본에는 이 장이 없습니다."
+
+#: bible/reading/reading_tab.py:729
+msgid "Automatic following unavailable. Reading independently."
+msgstr "자동으로 따라갈 수 없어 각 창을 따로 스크롤합니다."
+
+#: bible/reading/reading_tab.py:955
+msgid "History resource unavailable. The passage has been kept."
+msgstr "읽기 기록에 있는 자료를 이용할 수 없습니다. 구절은 유지되었습니다."
+
+#: bible/reference_preview.py:24
+msgid "Source heading"
+msgstr "출처 제목"
+
+#: bible/reference_preview.py:149
+msgid "Passage preview"
+msgstr "구절 미리 보기"
+
 #: bible/reference_preview.py:152 bible/study/passage_study.py:48
 #: bible/study/passage_study.py:49 bible/study/word_study.py:31
 #: bible/study/word_study.py:32
 msgid "Close"
 msgstr "닫기"
+
+#: bible/reference_preview.py:161
+msgid "No active Bible translation"
+msgstr "사용 중인 성경 번역본 없음"
+
+#: bible/reference_preview.py:164 bible/reference_preview.py:256
+msgid "Translation unavailable."
+msgstr "번역본을 이용할 수 없습니다."
+
+#: bible/reference_preview.py:185
+msgid "Local passage text"
+msgstr "기기에 저장된 구절 본문"
 
 #: bible/reference_preview.py:198
 msgid "Open in current tab"
@@ -727,23 +2019,140 @@ msgstr "현재 탭에서 열기"
 msgid "Open in new tab"
 msgstr "새 탭에서 열기"
 
+#: bible/reference_preview.py:227
+msgid "Beginning of passage; open it to read more."
+msgstr "구절의 시작 부분입니다. 계속 읽으려면 구절을 여세요."
+
+#: bible/reference_preview.py:239
+msgid "Open an installed Bible translation to preview this reference."
+msgstr "이 참조를 미리 보려면 설치된 성경 번역본을 여세요."
+
+#: bible/reference_preview.py:241 bible/study/place_cards.py:182
+#: bible/study/place_cards.py:527 bible/study/study_panel.py:548
+#: bible/study/study_references.py:421 bible/study/study_references.py:502
+#: bible/study/study_search.py:763 bible/study/word_study.py:494
+msgid "No verified alignment for this passage."
+msgstr "이 구절에 대응하는 구절을 확인하지 못했습니다."
+
 #: bible/reference_preview.py:243 bible/study/place_cards.py:529
 #: bible/study/study_references.py:504 bible/study/study_search.py:765
 #: bible/study/word_study.py:488 bible/study/word_study.py:836
 msgid "This passage is unavailable in the selected translation."
 msgstr "선택한 번역본에는 이 구절이 없습니다."
 
+#: bible/resource_details.py:113
+msgid "Copyright"
+msgstr "저작권"
+
+#: bible/resource_details.py:114
+msgid "Rights holder"
+msgstr "권리자"
+
+#: bible/resource_details.py:115
+msgid "Conditions"
+msgstr "이용 조건"
+
+#: bible/resource_details.py:116
+msgid "Contact"
+msgstr "연락처"
+
+#: bible/resource_details.py:117
+msgid "Contact name"
+msgstr "담당자 이름"
+
+#: bible/resource_details.py:118
+msgid "Contact address"
+msgstr "연락처 주소"
+
+#: bible/resource_details.py:119
+msgid "Copyright date"
+msgstr "저작권 날짜"
+
+#: bible/resource_details.py:120
+msgid "Copyright notice"
+msgstr "저작권 고지"
+
+#: bible/resource_details.py:121
+msgid "Distribution conditions"
+msgstr "배포 조건"
+
+#: bible/resource_details.py:142 bible/resource_details.py:179
+msgid "Original source notice"
+msgstr "출처의 원래 고지"
+
+#: bible/resource_details.py:197
+msgid "Access key required. Encrypted resources are not supported."
+msgstr "접근 키가 필요합니다. 암호화된 자료는 지원하지 않습니다."
+
+#: bible/resource_details.py:199
+msgid "Unsupported format."
+msgstr "지원하지 않는 형식입니다."
+
+#: bible/resource_details.py:201
+msgid "Distributed by the source. Download is checked before installation."
+msgstr "출처에서 배포합니다. 설치 전에 다운로드를 확인합니다."
+
+#: bible/resource_details.py:207
+msgid "Numbering supplied by this edition"
+msgstr "이 판본에서 제공한 번호 체계"
+
+#: bible/resource_details.py:209
+msgid "Automatic verse alignment with other editions is unavailable. Independent parallel reading remains available."
+msgstr "다른 판본과 절을 자동으로 맞출 수 없습니다. 나란히 놓고 따로 읽을 수 있습니다."
+
+#: bible/resource_details.py:220
+msgid "Source edition"
+msgstr "출처 판본"
+
+#: bible/resource_details.py:222
+msgid "Source edition metadata could not be verified."
+msgstr "출처 판본 정보를 확인하지 못했습니다."
+
 #: bible/resource_details.py:247
 msgid "Study resources"
 msgstr "연구 자료"
+
+#: bible/resource_details.py:255
+#, python-brace-format
+msgid "Author: {author}"
+msgstr "저자: {author}"
+
+#: bible/resource_details.py:262
+msgid "Version notes (source)"
+msgstr "버전 정보(출처)"
+
+#: bible/resource_details.py:267
+#, python-brace-format
+msgid "Verse numbering: {numbering}"
+msgstr "절 번호 체계: {numbering}"
 
 #: bible/resource_details.py:271
 msgid "Conditions and attribution:"
 msgstr "이용 조건 및 저작자 표시:"
 
+#: bible/resource_details.py:277
+msgid "No additional conditions supplied by the source."
+msgstr "출처에서 추가 이용 조건을 제공하지 않았습니다."
+
+#: bible/resource_details.py:281
+msgid "Check the source conditions before downloading. Availability does not grant redistribution rights."
+msgstr "다운로드하기 전에 출처의 이용 조건을 확인하세요. 자료를 이용할 수 있어도 재배포 권한이 생기지는 않습니다."
+
+#: bible/search_terms.py:63
+msgid "Close the quoted phrase before searching."
+msgstr "검색하기 전에 닫는 따옴표를 입력하세요."
+
 #: bible/search_terms.py:68
 msgid "Enter a word or phrase."
 msgstr "단어 또는 구문을 입력하세요."
+
+#: bible/shared_ui.py:23
+msgid "Confirm"
+msgstr "확인"
+
+#: bible/source_credit.py:38 bible/study/study_search.py:210
+msgid "Source and license"
+msgstr "출처 및 라이선스"
 
 #: bible/source_note_marker.py:39
 msgid "Translation notes"
@@ -757,6 +2166,22 @@ msgstr "구절 연구"
 msgid "Choose a Bible passage to study."
 msgstr "연구할 성경 구절을 선택하세요."
 
+#: bible/study/passage_study.py:96
+msgid "Map"
+msgstr "지도"
+
+#: bible/study/place_cards.py:17
+msgid "Known identification"
+msgstr "확인된 장소"
+
+#: bible/study/place_cards.py:18
+msgid "Probable identification"
+msgstr "가능성이 높은 장소"
+
+#: bible/study/place_cards.py:19
+msgid "Disputed identification"
+msgstr "논쟁 중인 장소"
+
 #: bible/study/place_cards.py:57 bible/study/place_cards.py:144
 msgid "Places in this passage"
 msgstr "이 구절에 나오는 장소"
@@ -767,17 +2192,126 @@ msgstr "이 구절에 나오는 장소"
 msgid "Studied passage: {passage}"
 msgstr "연구 중인 구절: {passage}"
 
+#: bible/study/place_cards.py:87
+msgid "Download place data"
+msgstr "장소 데이터 다운로드"
+
+#: bible/study/place_cards.py:173
+msgid "Open a Bible passage to see its places."
+msgstr "관련 장소를 보려면 성경 구절을 여세요."
+
+#: bible/study/place_cards.py:176
+msgid "Download place data once to use it offline."
+msgstr "장소 데이터를 한 번 다운로드하면 오프라인에서 이용할 수 있습니다."
+
+#: bible/study/place_cards.py:186
+msgid "Loading places…"
+msgstr "장소를 불러오는 중…"
+
+#: bible/study/place_cards.py:198
+msgid "Place data is unavailable. Download it again from Library."
+msgstr "장소 데이터를 이용할 수 없습니다. 라이브러리에서 다시 다운로드하세요."
+
 #: bible/study/place_cards.py:203
 #, python-brace-format
 msgid "{count} recorded place."
 msgid_plural "{count} recorded places."
 msgstr[0] "기록된 장소 {count}곳."
 
+#: bible/study/place_cards.py:207
+msgid "No places recorded for this passage."
+msgstr "이 구절에 기록된 장소가 없습니다."
+
 #: bible/study/place_cards.py:240 bible/study/study_references.py:515
 #, python-brace-format
 msgid "Related to {count} selected verse."
 msgid_plural "Related to {count} selected verses."
 msgstr[0] "선택한 {count}개 절과 관련 있습니다."
+
+#: bible/study/place_cards.py:290
+msgid "Several proposed locations"
+msgstr "여러 후보 위치"
+
+#: bible/study/place_cards.py:292
+msgid "Unknown location"
+msgstr "위치 알 수 없음"
+
+#: bible/study/place_cards.py:328
+msgid "Names recorded by the source"
+msgstr "출처에 기록된 이름"
+
+#: bible/study/place_cards.py:353
+msgid "Map unavailable; place information and references remain available."
+msgstr "지도를 이용할 수 없습니다. 장소 정보와 참조는 계속 이용할 수 있습니다."
+
+#: bible/study/place_cards.py:359
+msgid "No identified location; no map pin is shown."
+msgstr "확인된 위치가 없어 지도에 표시하지 않습니다."
+
+#: bible/study/place_cards.py:372
+#, python-brace-format
+msgid "{count} source proposals for this site"
+msgstr "출처에서 제안한 위치: {count}곳"
+
+#: bible/study/place_cards.py:388
+msgid "Other proposed locations have not been identified on the map."
+msgstr "아직 지도에서 확인하지 못한 다른 후보 위치가 있습니다."
+
+#: bible/study/place_cards.py:404
+msgid "Coordinate source"
+msgstr "좌표 출처"
+
+#: bible/study/place_cards.py:410
+msgid "Sources and evidence"
+msgstr "출처와 근거"
+
+#: bible/study/place_cards.py:416
+msgid "Related Bible references"
+msgstr "관련 성경 참조"
+
+#: bible/study/place_cards.py:486
+msgid "Approximate location"
+msgstr "대략적인 위치"
+
+#: bible/study/place_cards.py:488
+msgid "Within the proposed modern settlement"
+msgstr "후보로 제시된 현대 정착지 안"
+
+#: bible/study/place_cards.py:490
+msgid "Near this location"
+msgstr "이 위치 근처"
+
+#: bible/study/place_cards.py:491
+msgid "Along this geographical feature"
+msgstr "이 지형을 따라"
+
+#: bible/study/place_cards.py:492
+msgid "On this geographical feature"
+msgstr "이 지형에 있음"
+
+#: bible/study/place_cards.py:493
+msgid "Within this area"
+msgstr "이 지역 안"
+
+#: bible/study/place_cards.py:494
+msgid "Around this location"
+msgstr "이 위치 주변"
+
+#: bible/study/place_map.py:61 bible/study/place_map.py:82
+msgid "Loading map…"
+msgstr "지도를 불러오는 중…"
+
+#: bible/study/place_map.py:91
+msgid "Modern map with proposed historical locations"
+msgstr "추정 역사적 위치를 표시한 현대 지도"
+
+#: bible/study/place_map.py:129
+msgid "Proposed modern locations"
+msgstr "후보로 제시된 현대 위치"
+
+#: bible/study/place_map.py:142
+msgid "Map unavailable offline or because of a connection error."
+msgstr "오프라인 상태이거나 연결 오류가 있어 지도를 이용할 수 없습니다."
 
 #: bible/study/search_popover.py:26
 msgid "Themes"
@@ -795,6 +2329,10 @@ msgstr "연구 패널 숨기기"
 msgid "Choose a commentary"
 msgstr "주석 선택"
 
+#: bible/study/study_panel.py:82 bible/study/study_panel.py:983
+msgid "Read in immersive mode"
+msgstr "몰입 모드에서 읽기"
+
 #: bible/study/study_panel.py:110 bible/workspace_selector.py:19
 msgid "Notes"
 msgstr "메모"
@@ -802,6 +2340,10 @@ msgstr "메모"
 #: bible/study/study_panel.py:111 bible/study/study_references.py:329
 msgid "References"
 msgstr "참조"
+
+#: bible/study/study_panel.py:149 bible/study/study_panel.py:187
+msgid "Commentary text"
+msgstr "주석서 본문"
 
 #: bible/study/study_panel.py:205
 msgid "Download a commentary"
@@ -811,6 +2353,32 @@ msgstr "주석서 다운로드"
 msgid "No commentary available"
 msgstr "사용 가능한 주석서가 없습니다"
 
+#: bible/study/study_panel.py:214
+msgid "This resource has no commentary in this chapter."
+msgstr "이 자료에는 이 장의 주석이 없습니다."
+
+#: bible/study/study_panel.py:289 bible/study/study_panel.py:1130
+#: bible/study/study_resize.py:171
+msgid "Unable to save study preferences."
+msgstr "연구 설정을 저장하지 못했습니다."
+
+#: bible/study/study_panel.py:420
+#, python-brace-format
+msgid "{name} (Missing commentary)"
+msgstr "{name}(주석서를 이용할 수 없음)"
+
+#: bible/study/study_panel.py:422
+msgid "Download more…"
+msgstr "더 다운로드…"
+
+#: bible/study/study_panel.py:466
+msgid "Choose or download a commentary."
+msgstr "주석서를 선택하거나 다운로드하세요."
+
+#: bible/study/study_panel.py:469
+msgid "This commentary is no longer installed. Choose another or download it again."
+msgstr "이 주석서는 더 이상 설치되어 있지 않습니다. 다른 주석서를 선택하거나 다시 다운로드하세요."
+
 #: bible/study/study_panel.py:520
 msgid "Unable to read this commentary."
 msgstr "이 주석서를 읽을 수 없습니다."
@@ -819,21 +2387,77 @@ msgstr "이 주석서를 읽을 수 없습니다."
 msgid "No commentary for this passage."
 msgstr "이 구절의 주석서가 없습니다."
 
+#: bible/study/study_panel.py:584
+msgid "This passage includes introductory text, shown with the commentary."
+msgstr "이 구절에는 서문이 포함되어 있어 주석과 함께 표시합니다."
+
+#: bible/study/study_panel.py:587
+msgid "This passage includes introductory text without a separate commentary introduction. Showing the aligned verse."
+msgstr "이 구절에 서문이 포함되어 있지만 별도의 주석 항목은 없습니다. 대응하는 절을 표시합니다."
+
+#: bible/study/study_panel.py:1050
+msgid "Commentary resumed. The Bible passage is unchanged."
+msgstr "주석서 읽기를 다시 시작했습니다. 성경 구절은 바뀌지 않았습니다."
+
 #: bible/study/study_references.py:58 bible/study/study_references.py:173
 msgid "Download reference data"
 msgstr "상호 참조 데이터 다운로드"
+
+#: bible/study/study_references.py:63
+msgid "Back to first references"
+msgstr "첫 참조로 돌아가기"
 
 #: bible/study/study_references.py:108
 msgid "Loading references…"
 msgstr "참조를 불러오는 중…"
 
+#: bible/study/study_references.py:118 bible/study/study_references.py:161
+msgid "View all"
+msgstr "모두 보기"
+
 #: bible/study/study_references.py:136
 msgid "No cross-references"
 msgstr "상호 참조 없음"
 
+#: bible/study/study_references.py:137
+msgid "No biblical cross-references are available for this passage."
+msgstr "이 구절에 대한 성경 상호 참조가 없습니다."
+
 #: bible/study/study_references.py:158 bible/study/study_references.py:204
 msgid "Cross-references"
 msgstr "상호 참조"
+
+#: bible/study/study_references.py:176 bible/study/study_references.py:330
+msgid "Open a Bible passage to see its references."
+msgstr "참조를 보려면 성경 구절을 여세요."
+
+#: bible/study/study_references.py:224
+msgid "Updating references…"
+msgstr "참조를 업데이트하는 중…"
+
+#: bible/study/study_references.py:230
+msgid "Updating references. Previous results are temporarily unavailable."
+msgstr "참조를 업데이트하고 있어 이전 결과를 잠시 이용할 수 없습니다."
+
+#: bible/study/study_references.py:412
+msgid "Download OpenBible reference data once to use it offline."
+msgstr "OpenBible 참조 데이터를 한 번 다운로드하면 오프라인에서 이용할 수 있습니다."
+
+#: bible/study/study_references.py:450
+msgid "Reference data is unavailable. Download it again from Library."
+msgstr "참조 데이터를 이용할 수 없습니다. 라이브러리에서 다시 다운로드하세요."
+
+#: bible/study/study_references.py:456
+msgid "No cross-references for this passage."
+msgstr "이 구절에 대한 상호 참조가 없습니다."
+
+#: bible/study/study_resize.py:24
+msgid "Resize study panel: drag or use Left/Right arrow keys"
+msgstr "연구 패널 크기를 바꾸려면 경계를 끌거나 왼쪽 또는 오른쪽 화살표를 누르세요"
+
+#: bible/study/study_resize.py:25
+msgid "Resize study panel"
+msgstr "연구 패널 크기 조절"
 
 #: bible/study/study_search.py:51
 msgid "A word or phrase…"
@@ -855,6 +2479,10 @@ msgstr "검색 범위"
 msgid "Searching…"
 msgstr "검색 중…"
 
+#: bible/study/study_search.py:108 bible/study/study_search.py:110
+msgid "Search syntax"
+msgstr "검색 문법"
+
 #: bible/study/study_search.py:122
 msgid "Download topic data"
 msgstr "주제 데이터 다운로드"
@@ -867,9 +2495,38 @@ msgstr "모든 주제"
 msgid "More results"
 msgstr "결과 더 보기"
 
+#: bible/study/study_search.py:230
+msgid "Community suggestions; explore the context."
+msgstr "커뮤니티에서 제안한 결과입니다. 문맥을 살펴보세요."
+
+#: bible/study/study_search.py:259
+msgid "Enter a phrase and press Enter."
+msgstr "구문을 입력하고 Enter를 누르세요."
+
+#: bible/study/study_search.py:351
+#, python-brace-format
+msgid "{count} reviewed themes"
+msgstr "검토된 주제: {count}개"
+
+#: bible/study/study_search.py:354
+msgid "All words first, then strong close matches. Quoted phrases stay exact. Supported Latin accents are ignored."
+msgstr "모든 단어가 일치하는 결과를 먼저 표시하고 유사한 결과를 이어서 표시합니다. 따옴표 안의 구문은 그대로 검색합니다. 지원하는 라틴 문자 발음 구별 기호는 검색에서 무시합니다."
+
 #: bible/study/study_search.py:426
 msgid "Whole Bible"
 msgstr "성경 전체"
+
+#: bible/study/study_search.py:429
+msgid "Current Book"
+msgstr "현재 성경 책"
+
+#: bible/study/study_search.py:490 bible/study/study_search.py:633
+msgid "Download topic data once to explore it offline."
+msgstr "주제 데이터를 한 번 다운로드하면 오프라인에서 살펴볼 수 있습니다."
+
+#: bible/study/study_search.py:494
+msgid "No topic in the supported vocabulary. Try a shorter word."
+msgstr "사용할 수 있는 어휘에 해당 주제가 없습니다. 더 짧은 단어를 입력해 보세요."
 
 #: bible/study/study_search.py:545
 msgid "Choose an installed translation."
@@ -891,9 +2548,70 @@ msgstr[0] "결과 {count}개"
 msgid "No matching passages."
 msgstr "일치하는 구절이 없습니다."
 
+#: bible/study/study_search.py:619
+msgid "Search unavailable. Check the installed resource and try again."
+msgstr "검색을 이용할 수 없습니다. 설치된 자료를 확인하고 다시 시도하세요."
+
+#: bible/study/study_search.py:659
+msgid "Enter a phrase of 1–200 characters."
+msgstr "1자에서 200자 사이의 구문을 입력하세요."
+
+#: bible/study/study_search.py:719
+msgid "Lemma occurrences in"
+msgstr "표제어가 등장하는 범위"
+
+#: bible/study/study_search.py:723 bible/study/word_study.py:611
+msgid "English lexical content"
+msgstr "영어 어휘 자료"
+
+#: bible/study/study_search.py:804
+msgid "Close match"
+msgstr "유사한 결과"
+
+#: bible/study/word_study.py:35 bible/study/word_study.py:405
+msgid "Explore the verse's words"
+msgstr "이 절에 쓰인 단어 살펴보기"
+
+#: bible/study/word_study.py:39 bible/study/word_study.py:41
+msgid "About original words"
+msgstr "원어 단어 정보"
+
+#: bible/study/word_study.py:82
+msgid "Select a word to discover its meaning."
+msgstr "뜻을 보려면 단어를 선택하세요."
+
+#: bible/study/word_study.py:321
+msgid "Download study data once to use word lookup offline."
+msgstr "연구 데이터를 한 번 다운로드하면 오프라인에서 단어를 찾을 수 있습니다."
+
+#: bible/study/word_study.py:324
+#, python-brace-format
+msgid "Download study data ({size} MB)"
+msgstr "연구 데이터 다운로드({size} MB)"
+
+#: bible/study/word_study.py:349
+msgid "Loading study data…"
+msgstr "연구 데이터를 불러오는 중…"
+
+#: bible/study/word_study.py:367
+msgid "Original text unavailable. Ordinary reading is unchanged."
+msgstr "원문을 이용할 수 없습니다. 일반 읽기는 계속 이용할 수 있습니다."
+
 #: bible/study/word_study.py:370
 msgid "Download study data"
 msgstr "연구 데이터 다운로드"
+
+#: bible/study/word_study.py:388
+msgid "Choose a supplied lexical entry. Dictionary senses are not a claim about this passage."
+msgstr "제공된 어휘 항목을 선택하세요. 사전의 뜻만으로 이 구절의 의미를 판단할 수 없습니다."
+
+#: bible/study/word_study.py:397 bible/study/word_study.py:630
+msgid "No lexical entry supplied for these identifiers."
+msgstr "이 식별자에 해당하는 어휘 항목이 없습니다."
+
+#: bible/study/word_study.py:410
+msgid "Original words do not necessarily match translation words one for one."
+msgstr "원어와 번역본의 단어가 일대일로 대응하지 않을 수 있습니다."
 
 #: bible/study/word_study.py:498
 msgid "Greek text"
@@ -903,9 +2621,145 @@ msgstr "그리스어 본문"
 msgid "Hebrew / Aramaic text"
 msgstr "히브리어 또는 아람어 본문"
 
+#: bible/study/word_study.py:507
+#, python-brace-format
+msgid "Source reference: {reference}"
+msgstr "출처 참조: {reference}"
+
+#: bible/study/word_study.py:556
+msgid "No words supplied for this mapped source verse."
+msgstr "대응하는 출처의 절에 단어 데이터가 없습니다."
+
+#: bible/study/word_study.py:560
+msgid "More verses"
+msgstr "절 더 보기"
+
+#: bible/study/word_study.py:568
+msgid "Lexical entries for the selected translation word"
+msgstr "선택한 번역 단어의 어휘 항목"
+
+#: bible/study/word_study.py:581
+msgid "Strong lexical lookup. Exact STEP token or extended-sense alignment is not established."
+msgstr "스트롱 번호로 검색합니다. STEP의 단어나 확장 의미와 정확히 대응하는지 확인되지 않았습니다."
+
+#: bible/study/word_study.py:642
+msgid "Dictionary meanings describe possible senses, not all meanings intended in this passage."
+msgstr "사전은 가능한 뜻을 보여줍니다. 이 구절에 해당하는 뜻은 문맥에 따라 달라집니다."
+
+#: bible/study/word_study.py:649
+msgid "Understand a Greek word"
+msgstr "그리스어 단어 이해하기"
+
+#: bible/study/word_study.py:651
+msgid "Understand a Hebrew word"
+msgstr "히브리어 단어 이해하기"
+
+#: bible/study/word_study.py:653
+msgid "Understand an Aramaic word"
+msgstr "아람어 단어 이해하기"
+
+#: bible/study/word_study.py:666
+msgid "Common meanings"
+msgstr "일반적인 뜻"
+
+#: bible/study/word_study.py:668
+msgid "No meaning supplied by the installed lexicon."
+msgstr "설치된 어휘집에 뜻이 없습니다."
+
+#: bible/study/word_study.py:673
+msgid "Lexical content"
+msgstr "어휘 자료"
+
+#: bible/study/word_study.py:679
+msgid "Noun"
+msgstr "명사"
+
+#: bible/study/word_study.py:680
+msgid "Verb"
+msgstr "동사"
+
+#: bible/study/word_study.py:681
+msgid "Adjective"
+msgstr "형용사"
+
+#: bible/study/word_study.py:682
+msgid "Adverb"
+msgstr "부사"
+
+#: bible/study/word_study.py:683
+msgid "Article"
+msgstr "관사"
+
+#: bible/study/word_study.py:684
+msgid "Preposition"
+msgstr "전치사"
+
+#: bible/study/word_study.py:685
+msgid "Conjunction"
+msgstr "접속사"
+
+#: bible/study/word_study.py:686
+msgid "Particle"
+msgstr "불변화사"
+
+#: bible/study/word_study.py:706 bible/study/word_study.py:818
+#, python-brace-format
+msgid "{tokens} source tokens · {verses} distinct verses"
+msgstr "출처 단어 단위: {tokens}개 · 서로 다른 절: {verses}개"
+
+#: bible/study/word_study.py:725
+msgid "See other occurrences"
+msgstr "다른 용례 보기"
+
+#: bible/study/word_study.py:735
+msgid "Occurrence data is unavailable."
+msgstr "용례 데이터를 이용할 수 없습니다."
+
+#: bible/study/word_study.py:739
+msgid "Linguistic details"
+msgstr "언어학 상세 정보"
+
+#: bible/study/word_study.py:741
+msgid "Dictionary headword"
+msgstr "사전 표제어"
+
+#: bible/study/word_study.py:795
+msgid "Other occurrences"
+msgstr "다른 용례"
+
+#: bible/study/word_study.py:799
+msgid "Lemma occurrences"
+msgstr "표제어 용례"
+
+#: bible/study/word_study.py:804
+msgid "Counts refer to this source corpus; a word can have different meanings in context."
+msgstr "집계는 이 출처 말뭉치에 해당합니다. 단어의 뜻은 문맥에 따라 달라질 수 있습니다."
+
 #: bible/study_resources.py:89
 msgid "Bible cross-references"
 msgstr "성경 상호 참조"
+
+#: bible/study_resources.py:100
+msgid "Biblical places and offline map"
+msgstr "성경의 장소와 오프라인 지도"
+
+#: bible/study_resources.py:126
+msgid "Curated French/English topics"
+msgstr "검토된 프랑스어 및 영어 주제"
+
+#: bible/study_resources.py:140 bible/study_resources.py:194
+#, python-brace-format
+msgid "Reviewed topic names: {revision}"
+msgstr "검토된 주제 이름: {revision}"
+
+#: bible/study_resources.py:147
+msgid "Greek and Hebrew word study"
+msgstr "그리스어 및 히브리어 단어 연구"
+
+#: bible/study_resources.py:157
+#, python-brace-format
+msgid "Download: {size} MB. Local index: about 275 MB; additional temporary update space is required."
+msgstr "다운로드: {size} MB. 기기의 색인: 약 275 MB. 업데이트하려면 추가 임시 공간이 필요합니다."
 
 #: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
 msgid "Study"
@@ -914,6 +2768,34 @@ msgstr "연구"
 #: bible/ui.py:169
 msgid "Immersive mode"
 msgstr "몰입 모드"
+
+#: bible/ui.py:196
+msgid "Download another Bible to compare translations."
+msgstr "번역본을 비교하려면 성경을 하나 더 다운로드하세요."
+
+#: bible/ui.py:203
+msgid "Stop comparison"
+msgstr "비교 종료"
+
+#: bible/ui.py:256
+msgid "Reading tools"
+msgstr "읽기 도구"
+
+#: bible/ui.py:579
+msgid "Unable to restore the session. The original file has been preserved."
+msgstr "세션을 복원하지 못했습니다. 원본 파일을 보존했습니다."
+
+#: bible/ui.py:581
+msgid "Session saving is disabled to preserve the original file."
+msgstr "원본 파일을 보존하기 위해 세션 저장을 끕니다."
+
+#: bible/ui.py:609
+msgid "Some installed Bibles could not be read. They are preserved. Retry from Library."
+msgstr "설치된 성경 중 일부를 읽지 못했습니다. 파일은 보존되었습니다. 라이브러리에서 다시 시도하세요."
+
+#: bible/ui.py:617
+msgid "Unable to load application preferences. Original file preserved."
+msgstr "앱 환경 설정을 불러오지 못했습니다. 원본 파일을 보존했습니다."
 
 #: bible/ui.py:998
 msgid "Download a Bible"
@@ -927,9 +2809,37 @@ msgstr "번역본 비교"
 msgid "Exit parallel view"
 msgstr "나란히 보기 종료"
 
+#: bible/ui.py:1735
+msgid "Open a Bible passage before creating a note."
+msgstr "메모를 만들기 전에 성경 구절을 여세요."
+
+#: bible/ui.py:1795
+msgid "Save or close the current note before opening another."
+msgstr "다른 메모를 열기 전에 현재 메모를 저장하거나 닫으세요."
+
+#: bible/ui.py:1823
+msgid "No compatible translation installed. The note remains available."
+msgstr "호환되는 번역본이 설치되어 있지 않습니다. 메모는 계속 이용할 수 있습니다."
+
+#: bible/ui.py:1868
+msgid "Unable to save the session."
+msgstr "세션을 저장하지 못했습니다."
+
 #: bible/workspace_selector.py:27
 msgid "Application space"
 msgstr "앱 작업 공간"
+
+#: bible/youversion_install.py:344
+msgid "Translation conversion or verification failed. No resource was installed."
+msgstr "번역본 변환 또는 확인에 실패했습니다. 자료가 설치되지 않았습니다."
+
+#: bible/youversion_install.py:396
+msgid "Confirm the source conditions before downloading."
+msgstr "다운로드하기 전에 출처의 이용 조건을 확인하세요."
+
+#: bible/youversion_install.py:407
+msgid "Source conditions or edition changed. Refresh the catalogue and review them again."
+msgstr "출처의 이용 조건 또는 판본이 변경되었습니다. 카탈로그를 새로 고치고 다시 확인하세요."
 
 #: packaging/io.github.icfmp.Bible.desktop:4
 msgid "Read downloaded Bible translations"

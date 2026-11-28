@@ -1,31 +1,34 @@
 # Locale review for v1
 
 English source messages and the active French catalogue are maintained together
-with application changes. The eight additional catalogues for #301 cover 207 of
-665 extracted entries each. The remaining 458 entries per locale fall back to
-English in a preview. Draft coverage includes common reading, navigation, search,
-notes, study and Library actions, onboarding, the AppStream description and the
-launcher. Full error flows and detailed study terminology remain open.
+with application changes. Each of the eight additional catalogues for #301
+drafts all 665 entries in the current template. Coverage includes reading,
+navigation, search, annotations, Study, Library, installation and error
+messages, accessibility labels, onboarding and desktop metadata. Native
+speakers still need to review the language and terminology. Dynamic provider
+diagnostics and source material can appear in their original language.
 
 | Locale | Draft messages | Human review | Installed GTK preview | Merged | Packaged | Published |
 | --- | ---: | --- | --- | --- | --- | --- |
-| Spanish (\`es\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Brazilian Portuguese (\`pt_BR\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| German (\`de\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Italian (\`it\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Russian (\`ru\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Polish (\`pl\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Indonesian (\`id\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
-| Korean (\`ko\`) | 207/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Spanish (\`es\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Brazilian Portuguese (\`pt_BR\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| German (\`de\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Italian (\`it\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Russian (\`ru\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Polish (\`pl\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Indonesian (\`id\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
+| Korean (\`ko\`) | 665/665 | Pending | Passed, mounted draft | Pending | Pending | Pending |
 
-The eight drafts compiled with gettext 0.21. GTK 4.20.4 and libadwaita 1.8.8
-used the checkout application and mounted MO files inside the installed
-GNOME 49 Flatpak runtime under Xvfb. At 510 px, each locale opened Genesis 1
+The eight drafts compiled with GNU gettext 0.21 and 0.23.1. A scratch\nmetadata build generated the localized launcher and AppStream text, including\nthe Brazilian Portuguese regional tag. GTK 4.20.4 and libadwaita 1.8.8 under Xvfb ran the installed, signed
+0.1.0-alpha.48 application code from /app. The test supplied the draft MO
+files in a separate mounted preview directory. At 510 px, each locale opened Genesis 1
 in the local French Segond module, the passage picker, text search, Study,
 Notes and the Library. Return searched for \`Dieu\` in the active resource
 and found 3,637 results in each preview. Escape closed the search popover.
 The Library filter stayed on German in every run. The recorded number and
 plural probes include Polish and Russian forms for 1, 2, 5, 11, 21 and 22.
+The JSON receipt records the exact source and Flatpak commits, locally
+formatted dates, the study title and the unchanged canonical reference.
 The checks cover a representative offline session. Desktop input methods,
 native sorting, installer flows and the full localized interface need review.
 
