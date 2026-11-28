@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bible\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 18:30+0000\n"
+"POT-Creation-Date: 2026-11-28 18:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,7 +24,7 @@ msgid "Original translation unavailable."
 msgstr ""
 
 #: bible/annotations_ui/annotation_card.py:71
-#: bible/annotations_ui/notes_window.py:1762
+#: bible/annotations_ui/notes_window.py:1766
 msgid "This highlight changed elsewhere. Reopen it before editing."
 msgstr ""
 
@@ -55,7 +55,7 @@ msgstr ""
 #: bible/annotations_ui/annotation_card.py:147
 #: bible/annotations_ui/annotation_card.py:152
 #: bible/annotations_ui/highlight_ui.py:143
-#: bible/annotations_ui/notes_window.py:1225
+#: bible/annotations_ui/notes_window.py:1229
 msgid "Highlight actions"
 msgstr ""
 
@@ -79,7 +79,7 @@ msgid "Search highlighted passages"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:225
-#: bible/annotations_ui/notes_window.py:1543
+#: bible/annotations_ui/notes_window.py:1547
 msgid "Highlights unavailable. The original file is preserved."
 msgstr ""
 
@@ -92,17 +92,17 @@ msgid "No installed translation can open this highlight. The highlight is retain
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:264
-#: bible/annotations_ui/notes_window.py:1921
+#: bible/annotations_ui/notes_window.py:1925
 msgid "Back up highlights"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:264
-#: bible/annotations_ui/notes_window.py:1921
+#: bible/annotations_ui/notes_window.py:1925
 msgid "Restore highlights"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:269
-#: bible/annotations_ui/notes_window.py:1924 bible/application_surfaces.py:328
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
 #: bible/catalogue/catalogue_window.py:835
 #: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
 msgid "Open"
@@ -111,39 +111,39 @@ msgstr ""
 #: bible/annotations_ui/highlight_ui.py:269
 #: bible/annotations_ui/notes_window.py:221
 #: bible/annotations_ui/notes_window.py:685
-#: bible/annotations_ui/notes_window.py:867
-#: bible/annotations_ui/notes_window.py:1924 bible/application_surfaces.py:328
+#: bible/annotations_ui/notes_window.py:869
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
 msgid "Save"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:270
-#: bible/annotations_ui/notes_window.py:868
-#: bible/annotations_ui/notes_window.py:1925 bible/application_surfaces.py:329
+#: bible/annotations_ui/notes_window.py:870
+#: bible/annotations_ui/notes_window.py:1929 bible/application_surfaces.py:329
 #: bible/catalogue/catalogue_window.py:453
-#: bible/catalogue/catalogue_window.py:2146
+#: bible/catalogue/catalogue_window.py:2147
 #: bible/catalogue/module_management.py:174
 #: bible/catalogue/module_management.py:300 bible/shared_ui.py:22
 msgid "Cancel"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:284
-#: bible/annotations_ui/notes_window.py:884
-#: bible/annotations_ui/notes_window.py:1939 bible/application_surfaces.py:342
+#: bible/annotations_ui/notes_window.py:886
+#: bible/annotations_ui/notes_window.py:1943 bible/application_surfaces.py:342
 msgid "Choose a local file."
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:291
-#: bible/annotations_ui/notes_window.py:1946
+#: bible/annotations_ui/notes_window.py:1950
 msgid "Done"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:298
-#: bible/annotations_ui/notes_window.py:1953
+#: bible/annotations_ui/notes_window.py:1957
 msgid "Restore highlights?"
 msgstr ""
 
 #: bible/annotations_ui/highlight_ui.py:300
-#: bible/annotations_ui/notes_window.py:1955
+#: bible/annotations_ui/notes_window.py:1959
 msgid "Merge the backup with existing highlights. Notes and translations are unchanged."
 msgstr ""
 
@@ -241,12 +241,12 @@ msgstr ""
 
 #: bible/annotations_ui/notes_window.py:250
 #: bible/annotations_ui/notes_window.py:254
-#: bible/annotations_ui/notes_window.py:1227
+#: bible/annotations_ui/notes_window.py:1231
 msgid "Open in Bible"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:265
-#: bible/annotations_ui/notes_window.py:1623
+#: bible/annotations_ui/notes_window.py:1627
 msgid "Excerpt"
 msgstr ""
 
@@ -359,17 +359,17 @@ msgid "Search notes or references"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:765
-#: bible/annotations_ui/notes_window.py:1147
+#: bible/annotations_ui/notes_window.py:1151
 msgid "Bible order"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:765
-#: bible/annotations_ui/notes_window.py:1147
+#: bible/annotations_ui/notes_window.py:1151
 msgid "Most recent"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:765
-#: bible/annotations_ui/notes_window.py:1147
+#: bible/annotations_ui/notes_window.py:1151
 msgid "Oldest first"
 msgstr ""
 
@@ -382,18 +382,15 @@ msgid "All passages"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:835
-msgid "Created"
-msgstr ""
-
-#: bible/annotations_ui/notes_window.py:835
-msgid "Modified"
-msgstr ""
-
-#: bible/annotations_ui/notes_window.py:845
-msgid "No matching note."
+#, python-brace-format
+msgid "Created: {created} · Modified: {modified}"
 msgstr ""
 
 #: bible/annotations_ui/notes_window.py:847
+msgid "No matching note."
+msgstr ""
+
+#: bible/annotations_ui/notes_window.py:849
 #, python-brace-format
 msgid "{count} note"
 msgid_plural "{count} notes"
@@ -401,137 +398,138 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Open is the confirmation button for selecting a backup file.
-#: bible/annotations_ui/notes_window.py:862
+#: bible/annotations_ui/notes_window.py:864
 msgctxt "file chooser"
 msgid "Open"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:864
+#: bible/annotations_ui/notes_window.py:866
 msgid "Back up notes"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:864
+#: bible/annotations_ui/notes_window.py:866
 msgid "Restore notes"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:871
+#: bible/annotations_ui/notes_window.py:873
 msgid "Notes backup (JSON)"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:895
+#: bible/annotations_ui/notes_window.py:897
 msgid "Notes backup saved."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:907
-msgid "Restore complete. Added / already present / copies kept"
+#: bible/annotations_ui/notes_window.py:910
+#, python-brace-format
+msgid "Restore complete. Added / already present / copies kept: {added} / {skipped} / {conflicts}"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:930
+#: bible/annotations_ui/notes_window.py:934
 msgid "Filter by label"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:940
+#: bible/annotations_ui/notes_window.py:944
 msgid "Search labels"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1012
+#: bible/annotations_ui/notes_window.py:1016
 msgid "Remove filter"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1034
+#: bible/annotations_ui/notes_window.py:1038
 msgid "Today"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1036
+#: bible/annotations_ui/notes_window.py:1040
 msgid "Yesterday"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1080
+#: bible/annotations_ui/notes_window.py:1084
 msgid "Notes and highlights"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1089
-#: bible/annotations_ui/notes_window.py:1091
+#: bible/annotations_ui/notes_window.py:1093
+#: bible/annotations_ui/notes_window.py:1095
 msgid "Show filters"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1108
-#: bible/annotations_ui/notes_window.py:1478
+#: bible/annotations_ui/notes_window.py:1112
+#: bible/annotations_ui/notes_window.py:1482
 msgid "All"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1120
-#: bible/annotations_ui/notes_window.py:1471
+#: bible/annotations_ui/notes_window.py:1124
+#: bible/annotations_ui/notes_window.py:1475
 msgid "All books"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1121
+#: bible/annotations_ui/notes_window.py:1125
 msgid "Book"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1130
+#: bible/annotations_ui/notes_window.py:1134
 msgid "All colors"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1133
+#: bible/annotations_ui/notes_window.py:1137
 msgid "Highlight color"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1143
+#: bible/annotations_ui/notes_window.py:1147
 msgid "Search annotations"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1153
+#: bible/annotations_ui/notes_window.py:1157
 msgid "Sort annotations"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1159
+#: bible/annotations_ui/notes_window.py:1163
 msgid "Date sorting uses annotation modification dates. Highlights without dates follow in Bible order."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1197
+#: bible/annotations_ui/notes_window.py:1201
 msgid "Back to annotations"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1270
+#: bible/annotations_ui/notes_window.py:1274
 msgid "Other annotations on this passage"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1288
+#: bible/annotations_ui/notes_window.py:1292
 msgid "Choose an annotation"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1289
+#: bible/annotations_ui/notes_window.py:1293
 msgid "Your annotations remain available offline."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1535
+#: bible/annotations_ui/notes_window.py:1539
 msgid "No matching annotations."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1537
+#: bible/annotations_ui/notes_window.py:1541
 msgid "No annotations yet."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1600
+#: bible/annotations_ui/notes_window.py:1604
 msgid "Install a Bible to display this passage. Your annotation is kept."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1616
+#: bible/annotations_ui/notes_window.py:1620
 msgid "Displayed in"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1627
+#: bible/annotations_ui/notes_window.py:1631
 #: bible/annotations_ui/passage_notes.py:507
 #: bible/annotations_ui/passage_notes.py:536
 msgid "Passage unavailable or no verified alignment."
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1628
+#: bible/annotations_ui/notes_window.py:1632
 msgid "Original source"
 msgstr ""
 
-#: bible/annotations_ui/notes_window.py:1714
+#: bible/annotations_ui/notes_window.py:1718
 msgid "See all"
 msgstr ""
 
@@ -641,7 +639,7 @@ msgid "Keyboard Shortcuts"
 msgstr ""
 
 #: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
-#: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:2
+#: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
 #: packaging/io.github.icfmp.Bible.metainfo.xml:4
 msgid "Bible"
 msgstr ""
@@ -796,13 +794,13 @@ msgstr ""
 msgid "Search resources"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:213 bible/resource_details.py:254
+#: bible/catalogue/catalogue_window.py:213
 msgid "Resource type"
 msgstr ""
 
 #: bible/catalogue/catalogue_window.py:218
 #: bible/catalogue/catalogue_window.py:645
-#: bible/catalogue/language_picker.py:135 bible/resource_details.py:256
+#: bible/catalogue/language_picker.py:135
 msgid "Language"
 msgstr ""
 
@@ -813,7 +811,7 @@ msgstr ""
 #: bible/catalogue/catalogue_window.py:227
 #: bible/catalogue/catalogue_window.py:366
 #: bible/catalogue/catalogue_window.py:649
-#: bible/catalogue/catalogue_window.py:1513 bible/resource_details.py:257
+#: bible/catalogue/catalogue_window.py:1513
 msgid "Source"
 msgstr ""
 
@@ -857,7 +855,7 @@ msgstr ""
 msgid "Source and attribution"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:368 bible/resource_details.py:258
+#: bible/catalogue/catalogue_window.py:368
 msgid "Text source"
 msgstr ""
 
@@ -865,7 +863,7 @@ msgstr ""
 msgid "License and conditions of use"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:375 bible/resource_details.py:266
+#: bible/catalogue/catalogue_window.py:375
 msgid "License"
 msgstr ""
 
@@ -881,7 +879,7 @@ msgstr ""
 #: bible/catalogue/catalogue_window.py:433
 #: bible/catalogue/catalogue_window.py:797
 #: bible/catalogue/catalogue_window.py:1802
-#: bible/catalogue/catalogue_window.py:1992
+#: bible/catalogue/catalogue_window.py:1993
 msgid "Downloading"
 msgstr ""
 
@@ -1080,7 +1078,7 @@ msgstr ""
 msgid "License details"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1546 bible/resource_details.py:273
+#: bible/catalogue/catalogue_window.py:1546 bible/resource_details.py:274
 msgid "Loading edition details…"
 msgstr ""
 
@@ -1112,8 +1110,8 @@ msgstr ""
 
 #: bible/catalogue/catalogue_window.py:1881
 #: bible/catalogue/catalogue_window.py:1883
-#: bible/catalogue/catalogue_window.py:2017
-#: bible/catalogue/catalogue_window.py:2034
+#: bible/catalogue/catalogue_window.py:2018
+#: bible/catalogue/catalogue_window.py:2035
 #: bible/catalogue/module_management.py:346 bible/youversion_install.py:135
 msgid "Download cancelled."
 msgstr ""
@@ -1130,84 +1128,84 @@ msgstr ""
 msgid "Retry using the same button."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1970
+#: bible/catalogue/catalogue_window.py:1971
 msgid "Preparing the translation…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1972
+#: bible/catalogue/catalogue_window.py:1973
 msgid "Preparing study data…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1978
+#: bible/catalogue/catalogue_window.py:1979
 msgid "Converting the translation…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1979
+#: bible/catalogue/catalogue_window.py:1980
 msgid "Converting to SWORD…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1980
+#: bible/catalogue/catalogue_window.py:1981
 msgid "Checking all chapters, introductions and translation notes…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1987
-#: bible/catalogue/catalogue_window.py:1989
+#: bible/catalogue/catalogue_window.py:1988
+#: bible/catalogue/catalogue_window.py:1990
 msgid "Installing and checking…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1992
+#: bible/catalogue/catalogue_window.py:1993
 msgid "Downloading…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:1992
-#: bible/catalogue/catalogue_window.py:2000
+#: bible/catalogue/catalogue_window.py:1993
+#: bible/catalogue/catalogue_window.py:2001
 #: bible/catalogue/module_management.py:238
 msgid "Size unknown"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2071
+#: bible/catalogue/catalogue_window.py:2072
 msgid "The study resource changed. Review this download again."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2080
+#: bible/catalogue/catalogue_window.py:2081
 msgid "A different version is already installed. Check for updates before retrying."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2090 bible/resource_details.py:204
+#: bible/catalogue/catalogue_window.py:2091 bible/resource_details.py:204
 msgid "No offline package supplied by the source."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2099
+#: bible/catalogue/catalogue_window.py:2100
 msgid "Source conditions changed. Review this download again."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2108
+#: bible/catalogue/catalogue_window.py:2109
 msgid "You are responsible for checking that you have permission to download, convert and use this edition offline."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2112
+#: bible/catalogue/catalogue_window.py:2113
 #, python-brace-format
 msgid "The source requires an email agreement (version {version}). Satisfy this requirement with the provider before continuing."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2119
+#: bible/catalogue/catalogue_window.py:2120
 msgid "Bible does not submit an agreement or claim provider approval."
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2121
+#: bible/catalogue/catalogue_window.py:2122
 msgid "Download from Bible.com?"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2147
+#: bible/catalogue/catalogue_window.py:2148
 msgid "I have the required permission"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2192
+#: bible/catalogue/catalogue_window.py:2193
 #, python-brace-format
 msgid "Downloading {name}…"
 msgstr ""
 
-#: bible/catalogue/catalogue_window.py:2195
+#: bible/catalogue/catalogue_window.py:2196
 #, python-brace-format
 msgid "Installed: {name}"
 msgstr ""
@@ -1436,17 +1434,15 @@ msgstr ""
 #: bible/catalogue/version_chooser.py:229
 #: bible/catalogue/version_chooser.py:336
 #: bible/catalogue/version_chooser.py:337
-#: bible/catalogue/version_chooser.py:338 bible/resource_details.py:261
-#: bible/study/word_study.py:79
+#: bible/catalogue/version_chooser.py:338 bible/study/word_study.py:79
 msgid "Version"
 msgstr ""
 
 #: bible/catalogue/version_chooser.py:300
 #: bible/catalogue/version_chooser.py:301
 #: bible/catalogue/version_chooser.py:304
-#: bible/catalogue/version_chooser.py:305 bible/reading/navigation.py:384
-#: bible/reading/navigation.py:420 bible/reading/navigation.py:656
-#: bible/ui.py:1204
+#: bible/catalogue/version_chooser.py:305 bible/reading/navigation.py:420
+#: bible/reading/navigation.py:658
 msgid "Missing translation"
 msgstr ""
 
@@ -1478,10 +1474,7 @@ msgid "No introduction supplied by this edition."
 msgstr ""
 
 #: bible/editorial_view.py:176 bible/reading/immersion.py:606
-#: bible/reading/navigation.py:422 bible/reading/navigation.py:625
-#: bible/reading/navigation.py:643 bible/reading/navigation.py:740
-#: bible/reading/reading_tab.py:300 bible/reading/reading_tab.py:338
-#: bible/reading/reading_tab.py:444 bible/ui.py:1115 bible/ui.py:1599
+#: bible/reading/navigation.py:627 bible/ui.py:1599
 msgid "Unable to read this passage."
 msgstr ""
 
@@ -1709,7 +1702,6 @@ msgstr ""
 #: bible/reading/immersion.py:211 bible/reading/navigation.py:528
 #: bible/reading/reading_tab.py:271 bible/reading/reading_tab.py:272
 #: bible/study/passage_study.py:57 bible/ui.py:114 bible/ui.py:134
-#: bible/ui.py:1207 bible/ui.py:1211
 msgid "Choose a passage"
 msgstr ""
 
@@ -1794,25 +1786,26 @@ msgstr ""
 msgid "Old Testament"
 msgstr ""
 
-#: bible/reading/navigation.py:537
-msgid "Chapter"
+#: bible/reading/navigation.py:538
+#, python-brace-format
+msgid "Chapter {chapter}"
 msgstr ""
 
-#: bible/reading/navigation.py:608 bible/reading/navigation.py:614
-#: bible/reading/navigation.py:621 bible/reading/navigation.py:667
+#: bible/reading/navigation.py:610 bible/reading/navigation.py:616
+#: bible/reading/navigation.py:623 bible/reading/navigation.py:669
 #: bible/reading/reading_tab.py:355 bible/ui.py:1100
 msgid "This passage is not available in this translation."
 msgstr ""
 
-#: bible/reading/navigation.py:618
+#: bible/reading/navigation.py:620
 msgid "Unrecognized or out-of-range reference."
 msgstr ""
 
-#: bible/reading/navigation.py:659 bible/study/study_panel.py:515
+#: bible/reading/navigation.py:661 bible/study/study_panel.py:515
 msgid "Different versifications. Automatic alignment is unavailable."
 msgstr ""
 
-#: bible/reading/navigation.py:661 bible/reading/navigation.py:669
+#: bible/reading/navigation.py:663 bible/reading/navigation.py:671
 msgid "Choose a chapter in this translation to start reading."
 msgstr ""
 
@@ -2123,7 +2116,8 @@ msgid "Study resources"
 msgstr ""
 
 #: bible/resource_details.py:255
-msgid "Author"
+#, python-brace-format
+msgid "Author: {author}"
 msgstr ""
 
 #: bible/resource_details.py:262
@@ -2131,18 +2125,19 @@ msgid "Version notes (source)"
 msgstr ""
 
 #: bible/resource_details.py:267
-msgid "Verse numbering"
+#, python-brace-format
+msgid "Verse numbering: {numbering}"
 msgstr ""
 
 #: bible/resource_details.py:271
-msgid "Conditions and attribution"
+msgid "Conditions and attribution:"
 msgstr ""
 
-#: bible/resource_details.py:276
+#: bible/resource_details.py:277
 msgid "No additional conditions supplied by the source."
 msgstr ""
 
-#: bible/resource_details.py:280
+#: bible/resource_details.py:281
 msgid "Check the source conditions before downloading. Availability does not grant redistribution rights."
 msgstr ""
 
@@ -2373,7 +2368,8 @@ msgid "Unable to save study preferences."
 msgstr ""
 
 #: bible/study/study_panel.py:420
-msgid "Missing commentary"
+#, python-brace-format
+msgid "{name} (Missing commentary)"
 msgstr ""
 
 #: bible/study/study_panel.py:422
@@ -2852,7 +2848,7 @@ msgstr ""
 msgid "Source conditions or edition changed. Refresh the catalogue and review them again."
 msgstr ""
 
-#: packaging/io.github.icfmp.Bible.desktop:3
+#: packaging/io.github.icfmp.Bible.desktop:4
 msgid "Read downloaded Bible translations"
 msgstr ""
 

@@ -417,7 +417,7 @@ class StudyPanel(Gtk.Box):
                 resource = self.owner.library.resource(name)
                 labels.append(resource.public_code or resource.name)
             else:
-                labels.append(f"{name} ({tr('Missing commentary')})")
+                labels.append(tr("{name} (Missing commentary)").format(name=name))
         self.names.append(self._download_choice)
         labels.append(tr("Download more…"))
         if labels != self._labels:

@@ -534,7 +534,9 @@ class PassagePopover(Gtk.Popover):
         )
         for chapter in self.chapters:
             button = Gtk.ToggleButton(label=str(chapter), height_request=32)
-            button.update_property([Gtk.AccessibleProperty.LABEL], [f"{tr('Chapter')} {chapter}"])
+            button.update_property(
+                [Gtk.AccessibleProperty.LABEL], [tr("Chapter {chapter}").format(chapter=chapter)]
+            )
             button.connect("clicked", lambda _, number=chapter: self.chapter_changed(number))
             self.chapter_buttons[chapter] = button
             self.chapter_grid.append(button)

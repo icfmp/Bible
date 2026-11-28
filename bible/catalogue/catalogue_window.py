@@ -1893,7 +1893,8 @@ class CatalogueWindow(Adw.Window):
                     )
                     logging.getLogger(__name__).warning("Study resource %s: %s", resource.id, error)
                     self.status.set_tooltip_text(str(error))
-                self.status.set_text(f"{context}{message}\n{tr('Retry using the same button.')}")
+                retry = tr("Retry using the same button.")
+                self.status.set_text(f"{context}{message}\n{retry}")
                 self.status.set_visible(True)
                 self._task_errors[self._failed_resource] = (
                     self.status.get_text(),

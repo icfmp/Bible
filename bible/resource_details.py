@@ -252,7 +252,7 @@ def details(resource: Resource) -> str:
         [
             f"{plain(resource.description)} ({resource.name})",
             f"{tr('Resource type')}: " + tr(kinds.get(resource.kind, N_("Bibles"))),
-            f"{tr('Author')}: {plain(resource.author)}" if resource.author else "",
+            tr("Author: {author}").format(author=plain(resource.author)) if resource.author else "",
             f"{tr('Language')}: {language_name(resource.language)}",
             f"{tr('Source')}: {resource.source}\n{resource.source_url}",
             f"{tr('Text source')}: {resource.text_source}"
@@ -264,11 +264,12 @@ def details(resource: Resource) -> str:
             else "",
             provenance,
             f"{tr('License')}: {plain(resource.license)}",
-            f"{tr('Verse numbering')}: {numbering}"
+            tr("Verse numbering: {numbering}").format(numbering=numbering)
             if resource.kind in ("bible", "commentary", "study")
             else "",
             availability,
-            f"{tr('Conditions and attribution')}:\n"
+            tr("Conditions and attribution:")
+            + "\n"
             + (
                 tr("Loading edition details…")
                 if pending

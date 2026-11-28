@@ -832,7 +832,9 @@ class NotesWindow(Adw.Window):
                     title,
                     render(note.body)[0][:160].replace("\n", " "),
                     " · ".join(note.labels),
-                    f"{tr('Created')}: {note.created[:19]} · {tr('Modified')}: {note.modified[:19]}",
+                    tr("Created: {created} · Modified: {modified}").format(
+                        created=note.created[:19], modified=note.modified[:19]
+                    ),
                 ]:
                     box.append(
                         Gtk.Label(
@@ -904,7 +906,9 @@ class NotesWindow(Adw.Window):
             added, skipped, conflicts = self.owner.notes_store.restore(path)
             self.owner.notes_changed()
             self.status.set_text(
-                f"{tr('Restore complete. Added / already present / copies kept')}: {added} / {skipped} / {conflicts}"
+                tr(
+                    "Restore complete. Added / already present / copies kept: {added} / {skipped} / {conflicts}"
+                ).format(added=number(added), skipped=number(skipped), conflicts=number(conflicts))
             )
             return True
         except Exception as error:
