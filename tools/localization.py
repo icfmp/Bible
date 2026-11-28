@@ -66,9 +66,11 @@ def read_catalogue(path: Path) -> Catalog:
     """Read either regular PO files or a GNU template."""
     from babel.messages.pofile import read_po
 
-    # GNU templates have a symbolic plural header; PO readers expect integers.
-    data = path.read_bytes().replace(
-        b"nplurals=INTEGER; plural=EXPRESSION;", b"nplurals=2; plural=(n != 1);"
+    # The GNU template has no language or concrete plural rule.
+    data = (
+        path.read_bytes()
+        .replace(b'"Language: \\n"\n', b"")
+        .replace(b"nplurals=INTEGER; plural=EXPRESSION;", b"nplurals=2; plural=(n != 1);")
     )
     return read_po(BytesIO(data), abort_invalid=True)
 
