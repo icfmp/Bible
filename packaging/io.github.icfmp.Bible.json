@@ -4,6 +4,7 @@
   "runtime-version": "49",
   "sdk": "org.gnome.Sdk",
   "command": "bible",
+  "separate-locales": false,
   "finish-args": [
     "--share=network",
     "--share=ipc",
@@ -216,8 +217,7 @@
       "build-commands": [
         "cp -r bible /app/lib/bible-python/",
         "install -Dm755 packaging/bible /app/bin/bible",
-        "install -Dm644 packaging/io.github.icfmp.Bible.desktop /app/share/applications/io.github.icfmp.Bible.desktop",
-        "install -Dm644 packaging/io.github.icfmp.Bible.metainfo.xml /app/share/metainfo/io.github.icfmp.Bible.metainfo.xml",
+        "python3 -m tools.localization build --share /app/share",
         "for size in 32 48 64 128 256 512; do install -Dm644 packaging/icons/${size}x${size}/io.github.icfmp.Bible.png /app/share/icons/hicolor/${size}x${size}/apps/io.github.icfmp.Bible.png; done",
         "install -Dm644 LICENSE /app/share/licenses/bible/LICENSE",
         "install -Dm644 THIRD_PARTY_NOTICES.md /app/share/licenses/bible/THIRD_PARTY_NOTICES.md",

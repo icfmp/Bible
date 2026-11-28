@@ -19,6 +19,7 @@ import sys
 import tempfile
 import uuid
 
+from .i18n import N_
 from .notes import annotation_json, now, parts
 from .providers import RESOURCE_ID
 
@@ -49,9 +50,9 @@ class HighlightRestoreResult(TypedDict):
 
 
 COLORS = {
-    "yellow": ("#f6cd45", "Yellow"),
-    "green": ("#79c793", "Green"),
-    "blue": ("#7bb2e8", "Blue"),
+    "yellow": ("#f6cd45", N_("Yellow")),
+    "green": ("#79c793", N_("Green")),
+    "blue": ("#7bb2e8", N_("Blue")),
 }
 SCHEMA_VERSION = 2
 BACKUP_VERSION = 2

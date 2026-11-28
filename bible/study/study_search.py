@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..metadata_workers import MetadataExecutor
 from gi.repository import Adw, Gtk, GLib, Gio, GObject, Pango
-from ..i18n import tr, LANGUAGE
+from ..i18n import N_, LANGUAGE, number, tr, trn
 from ..topic_vocabulary import TopicVocabulary, suggestions, title
 from ..topic_data import TopicData, SOURCE_URL, LICENSE_URL, TRANSFORMATIONS
 from ..reference_data import Relationship
@@ -48,16 +48,15 @@ class StudySearch(Gtk.Box):
         self.future = None
         self.result_query = ""
         self._loading_delay = 0
-        self.entry = Gtk.SearchEntry(
-            placeholder_text=tr("Search for a theme…" if mode == "topics" else "A word or phrase…")
-        )
+        hint = tr("Search for a theme…") if mode == "topics" else tr("A word or phrase…")
+        self.entry = Gtk.SearchEntry(placeholder_text=hint)
         # GtkSearchEntry's default delegated minimum can widen the horizontal
         # fallback on older libadwaita. Let the entry expand into the remaining
         # row width rather than impose its desktop-sized default on both modes.
         self.entry.get_delegate().set_width_chars(8)
         self.entry.update_property(
             [Gtk.AccessibleProperty.LABEL],
-            [tr("Search for a theme…" if mode == "topics" else "A word or phrase…")],
+            [hint],
         )
         self.entry.connect("search-changed", self.changed)
         query = (
@@ -424,10 +423,10 @@ class StudySearch(Gtk.Box):
             if code in {b.code for b in self.search_reader.books}:
                 self.scope_names.append("book")
             labels = {
-                "all": "Whole Bible",
+                "all": N_("Whole Bible"),
                 "ot": "Old Testament",
                 "nt": "New Testament",
-                "book": "Current Book",
+                "book": N_("Current Book"),
             }
             self.scope.set_model(Gtk.StringList.new([tr(labels[s]) for s in self.scope_names]))
             self.scope.set_selected(
@@ -601,12 +600,11 @@ class StudySearch(Gtk.Box):
                     )
                 self.more.set_visible(self.mode == "text" and len(self.rows) < total)
                 count = (
-                    tr("{count} passage" if total == 1 else "{count} passages").format(count=total)
+                    trn("{count} passage", "{count} passages", total)
                     if self.mode == "topics"
-                    else tr("{count} result" if total == 1 else "{count} results").format(
-                        count=total
-                    )
+                    else trn("{count} result", "{count} results", total)
                 )
+                count = count.format(count=number(total))
                 self.heading.set_text(caption if self.mode == "topics" else count)
                 if self.mode == "topics":
                     self.heading.set_tooltip_text(caption)

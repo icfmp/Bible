@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from gi.repository import Gtk, GLib, Gio, GObject, Pango
-from ..i18n import tr
+from ..i18n import N_, number, tr, trn
 from ..reference_data import ReferenceData, SOURCE_URL, LICENSE_URL
 from ..reference_targets import source_references, local_excerpt, local_target_ranges
 from ..reference_preview import passage_title
@@ -133,8 +133,8 @@ class StudyReferences(Gtk.Box):
         from .study_empty import empty_state
 
         self.empty_page = empty_state(
-            "No cross-references",
-            "No biblical cross-references are available for this passage.",
+            N_("No cross-references"),
+            N_("No biblical cross-references are available for this passage."),
             "view-list-symbolic",
         )
         empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True, spacing=8)
@@ -510,9 +510,13 @@ class StudyReferences(Gtk.Box):
         title.set_text(caption)
         text.set_text(body)
         button.set_tooltip_text(None)
+        count = row.source_count
+        related_verses = trn(
+            "Related to {count} selected verse.", "Related to {count} selected verses.", count
+        ).format(count=number(count))
         button.update_property(
             [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-            [caption, tr("Related to {count} selected verses.").format(count=row.source_count)],
+            [caption, related_verses],
         )
 
     def preview(self, button) -> None:

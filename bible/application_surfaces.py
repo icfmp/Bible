@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gi.repository import Adw, Gtk, Pango
-from .i18n import tr
+from .i18n import N_, tr
 
 
 def secondary_dialog(dialog, owner) -> None:
@@ -45,7 +45,7 @@ def application_menu():
             "preferences-desktop-keyboard-shortcuts-symbolic",
             "<Control>question",
         ),
-        ("About Bible", "about", "help-about-symbolic", ""),
+        (N_("About Bible"), "about", "help-about-symbolic", ""),
     ]:
         if action == "about":
             box.append(Gtk.Separator(margin_top=6, margin_bottom=6))
@@ -147,16 +147,16 @@ def show_preferences(owner):
         return control
 
     dialog.language = choice(
-        "Application language",
+        N_("Application language"),
         "ui_language",
-        [("system", "System"), ("fr", "French"), ("en", "English")],
-        "Restart Bible to apply the application language.",
+        [("system", N_("System")), ("fr", N_("French")), ("en", N_("English"))],
+        N_("Restart Bible to apply the application language."),
     )
     dialog.appearance = choice(
-        "Interface appearance",
+        N_("Interface appearance"),
         "interface_appearance",
-        [("system", "System"), ("light", "Light"), ("dark", "Dark")],
-        "Choose the interface theme.",
+        [("system", N_("System")), ("light", N_("Light")), ("dark", N_("Dark"))],
+        N_("Choose the interface theme."),
         segmented=True,
     )
     row = Adw.SwitchRow(
@@ -212,14 +212,14 @@ def show_shortcuts(owner):
         ("Choose a passage", "choose-passage"),
         ("Reference", "reference"),
         ("Search", "search"),
-        ("Previous chapter", "previous-chapter"),
-        ("Next chapter", "next-chapter"),
+        (N_("Previous chapter"), "previous-chapter"),
+        (N_("Next chapter"), "next-chapter"),
         ("Previous verse", "previous-verse"),
         ("Next verse", "next-verse"),
-        ("History back", "history-back"),
-        ("History forward", "history-forward"),
+        (N_("History back"), "history-back"),
+        (N_("History forward"), "history-forward"),
         ("Study", "study"),
-        ("Passage note", "note"),
+        (N_("Passage note"), "note"),
         ("My notes", "notes"),
         ("Immersive mode", "immersive"),
     ]:
@@ -360,8 +360,10 @@ def choose_personal_backup(owner, status, restoring) -> None:
 
                 message(
                     owner,
-                    "Restore annotations?",
-                    "Merge notes and highlights. Existing highlights are kept on conflict; differing notes are copied. A verified safety backup is saved first.",
+                    N_("Restore annotations?"),
+                    N_(
+                        "Merge notes and highlights. Existing highlights are kept on conflict; differing notes are copied. A verified safety backup is saved first."
+                    ),
                     apply,
                 )
             else:

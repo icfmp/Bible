@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gi.repository import Gtk, GLib, Pango, Gdk
-from .i18n import tr
+from .i18n import N_, tr
 from .reference_resolution import resolve
 from .metadata_workers import MetadataExecutor
 from xml.etree.ElementTree import ParseError
@@ -135,7 +135,7 @@ class InlineMarkers:
             from .source_note_marker import source_note_marker
 
             return source_note_marker(self, view, reader, ref, payload, int(kind.split(":")[1]) + 1)
-        title = tr("Notes on this verse" if kind == "note" else "Places in this verse")
+        title = tr(N_("Notes on this verse") if kind == "note" else N_("Places in this verse"))
         button = Gtk.Button(
             icon_name="notebook-symbolic" if kind == "note" else "mark-location-symbolic",
             tooltip_text=title,

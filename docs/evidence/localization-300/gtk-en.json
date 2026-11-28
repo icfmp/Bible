@@ -1,0 +1,77 @@
+{
+  "ui_language": "en",
+  "preferences": "Preferences",
+  "study": "Study",
+  "library_language": "de",
+  "picker": "Genesis 1\nChoose a passage (Ctrl+G)",
+  "installed": "/workspace/bible-quality136/bible/ui.py",
+  "sample_dates": [
+    "December 24, 2025",
+    "December 24, 2025, 10:30:00 AM UTC"
+  ],
+  "sample_number": "12,345.75",
+  "gtk": "4.20.4",
+  "adw": "1.8.8",
+  "scripts": {
+    "Latin+accents": {
+      "missing_glyphs": 0,
+      "lines": 3,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Cyrillic": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Hangul": {
+      "missing_glyphs": 0,
+      "lines": 1,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Han": {
+      "missing_glyphs": 0,
+      "lines": 1,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Arabic": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "rtl",
+      "text_preserved": true
+    },
+    "Urdu": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "rtl",
+      "text_preserved": true
+    },
+    "Devanagari": {
+      "missing_glyphs": 0,
+      "lines": 1,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Bengali": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "ltr",
+      "text_preserved": true
+    },
+    "Hebrew": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "rtl",
+      "text_preserved": true
+    },
+    "Greek": {
+      "missing_glyphs": 0,
+      "lines": 2,
+      "base_direction": "ltr",
+      "text_preserved": true
+    }
+  }
+}

@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from ..ui import Window
 
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
-from ..i18n import tr
+from ..i18n import N_, tr
 from .reading_metrics import SPACING, WIDTHS, line_spacing, text_width, side_margin
 
 
@@ -33,9 +33,9 @@ class ReadingSettings:
         self.page.add(self.typography_heading)
         font = Adw.PreferencesGroup(title=tr("Bible reading"))
         self.page.add(font)
-        self.serif_font = self.family(font, "Serif font", "serif_font")
-        self.sans_font = self.family(font, "Sans-serif font", "sans_font")
-        self.size = self.number(font, "Text size (pt)", "size", 12, 64)
+        self.serif_font = self.family(font, N_("Serif font"), "serif_font")
+        self.sans_font = self.family(font, N_("Sans-serif font"), "sans_font")
+        self.size = self.number(font, N_("Text size (pt)"), "size", 12, 64)
         study = Adw.PreferencesGroup(
             title=tr("Study content"),
             description=tr(
@@ -43,8 +43,8 @@ class ReadingSettings:
             ),
         )
         self.page.add(study)
-        self.study_font = self.family(study, "Font family", "study_font")
-        self.study_size = self.number(study, "Study text size (pt)", "study_size", 8, 64)
+        self.study_font = self.family(study, N_("Font family"), "study_font")
+        self.study_size = self.number(study, N_("Study text size (pt)"), "study_size", 8, 64)
         row = Adw.ActionRow(title=tr("Use the default study font"), activatable=True)
         row.add_suffix(Gtk.Image(icon_name="edit-clear-symbolic"))
         row.connect("activated", lambda *_: self.update("study_font", "sans-serif"))
@@ -52,37 +52,37 @@ class ReadingSettings:
         layout = Adw.PreferencesGroup(title=tr("Layout"))
         self.page.add(layout)
         self.line_spacing_px = self.number(
-            layout, "Extra line spacing (px)", "line_spacing_px", 0, 48
+            layout, N_("Extra line spacing (px)"), "line_spacing_px", 0, 48
         )
         self.text_width_px = self.number(
             layout,
-            "Maximum text width (px)",
+            N_("Maximum text width (px)"),
             "text_width_px",
             280,
             1440,
             10,
-            "The window may make the text column narrower.",
+            N_("The window may make the text column narrower."),
         )
         self.side_margin_px = self.number(
             layout,
-            "Minimum scrolling margin (px)",
+            N_("Minimum scrolling margin (px)"),
             "side_margin_px",
             48,
             160,
             2,
-            "Space at each side. Small windows may reduce it.",
+            N_("Space at each side. Small windows may reduce it."),
         )
         self.alignment = self.choice(
             layout,
-            "Text alignment",
+            N_("Text alignment"),
             "alignment",
-            [("left", "Start of line"), ("justified", "Justified")],
+            [("left", N_("Start of line")), ("justified", N_("Justified"))],
         )
         self.immersion_columns = self.choice(
             layout,
-            "Immersive columns",
+            N_("Immersive columns"),
             "immersion_columns",
-            [("automatic", "Automatic"), ("one", "One column")],
+            [("automatic", N_("Automatic")), ("one", N_("One column"))],
         )
         colors = Adw.PreferencesGroup(title=tr("Colors"))
         self.page.add(colors)
@@ -90,7 +90,7 @@ class ReadingSettings:
             colors,
             "Reading mode",
             "mode",
-            [("system", "System"), ("day", "Light"), ("night", "Dark")],
+            [("system", N_("System")), ("day", N_("Light")), ("night", N_("Dark"))],
         )
         self.palettes: dict[str, Gtk.ToggleButton] = {}
         self.palette_grid = Gtk.Grid(
@@ -102,8 +102,16 @@ class ReadingSettings:
         )
         colors.add(self.palette_grid)
         for key, title, values in [
-            ("day_palette", "Day palettes", [("white", "White"), ("paper", "Paper (sepia)")]),
-            ("night_palette", "Night palettes", [("dark", "Dark grey"), ("black", "Black")]),
+            (
+                "day_palette",
+                N_("Day palettes"),
+                [("white", N_("White")), ("paper", N_("Paper (sepia)"))],
+            ),
+            (
+                "night_palette",
+                N_("Night palettes"),
+                [("dark", N_("Dark grey")), ("black", N_("Black"))],
+            ),
         ]:
             row_index = 0 if key == "day_palette" else 1
             group = None

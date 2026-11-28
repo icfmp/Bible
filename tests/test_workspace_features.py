@@ -130,17 +130,19 @@ class WorkspaceFeaturesTests(unittest.TestCase):
                 return_value=None,
             )
         )
+        fetch = self.enterContext(
+            patch("bible.catalogue.catalogue_window.catalogue", return_value=[])
+        )
         with tempfile.TemporaryDirectory() as directory:
             installed_fixture(directory)
             w = Window(self.app, Library(Path(directory) / "translations"))
             w.present()
             try:
-                with patch("bible.catalogue.catalogue_window.catalogue", return_value=[]) as fetch:
-                    w.application_settings.set("automatic_catalogue_refresh", True)
-                    w.application_settings.set("library_language", "")
-                    dialog = w.open_library()
-                    spin(lambda: dialog._catalogue_requested and not dialog.busy, duration=0.3)
-                    self.assertTrue(fetch.called)
+                w.application_settings.set("automatic_catalogue_refresh", True)
+                w.application_settings.set("library_language", "")
+                dialog = w.open_library()
+                spin(lambda: dialog._catalogue_requested and not dialog.busy, duration=0.3)
+                self.assertTrue(fetch.called)
                 dialog.resources = [w.library.resource("Test")]
                 dialog.update_languages()
                 dialog.open_details(None, 0)
@@ -174,3 +176,9 @@ class WorkspaceFeaturesTests(unittest.TestCase):
                 dialog.close()
             finally:
                 w.close()
+                # GTK closes metadata workers without waiting for cache writes.
+                # This test owns the fake providers and the temporary cache.
+                session = getattr(w, "catalogue_session", None)
+                if session is not None:
+                    session.network.shutdown()
+                    session.prepare.shutdown()

@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 from gi.repository import Adw, Gio, GObject, Gtk, Pango
 from ..highlights import COLORS
-from ..i18n import tr, LANGUAGE
+from ..i18n import N_, tr, LANGUAGE
 from ..book_names import display_name, normalized
 from ..notes import parts
 from ..reference_labels import passage_label
@@ -295,8 +295,10 @@ class HighlightsWindow(Adw.Window):
                 if restore:
                     message(
                         self,
-                        "Restore highlights?",
-                        "Merge the backup with existing highlights. Notes and translations are unchanged.",
+                        N_("Restore highlights?"),
+                        N_(
+                            "Merge the backup with existing highlights. Notes and translations are unchanged."
+                        ),
                         apply,
                     )
                 else:

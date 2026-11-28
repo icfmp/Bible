@@ -8,7 +8,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk, Gdk, Pango, Gio, GObject, GLib
 
-from ..i18n import LANGUAGE, tr
+from ..i18n import N_, LANGUAGE, formatting_locale, number, tr, trc, trn
 from ..markdown import render
 from ..notes import clean_labels, parts, passage_order
 from ..highlights import COLORS
@@ -334,10 +334,10 @@ class NoteEditor(Adw.Window):
         commands = Gtk.Box(spacing=4, margin_start=12, margin_end=12)
         self.format_buttons = {}
         for label, kind, glyph, icon in [
-            ("Bold", "bold", "B", None),
-            ("Italic", "italic", "I", None),
-            ("Bulleted list", "bullet", None, "view-list-symbolic"),
-            ("Numbered list", "number", "1.", None),
+            (N_("Bold"), "bold", "B", None),
+            (N_("Italic"), "italic", "I", None),
+            (N_("Bulleted list"), "bullet", None, "view-list-symbolic"),
+            (N_("Numbered list"), "number", "1.", None),
         ]:
             button = Gtk.Button(tooltip_text=tr(label))
             button.add_css_class("flat")
@@ -640,8 +640,8 @@ class NoteEditor(Adw.Window):
         if self.note:
             self._confirmation = message(
                 self.dialog_parent,
-                "Delete this note permanently?",
-                "This removes the note, its labels and all linked passages.",
+                N_("Delete this note permanently?"),
+                N_("This removes the note, its labels and all linked passages."),
                 self.delete_confirmed,
             )
 
@@ -832,7 +832,9 @@ class NotesWindow(Adw.Window):
                     title,
                     render(note.body)[0][:160].replace("\n", " "),
                     " · ".join(note.labels),
-                    f"{tr('Created')}: {note.created[:19]} · {tr('Modified')}: {note.modified[:19]}",
+                    tr("Created: {created} · Modified: {modified}").format(
+                        created=note.created[:19], modified=note.modified[:19]
+                    ),
                 ]:
                     box.append(
                         Gtk.Label(
@@ -844,7 +846,9 @@ class NotesWindow(Adw.Window):
             self.status.set_text(
                 tr("No matching note.")
                 if not notes
-                else f"{len(notes)} {tr('note') if len(notes) == 1 else tr('notes')}"
+                else trn("{count} note", "{count} notes", len(notes)).format(
+                    count=number(len(notes))
+                )
             )
         except Exception as error:
             self.status.set_text(tr(str(error)))
@@ -856,11 +860,13 @@ class NotesWindow(Adw.Window):
 
     def choose_backup(self, save) -> None:
         """Use the native local-file chooser for notes-only export/restore and retain chooser lifetime."""
+        # Translators: Open is the confirmation button for selecting a backup file.
+        open_label = trc("file chooser", "Open")
         chooser = Gtk.FileChooserNative.new(
             tr("Back up notes") if save else tr("Restore notes"),
             self.owner,
             Gtk.FileChooserAction.SAVE if save else Gtk.FileChooserAction.OPEN,
-            tr("Save") if save else tr("Open"),
+            tr("Save") if save else open_label,
             tr("Cancel"),
         )
         filter = Gtk.FileFilter()
@@ -900,7 +906,9 @@ class NotesWindow(Adw.Window):
             added, skipped, conflicts = self.owner.notes_store.restore(path)
             self.owner.notes_changed()
             self.status.set_text(
-                f"{tr('Restore complete. Added / already present / copies kept')}: {added} / {skipped} / {conflicts}"
+                tr(
+                    "Restore complete. Added / already present / copies kept: {added} / {skipped} / {conflicts}"
+                ).format(added=number(added), skipped=number(skipped), conflicts=number(conflicts))
             )
             return True
         except Exception as error:
@@ -1019,25 +1027,22 @@ class NoteItem(GObject.Object):
         self.note = note
 
 
-def readable_date(value):
+def readable_date(value: str) -> tuple[str, str]:
     """Format a stored timestamp for display, retaining unparseable input as text."""
     from datetime import datetime, timedelta
     from babel.dates import format_date, format_datetime
 
     local = datetime.fromisoformat(value).astimezone()
     today = datetime.now().astimezone().date()
+    locale = formatting_locale(LANGUAGE)
     label = (
         tr("Today")
         if local.date() == today
         else tr("Yesterday")
         if local.date() == today - timedelta(days=1)
-        else format_date(
-            local.date(), format="long", locale="fr" if LANGUAGE.startswith("fr") else "en"
-        )
+        else format_date(local.date(), format="long", locale=locale)
     )
-    exact = format_datetime(
-        local, format="long", locale="fr" if LANGUAGE.startswith("fr") else "en"
-    )
+    exact = format_datetime(local, format="long", locale=locale)
     return label, exact
 
 
@@ -1105,7 +1110,7 @@ class NotesSpace(Gtk.Box):
             margin_end=12,
         )
         self.categories = {}
-        for key, title in [("all", "All"), ("notes", "Notes"), ("highlights", "Highlights")]:
+        for key, title in [("all", N_("All")), ("notes", "Notes"), ("highlights", "Highlights")]:
             button = Gtk.ToggleButton()
             if self.categories:
                 button.set_group(next(iter(self.categories.values())))
@@ -1475,7 +1480,7 @@ class NotesSpace(Gtk.Box):
             for key, title, count in [
                 (
                     "all",
-                    "All",
+                    N_("All"),
                     str(note_count) + " + ?" if self.owner.highlights.error else len(items),
                 ),
                 ("notes", "Notes", note_count),
@@ -1950,8 +1955,10 @@ class NotesSpace(Gtk.Box):
                 if restore:
                     message(
                         self.owner,
-                        "Restore highlights?",
-                        "Merge the backup with existing highlights. Notes and translations are unchanged.",
+                        N_("Restore highlights?"),
+                        N_(
+                            "Merge the backup with existing highlights. Notes and translations are unchanged."
+                        ),
                         apply,
                     )
                 else:

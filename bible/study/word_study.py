@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gi.repository import Adw, Gtk, Gdk, GLib, Pango
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..metadata_workers import MetadataExecutor
 from ..step_data import StepData
 from ..step_sources import DOWNLOAD_BYTES
@@ -495,7 +495,7 @@ class WordStudy(Gtk.Box):
                     continue
                 self.content.append(
                     self.label(
-                        tr("Greek text" if corpus == "tagnt-na27" else "Hebrew / Aramaic text"),
+                        tr("Greek text") if corpus == "tagnt-na27" else tr("Hebrew / Aramaic text"),
                         True,
                     )
                 )
@@ -646,13 +646,11 @@ class WordStudy(Gtk.Box):
         self.corpus = corpus
         language = token["language"] if token else entry["language"]
         self.heading.set_text(
-            tr(
-                "Understand a Greek word"
-                if language == "grc"
-                else "Understand a Hebrew word"
-                if language == "hbo"
-                else "Understand an Aramaic word"
-            )
+            tr("Understand a Greek word")
+            if language == "grc"
+            else tr("Understand a Hebrew word")
+            if language == "hbo"
+            else tr("Understand an Aramaic word")
         )
         if self.dialog and self.dialog.get_content() is self:
             self.dialog.set_title(self.heading.get_text())
@@ -678,14 +676,14 @@ class WordStudy(Gtk.Box):
         self.content.append(source)
         # Basic dictionary categories are defined by the TBESG file header.
         categories = {
-            "N": "Noun",
-            "V": "Verb",
-            "A": "Adjective",
-            "ADV": "Adverb",
-            "ART": "Article",
-            "PREP": "Preposition",
-            "CONJ": "Conjunction",
-            "PRT": "Particle",
+            "N": N_("Noun"),
+            "V": N_("Verb"),
+            "A": N_("Adjective"),
+            "ADV": N_("Adverb"),
+            "ART": N_("Article"),
+            "PREP": N_("Preposition"),
+            "CONJ": N_("Conjunction"),
+            "PRT": N_("Particle"),
         }
         code = entry.get("category", "").split(":")[-1].split("-")[0].upper()
         category = tr(categories[code]) if code in categories else ""

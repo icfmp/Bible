@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locatingRules>
+  <locatingRule name="Bible AppStream metadata" pattern="*.metainfo.xml">
+    <documentRule localName="component" target="bible-metainfo.its"/>
+  </locatingRule>
+</locatingRules>

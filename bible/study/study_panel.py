@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
 
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..reading.reading_style import apply_direction
 from ..resource_details import plain
 from ..shared_ui import MetadataLabel
@@ -210,8 +210,8 @@ class StudyPanel(Gtk.Box):
         from .study_empty import empty_state
 
         self.empty_entry = empty_state(
-            "No commentary available",
-            "This resource has no commentary in this chapter.",
+            N_("No commentary available"),
+            N_("This resource has no commentary in this chapter."),
             "text-x-generic-symbolic",
         )
         self.pages.add_named(self.empty_entry, "no-entry")
@@ -417,7 +417,7 @@ class StudyPanel(Gtk.Box):
                 resource = self.owner.library.resource(name)
                 labels.append(resource.public_code or resource.name)
             else:
-                labels.append(f"{name} ({tr('Missing commentary')})")
+                labels.append(tr("{name} (Missing commentary)").format(name=name))
         self.names.append(self._download_choice)
         labels.append(tr("Download more…"))
         if labels != self._labels:
