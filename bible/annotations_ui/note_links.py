@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from gi.repository import Gtk, Pango, GLib
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..notes import PassageLink, validate_link, BOOK_ORDER
 from ..citations import grammar, fold
 
@@ -53,7 +53,7 @@ class PassageLinks(Gtk.Box):
         self.primary = PassageLink(context["versification"], context["start"], context["end"])
         from .notes_window import metadata_row
 
-        self.row, header = metadata_row("Linked passages", "insert-link-symbolic")
+        self.row, header = metadata_row(N_("Linked passages"), "insert-link-symbolic")
         self.rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.revealer = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.NONE)
         self.revealer.set_child(self.rows)

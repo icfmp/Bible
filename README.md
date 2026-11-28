@@ -59,13 +59,15 @@ flatpak info io.github.icfmp.Bible//alpha
 On Debian 13 or Ubuntu 24.04:
 
 ```sh
-sudo apt install git python3 python3-gi python3-sword python3-babel iso-codes fonts-dejavu-core fonts-dejavu-extra gir1.2-gtk-4.0 gir1.2-adw-1
+sudo apt install git python3 python3-gi python3-sword python3-babel gettext iso-codes fonts-dejavu-core fonts-dejavu-extra gir1.2-gtk-4.0 gir1.2-adw-1
 git clone https://github.com/icfmp/Bible.git
 cd Bible
+/usr/bin/python3 -m tools.localization build
 /usr/bin/python3 -m bible
 ```
 
-Use the system Python so that the distribution's GTK and SWORD bindings are available. The interface follows the system language; use `LANGUAGE=fr /usr/bin/python3 -m bible` to select French.
+Use the system Python so that the distribution's GTK and SWORD bindings are available. The interface follows the system language; use `LANGUAGE=fr /usr/bin/python3 -m bible` to select French when the app preference is set to System. See the
+[localization guide](docs/LOCALIZATION.md) to contribute translations.
 
 ### Application layout
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..metadata_workers import MetadataExecutor
 from gi.repository import Adw, Gtk, GLib, Gio, GObject, Pango
-from ..i18n import tr
+from ..i18n import N_, number, tr, trn
 from ..disclosure import disclosure
 from ..place_data import PlaceData, SOURCE_URL, LICENSE_URL, ODBL_URL
 from ..place_names import place_name
@@ -14,9 +14,9 @@ from ..reference_preview import passage_title
 from ..reference_resolution import VersificationMismatch
 
 STATUS = {
-    "known": "Known identification",
-    "probable": "Probable identification",
-    "disputed": "Disputed identification",
+    "known": N_("Known identification"),
+    "probable": N_("Probable identification"),
+    "disputed": N_("Disputed identification"),
     "unknown": "Unknown location",
 }
 
@@ -198,9 +198,12 @@ class PlaceView(Adw.Bin):
                 self.message(tr("Place data is unavailable. Download it again from Library."), True)
                 self.status.set_tooltip_text(str(error))
                 return False
+            count = len(self.rows)
             self.message(
-                tr("{count} recorded places.").format(count=len(self.rows))
-                if self.rows
+                trn("{count} recorded place.", "{count} recorded places.", count).format(
+                    count=number(count)
+                )
+                if count
                 else tr("No places recorded for this passage.")
             )
             self.model.splice(0, self.model.get_n_items(), [PlaceItem(p) for p in self.rows])
@@ -231,8 +234,11 @@ class PlaceView(Adw.Bin):
         title = button.get_child().get_first_child()
         title.set_text(place_name(place["name"]))
         title.get_next_sibling().set_text(tr(STATUS[place["status"]]))
+        count = place["source_verse_count"]
         button.set_tooltip_text(
-            tr("Related to {count} selected verses.").format(count=place["source_verse_count"])
+            trn(
+                "Related to {count} selected verse.", "Related to {count} selected verses.", count
+            ).format(count=number(count))
         )
 
     def open_library(self, *_: object) -> None:
@@ -480,15 +486,15 @@ class PlaceView(Adw.Bin):
             return tr("Approximate location")
         if candidate.get("role") == "settlement":
             return tr("Within the proposed modern settlement")
-        return tr(
-            {
-                "near": "Near this location",
-                "along": "Along this geographical feature",
-                "on": "On this geographical feature",
-                "<": "Within this area",
-                ">": "Around this location",
-            }.get(candidate.get("modifier"), "")
-        )
+        modifiers = {
+            "near": N_("Near this location"),
+            "along": N_("Along this geographical feature"),
+            "on": N_("On this geographical feature"),
+            "<": N_("Within this area"),
+            ">": N_("Around this location"),
+        }
+        description = modifiers.get(candidate.get("modifier"), "")
+        return tr(description) if description else ""
 
     def reference_setup(self, _: object, item) -> None:
         item.set_child(self.reference_button())

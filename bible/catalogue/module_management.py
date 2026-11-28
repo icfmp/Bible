@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gi.repository import Adw, Gtk
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..providers import BY_ID as BY_ID
 from ..resource_details import plain
 from ..module_lifecycle import ModuleLifecycle
@@ -12,21 +12,31 @@ from .module_ui_lifecycle import ModuleViewChange
 
 SUPPORTED = {"bible-resources", "crosswire", "ebible", "andbible-extra"}
 REASONS = {
-    "not-checked": "Check for updates to compare this installed edition.",
-    "current": "The installed version matches the checked source catalogue.",
-    "available": "Update available",
+    "not-checked": N_("Check for updates to compare this installed edition."),
+    "current": N_("The installed version matches the checked source catalogue."),
+    "available": N_("Update available"),
     "offline": "The source check failed. Saved metadata is not proof that this module is up to date.",
-    "missing": "This installed edition is absent from the checked source catalogue.",
-    "provider-unavailable": "Updates from this source are not supported.",
-    "identity-changed": "Source identity or verse numbering changed. The installed module was preserved.",
-    "edition-changed": "The source describes a different edition. No replacement is offered.",
-    "edition-unverified": "The source does not supply enough edition identity to verify an update.",
-    "identity-unverified": "The source does not supply enough edition identity to verify an update.",
-    "same-version-content-changed": "The package changed without a new version. No replacement is offered.",
-    "encrypted-unavailable": "Encrypted modules cannot be updated safely by this version.",
-    "version-unavailable": "A comparable source version is unavailable.",
-    "older-catalogue": "The checked catalogue version is older than the installed version.",
-    "local-unverified": "Original package fingerprints are unavailable or local files changed. No replacement is offered.",
+    "missing": N_("This installed edition is absent from the checked source catalogue."),
+    "provider-unavailable": N_("Updates from this source are not supported."),
+    "identity-changed": N_(
+        "Source identity or verse numbering changed. The installed module was preserved."
+    ),
+    "edition-changed": N_("The source describes a different edition. No replacement is offered."),
+    "edition-unverified": N_(
+        "The source does not supply enough edition identity to verify an update."
+    ),
+    "identity-unverified": N_(
+        "The source does not supply enough edition identity to verify an update."
+    ),
+    "same-version-content-changed": N_(
+        "The package changed without a new version. No replacement is offered."
+    ),
+    "encrypted-unavailable": N_("Encrypted modules cannot be updated safely by this version."),
+    "version-unavailable": N_("A comparable source version is unavailable."),
+    "older-catalogue": N_("The checked catalogue version is older than the installed version."),
+    "local-unverified": N_(
+        "Original package fingerprints are unavailable or local files changed. No replacement is offered."
+    ),
 }
 
 
@@ -367,20 +377,21 @@ class ModuleManagement:
                     + cleanup
                 )
 
-        caption = tr(
-            {
-                "update": "Updating resource…",
-                "rollback": "Restoring resource…",
-                "remove": "Removing resource…",
-            }[operation]
-        )
-        success = tr(
-            {
-                "update": "Resource updated.",
-                "rollback": "Previous version restored.",
-                "remove": "Resource removed. Personal annotations were retained.",
-            }[operation]
-        )
+        captions = {
+            "update": N_("Updating resource…"),
+            "rollback": N_("Restoring resource…"),
+            "remove": N_("Removing resource…"),
+        }
+        outcomes = {
+            "update": N_("Resource updated."),
+            "rollback": N_("Previous version restored."),
+            "remove": N_("Resource removed. Personal annotations were retained."),
+        }
         d.task(
-            caption, perform, ready, resource=resource, success_text=success, settled=bridge.resume
+            tr(captions[operation]),
+            perform,
+            ready,
+            resource=resource,
+            success_text=tr(outcomes[operation]),
+            settled=bridge.resume,
         )

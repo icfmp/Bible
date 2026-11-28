@@ -9,7 +9,7 @@ from gi.repository import Adw, Gdk, GLib, Gtk, Pango
 
 from ..book_names import display_name, normalized
 from ..providers import module_name
-from ..i18n import LANGUAGE, tr
+from ..i18n import N_, LANGUAGE, tr
 from ..sword_provider import Reader
 
 
@@ -455,7 +455,7 @@ class PassagePopover(Gtk.Popover):
             current = ord(current) if isinstance(current, str) else int(current)
             if current != testament:
                 heading = Gtk.Label(
-                    label=tr("Old Testament" if current == 1 else "New Testament"),
+                    label=tr(N_("Old Testament") if current == 1 else N_("New Testament")),
                     xalign=0,
                     margin_top=8,
                     margin_bottom=4,

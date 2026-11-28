@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gi.repository import Gtk, Pango as Pango, GLib, Gdk
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..highlights import COLORS
 from ..notes import parts
 from ..reference_labels import passage_label
@@ -47,8 +47,8 @@ class PassageNotes(Gtk.Box):
         from ..study.study_empty import empty_state
 
         self.empty_page = empty_state(
-            "No annotations",
-            "No personal notes or highlights in this chapter.",
+            N_("No annotations"),
+            N_("No personal notes or highlights in this chapter."),
             "notebook-symbolic",
         )
         self.empty_page.set_visible(False)
@@ -679,7 +679,7 @@ class PassageNotes(Gtk.Box):
                 )
             )
         for color in [*COLORS, None] if mark else COLORS:
-            button = Gtk.Button(label=tr(COLORS[color][1] if color else "Remove highlight"))
+            button = Gtk.Button(label=tr(COLORS[color][1] if color else N_("Remove highlight")))
 
             def choose(
                 _: object, value=color, snapshot=dict(mark) if mark else dict(context)

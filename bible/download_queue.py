@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 from pathlib import Path
+from .i18n import N_
 from .library import Resource
 from .study_resources import StudyResource
 from .study_catalogue import atomic_write
@@ -170,7 +171,7 @@ class DownloadQueue:
         if existing and existing.state != "failed":
             if existing.key != request.key:
                 raise QueueConflict(
-                    "A different edition or operation for this resource is already queued."
+                    N_("A different edition or operation for this resource is already queued.")
                 )
             return existing
         if existing:

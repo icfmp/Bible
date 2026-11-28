@@ -20,7 +20,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Adw as Adw, Pango as Pango, Gio, GLib as GLib
 
 from ..providers import module_name as module_name
-from ..i18n import tr
+from ..i18n import N_, tr
 from ..sword_provider import Reader
 from ..book_names import display_name
 from ..i18n import LANGUAGE
@@ -136,10 +136,10 @@ class ReadingTab(Gtk.Box):
         self.reading_overlay = Gtk.Overlay(vexpand=True, hexpand=True)
         self.reading_overlay.set_child(self.scroll)
         self.previous = self.chapter_button(
-            "go-previous-symbolic", "Previous chapter", "win.previous-chapter", Gtk.Align.START
+            "go-previous-symbolic", N_("Previous chapter"), "win.previous-chapter", Gtk.Align.START
         )
         self.following = self.chapter_button(
-            "go-next-symbolic", "Next chapter", "win.next-chapter", Gtk.Align.END
+            "go-next-symbolic", N_("Next chapter"), "win.next-chapter", Gtk.Align.END
         )
         self.reading_layout = Gtk.Box(spacing=16, vexpand=True, homogeneous=True)
         self.primary_box = Gtk.Box(
@@ -219,7 +219,11 @@ class ReadingTab(Gtk.Box):
         context.append(tr("Copy verses without numbers"), "win.copy-passage")
         context.append(tr("Copy verses with reference"), "win.copy-with-reference")
         context.append(tr("Copy reference"), "win.copy-reference")
-        for color, label in [("yellow", "Yellow"), ("green", "Green"), ("blue", "Blue")]:
+        for color, label in [
+            ("yellow", N_("Yellow")),
+            ("green", N_("Green")),
+            ("blue", N_("Blue")),
+        ]:
             context.append(tr("Highlight") + ": " + tr(label), "win.highlight-" + color)
         context.append(tr("Remove highlight"), "win.highlight-remove")
         self.text.set_extra_menu(context)

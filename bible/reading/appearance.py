@@ -12,7 +12,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Pango, GLib, Adw
-from ..i18n import tr
+from ..i18n import N_, number, tr
 from ..preferences import ReadingPreferences
 
 
@@ -63,7 +63,7 @@ class AppearancePopover(Gtk.Popover):
         box.append(text_heading)
         self.fonts: dict[str, Gtk.ToggleButton] = {}
         fonts = Gtk.Box(spacing=6, homogeneous=True)
-        for style, label in [("book", "Book"), ("simple", "Simple")]:
+        for style, label in [("book", "Book"), ("simple", N_("Simple"))]:
             family = getattr(
                 owner.preferences.value, "serif_font" if style == "book" else "sans_font"
             )
@@ -99,7 +99,9 @@ class AppearancePopover(Gtk.Popover):
         box.append(appearance_heading)
         from ..segmented_choice import SegmentedChoice
 
-        self.mode = SegmentedChoice([tr(label) for label in ("System", "Light", "Dark")])
+        self.mode = SegmentedChoice(
+            [tr(label) for label in (N_("System"), N_("Light"), N_("Dark"))]
+        )
         self.mode.update_property([Gtk.AccessibleProperty.LABEL], [tr("Reading mode")])
         self.mode.connect(
             "changed",
@@ -115,8 +117,16 @@ class AppearancePopover(Gtk.Popover):
         self.palettes: dict[str, Gtk.ToggleButton] = {}
         self.palette_rows: dict[str, Gtk.Box] = {}
         for group, label, options in [
-            ("day_palette", "Day palettes", [("white", "White"), ("paper", "Paper (sepia)")]),
-            ("night_palette", "Night palettes", [("dark", "Dark grey"), ("black", "Black")]),
+            (
+                "day_palette",
+                N_("Day palettes"),
+                [("white", N_("White")), ("paper", N_("Paper (sepia)"))],
+            ),
+            (
+                "night_palette",
+                N_("Night palettes"),
+                [("dark", N_("Dark grey")), ("black", N_("Black"))],
+            ),
         ]:
             row = Gtk.Box(spacing=6, homogeneous=True)
             self.palette_rows[group] = row
@@ -163,11 +173,11 @@ class AppearancePopover(Gtk.Popover):
         self.visible_elements.set_child(visible_box)
         box.append(self.visible_elements)
         for attr, label in [
-            ("chapter_numbers", "Chapter headings"),
-            ("verse_numbers", "Verse numbers"),
-            ("show_highlights", "Show highlights"),
-            ("note_indicators", "Show note indicators"),
-            ("place_markers", "Show place markers"),
+            ("chapter_numbers", N_("Chapter headings")),
+            ("verse_numbers", N_("Verse numbers")),
+            ("show_highlights", N_("Show highlights")),
+            ("note_indicators", N_("Show note indicators")),
+            ("place_markers", N_("Show place markers")),
         ]:
             row = Gtk.Box(spacing=12)
             row.append(
@@ -239,9 +249,9 @@ class AppearancePopover(Gtk.Popover):
             # Keep all three direct choices at large UI text sizes. Native
             # symbolic controls retain their localized labels and tooltips.
             modes = [
-                ("System", "computer-symbolic"),
-                ("Light", "weather-clear-symbolic"),
-                ("Dark", "weather-clear-night-symbolic"),
+                (N_("System"), "computer-symbolic"),
+                (N_("Light"), "weather-clear-symbolic"),
+                (N_("Dark"), "weather-clear-night-symbolic"),
             ]
             for button, (label, _icon_name) in zip(self.mode.buttons, modes):
                 button.set_label(tr(label))
@@ -293,9 +303,15 @@ class AppearancePopover(Gtk.Popover):
             button.set_tooltip_text(tr("Reading font") + ": " + family)
         self.font_name.set_visible(False)
         self.visible_elements.set_expanded(p.visible_elements_expanded)
-        self.size.set_text(f"{p.size} pt")
+        size = tr("{size} pt").format(size=number(p.size))
+        self.size.set_text(size)
         self.size.update_property(
-            [Gtk.AccessibleProperty.LABEL], [f"{tr('Text size')}: {p.size} pt (12–64)"]
+            [Gtk.AccessibleProperty.LABEL],
+            [
+                tr("Text size: {size} (allowed range: {minimum}–{maximum} pt)").format(
+                    size=size, minimum=number(12), maximum=number(64)
+                )
+            ],
         )
         self.smaller.set_sensitive(p.size > 12)
         self.larger.set_sensitive(p.size < 64)

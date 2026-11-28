@@ -14,7 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk, Pango, Gio, GObject
 
-from ..i18n import tr, collation_key
+from ..i18n import N_, tr, collation_key
 from ..library import catalogues as catalogue
 from ..providers import PROVIDERS, DEFAULT_PROVIDERS
 from ..book_names import normalized
@@ -788,17 +788,15 @@ class CatalogueWindow(Adw.Window):
         label = tr("Update") + " — " + plain(resource.description)
         item.update.set_tooltip_text(label)
         item.update.update_property([Gtk.AccessibleProperty.LABEL], [label])
-        active_label = tr(
-            {
-                "preparing": "Preparing",
-                "converting": "Converting",
-                "compiling": "Converting",
-                "verifying": "Checking",
-                "installing": "Installing",
-            }.get(self._phase, "Downloading")
-        )
+        active_label = {
+            "preparing": N_("Preparing"),
+            "converting": N_("Converting"),
+            "compiling": N_("Converting"),
+            "verifying": N_("Checking"),
+            "installing": N_("Installing"),
+        }.get(self._phase, N_("Downloading"))
         item.state.set_text(
-            active_label
+            tr(active_label)
             if busy
             else tr("Checking resource information…")
             if checking
@@ -1481,16 +1479,15 @@ class CatalogueWindow(Adw.Window):
         self.detail_subtitle.set_text(
             (resource.source + " · " + self.language_label(resource.language)) if resource else ""
         )
+        kinds = {
+            "commentary": N_("Commentary"),
+            "study": N_("Study resource"),
+            "dictionary": N_("Dictionary or lexicon"),
+            "general": N_("General book"),
+        }
         values = (
             {
-                "type": tr(
-                    {
-                        "commentary": "Commentary",
-                        "study": "Study resource",
-                        "dictionary": "Dictionary or lexicon",
-                        "general": "General book",
-                    }.get(resource.kind, "Bible")
-                ),
+                "type": tr(kinds.get(resource.kind, N_("Bible"))),
                 "language": self.language_label(resource.language),
                 "author": plain(resource.author),
                 "version": getattr(resource, "version", ""),
@@ -1885,9 +1882,13 @@ class CatalogueWindow(Adw.Window):
                         if isinstance(error, InterruptedError)
                         or str(error) == tr("Download cancelled.")
                         else tr(
-                            "The study data could not be verified. Previously installed data was preserved."
+                            N_(
+                                "The study data could not be verified. Previously installed data was preserved."
+                            )
                             if isinstance(error, ReferenceDataError)
-                            else "The study tool could not be downloaded or installed. Previously installed data was preserved."
+                            else N_(
+                                "The study tool could not be downloaded or installed. Previously installed data was preserved."
+                            )
                         )
                     )
                     logging.getLogger(__name__).warning("Study resource %s: %s", resource.id, error)
@@ -1973,13 +1974,12 @@ class CatalogueWindow(Adw.Window):
                 self.transfer_phase.set_text(label)
                 self.progress.set_text(label)
             elif self._phase in ("converting", "compiling", "verifying"):
-                label = tr(
-                    {
-                        "converting": "Converting the translation…",
-                        "compiling": "Converting to SWORD…",
-                        "verifying": "Checking all chapters, introductions and translation notes…",
-                    }[self._phase]
-                )
+                stages = {
+                    "converting": N_("Converting the translation…"),
+                    "compiling": N_("Converting to SWORD…"),
+                    "verifying": N_("Checking all chapters, introductions and translation notes…"),
+                }
+                label = tr(stages[self._phase])
                 self.transfer_phase.set_text(label)
                 self.progress.set_fraction(min(done / total, 1) if total else 0)
                 self.progress.set_text(label + (f" {done}/{total}" if total else ""))

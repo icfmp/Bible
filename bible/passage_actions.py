@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from .reading.reading_tab import ReadingTab
     from .sword_provider import Reader
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango, Graphene, Gsk
-from .i18n import tr
+from .i18n import N_, tr
 from .reference_labels import passage_label
 from .providers import module_name
 
@@ -305,13 +305,13 @@ class PassageActions:
             [
                 (label, lambda *_, mode=mode: self.copy(mode))
                 for label, mode in [
-                    ("Text only", "selected"),
-                    ("Text + reference", "reference"),
-                    ("Reference only", "label"),
+                    (N_("Text only"), "selected"),
+                    (N_("Text + reference"), "reference"),
+                    (N_("Reference only"), "label"),
                 ]
             ],
         )
-        self.note_button = self.button("notebook-symbolic", "Add note", lambda *_: self.note())
+        self.note_button = self.button("notebook-symbolic", N_("Add note"), lambda *_: self.note())
         self.word_button = self.button(
             "accessories-dictionary-symbolic", "Study passage", lambda *_: self.study_word()
         )
@@ -580,14 +580,18 @@ class PassageActions:
 
         choices = [
             ("Add a passage note", "note"),
-            ("Text only", "selected"),
-            ("Text + reference", "reference"),
-            ("Reference only", "label"),
+            (N_("Text only"), "selected"),
+            (N_("Text + reference"), "reference"),
+            (N_("Reference only"), "label"),
             ("Study passage", "word"),
         ]
         choices += [
             (tr("Highlight") + ": " + tr(label), "highlight:" + color)
-            for color, label in [("yellow", "Yellow"), ("green", "Green"), ("blue", "Blue")]
+            for color, label in [
+                ("yellow", N_("Yellow")),
+                ("green", N_("Green")),
+                ("blue", N_("Blue")),
+            ]
         ]
         choices.append(("Remove highlight", "highlight:remove"))
         for index, (label, command) in enumerate(choices):

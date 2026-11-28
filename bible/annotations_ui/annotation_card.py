@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 from gi.repository import Gtk, Pango, GLib
 from ..markdown import render
 from ..citations import citations
-from ..i18n import tr
+from ..i18n import N_, tr
 
 
 def original_caption(owner: Window, annotation: Annotation) -> str:
@@ -74,7 +74,7 @@ def highlight_actions(
             failed(str(error))
 
     for color in [*COLORS, None]:
-        button = Gtk.Button(label=tr(COLORS[color][1] if color else "Remove highlight"))
+        button = Gtk.Button(label=tr(COLORS[color][1] if color else N_("Remove highlight")))
 
         def choose(_: object, value: str | None = color) -> None:
             popover.popdown()
@@ -83,8 +83,8 @@ def highlight_actions(
 
                 message(
                     owner,
-                    "Remove this highlight?",
-                    "The related notes are kept.",
+                    N_("Remove this highlight?"),
+                    N_("The related notes are kept."),
                     lambda: apply(None),
                 )
             else:

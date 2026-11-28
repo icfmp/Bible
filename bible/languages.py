@@ -24,7 +24,7 @@ def language_order(
     names = label or language_name
     codes = set(codes) - {""}
     available = set(available) & codes
-    interface = "fr" if LANGUAGE.startswith("fr") else "en"
+    interface = LANGUAGE.split("_", 1)[0]
     priority = [
         code
         for code in dict.fromkeys((interface, "fr", "en", "es", "pt", "de", "it"))
@@ -84,6 +84,15 @@ def iso_translation(interface: str) -> gettext.NullTranslations:
     return gettext.NullTranslations()
 
 
+@lru_cache(maxsize=16)
+def _interface_locale(interface: str) -> Locale:
+    """Cache the CLDR display locale across the Library's language inventory."""
+    try:
+        return Locale.parse(interface) if "_" in interface else Locale(interface)
+    except (ValueError, UnknownLocaleError):
+        return Locale("en")
+
+
 @lru_cache(maxsize=4096)
 def language_info(code: object, interface: str | None = None) -> tuple[str, str]:
     """Return localized and available native names while preserving unknown source codes explicitly.
@@ -91,31 +100,22 @@ def language_info(code: object, interface: str | None = None) -> tuple[str, str]
     CLDR aliases affect presentation only; callers must retain the original
     provider code for resource identity and catalogue requests.
     """
-    interface = (interface or LANGUAGE).split("_")[0].split("-")[0].split(":")[0]
-    interface = "fr" if interface == "fr" else "en"
+    interface = (interface or LANGUAGE).replace("-", "_").split(".", 1)[0]
+    locale = _interface_locale(interface)
     if not isinstance(code, str) or not re.fullmatch(
         r"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*", code
     ):
-        return (
-            ("Langue non identifiée" if interface == "fr" else "Unidentified language")
-            + f" ({code})",
-            "",
-        )
+        return tr("Unidentified language ({code})", language=str(locale)).format(code=code), ""
     parts = code.replace("_", "-").split("-")
     base = parts[0].lower()
     alias = get_global("language_aliases").get(base, base).split("_")[0]
-    locale = Locale(interface)
     name = locale.languages.get(alias)
     if not name:
         entry = iso_languages().get(base)
         if entry:
-            name = iso_translation(interface).gettext(entry["name"])
+            name = iso_translation(str(locale)).gettext(entry["name"])
     if not name or base == "und":
-        return (
-            ("Langue non identifiée" if interface == "fr" else "Unidentified language")
-            + f" ({code})",
-            "",
-        )
+        return tr("Unidentified language ({code})", language=str(locale)).format(code=code), ""
     qualifiers = []
     for part in parts[1:]:
         if len(part) == 4 and part.isalpha():

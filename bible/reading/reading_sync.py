@@ -14,6 +14,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GLib, GObject, Gtk
+from ..i18n import N_
 from .scroll_motion import stop_native_scroll
 
 
@@ -269,7 +270,7 @@ class ReadingSync:
                     study.entry_controls()
                     tab.mark_commentary_range(None, None)
                     study.status.set_text(
-                        study.translate("Introduction has no verified verse alignment.")
+                        study.translate(N_("Introduction has no verified verse alignment."))
                     )
                     return False
                 from ..reference_resolution import resolve

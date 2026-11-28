@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from .library import Resource
 from urllib.parse import urlsplit
 import re
-from .i18n import tr
+from .i18n import N_, tr
 
 
 class PlainMetadata(HTMLParser):
@@ -110,15 +110,15 @@ def conditions_presentation(
     from .library import config, resource_from_section
 
     labels = {
-        "copyright": "Copyright",
-        "copyrightholder": "Rights holder",
-        "copyrightnotes": "Conditions",
-        "copyrightcontactemail": "Contact",
-        "copyrightcontactname": "Contact name",
-        "copyrightcontactaddress": "Contact address",
-        "copyrightdate": "Copyright date",
-        "shortcopyright": "Copyright notice",
-        "distributionnotes": "Distribution conditions",
+        "copyright": N_("Copyright"),
+        "copyrightholder": N_("Rights holder"),
+        "copyrightnotes": N_("Conditions"),
+        "copyrightcontactemail": N_("Contact"),
+        "copyrightcontactname": N_("Contact name"),
+        "copyrightcontactaddress": N_("Contact address"),
+        "copyrightdate": N_("Copyright date"),
+        "shortcopyright": N_("Copyright notice"),
+        "distributionnotes": N_("Distribution conditions"),
     }
     text_source = getattr(resource, "text_source", "")
     original = "\n".join(
@@ -242,18 +242,16 @@ def details(resource: Resource) -> str:
                         + "\n"
                         + profile["approval_url"]
                     )
+    kinds = {
+        "commentary": N_("Commentaries"),
+        "study": N_("Study resources"),
+        "dictionary": N_("Dictionary or lexicon"),
+        "general": N_("General book"),
+    }
     return "\n\n".join(
         [
             f"{plain(resource.description)} ({resource.name})",
-            f"{tr('Resource type')}: "
-            + tr(
-                {
-                    "commentary": "Commentaries",
-                    "study": "Study resources",
-                    "dictionary": "Dictionary or lexicon",
-                    "general": "General book",
-                }.get(resource.kind, "Bibles")
-            ),
+            f"{tr('Resource type')}: " + tr(kinds.get(resource.kind, N_("Bibles"))),
             f"{tr('Author')}: {plain(resource.author)}" if resource.author else "",
             f"{tr('Language')}: {language_name(resource.language)}",
             f"{tr('Source')}: {resource.source}\n{resource.source_url}",

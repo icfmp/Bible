@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Literal, overload
 import re
 import unicodedata
+from .i18n import N_
 from .languages import canonical_language
 
 LATIN_LANGUAGES = {"en", "fr", "de", "es", "pt", "it", "la", "nl", "ro", "ca"}
@@ -59,12 +60,12 @@ def terms(query: str, language: str = "und") -> tuple[str, ...]:
     # Quoted phrases are contiguous; unquoted words are ANDed in any order.
     """Parse and deduplicate nonempty normalized words/quoted phrases, rejecting unmatched quotes."""
     if query.count('"') % 2:
-        raise ValueError("Close the quoted phrase before searching.")
+        raise ValueError(N_("Close the quoted phrase before searching."))
     parts = [phrase or word for phrase, word in re.findall(r'"([^"]*)"|([^\s"]+)', query)]
     result = [normalized(p, language).strip() for p in parts]
     result = [p for p in result if p]
     if not result:
-        raise ValueError("Enter a word or phrase.")
+        raise ValueError(N_("Enter a word or phrase."))
     return tuple(dict.fromkeys(result))
 
 

@@ -16,6 +16,7 @@ import tempfile
 import unicodedata
 import uuid
 
+from .i18n import N_
 from .book_names import FRENCH, normalized
 
 type LabelValues = list[str] | tuple[str, ...]
@@ -96,17 +97,17 @@ def passage_order(reference: str) -> tuple[str, tuple[int, int], int]:
 def label_key(value: str) -> str:
     """Normalize and validate a label before case-insensitive identity comparison."""
     if not isinstance(value, str):
-        raise NotesError("Invalid label")
+        raise NotesError(N_("Invalid label"))
     value = unicodedata.normalize("NFC", value.strip())
     if not value or len(value) > 80 or any(ord(c) < 32 for c in value):
-        raise NotesError("Invalid label")
+        raise NotesError(N_("Invalid label"))
     return value.casefold()
 
 
 def clean_labels(values: LabelValues) -> tuple[str, ...]:
     """Validate, normalize and deduplicate labels without changing note content."""
     if not isinstance(values, (list, tuple)) or len(values) > 32:
-        raise NotesError("Invalid labels")
+        raise NotesError(N_("Invalid labels"))
     found: dict[str, str] = {}
     for value in values:
         key = label_key(value)
@@ -128,14 +129,14 @@ def validate_link(link: PassageLink | dict[str, Any]) -> PassageLink:
     if isinstance(link, dict):
         link = PassageLink(**link)
     if not isinstance(link, PassageLink):
-        raise NotesError("Invalid linked passage")
+        raise NotesError(N_("Invalid linked passage"))
     first, last = passage_order(link.start), passage_order(link.end)
     if first[0] != last[0] or first[1:] > last[1:]:
-        raise NotesError("A linked passage must be ordered within one book")
+        raise NotesError(N_("A linked passage must be ordered within one book"))
     if not isinstance(link.versification, str) or not re.fullmatch(
         r"[A-Za-z0-9_-]{1,128}", link.versification
     ):
-        raise NotesError("Invalid linked passage numbering")
+        raise NotesError(N_("Invalid linked passage numbering"))
     return link
 
 
@@ -183,7 +184,7 @@ def validate(note: Note) -> Note:
             raise ValueError("Invalid note identifier")
         first, last = passage_order(note.start), passage_order(note.end)
         if first[0] != last[0] or first[1:] > last[1:]:
-            raise ValueError("A note passage must be ordered within one book")
+            raise ValueError(N_("A note passage must be ordered within one book"))
         for value in (note.versification, note.origin_translation, note.origin_language):
             if (
                 not isinstance(value, str)
@@ -198,7 +199,7 @@ def validate(note: Note) -> Note:
             or len(note.body) > MAX_BODY
             or "\x00" in note.body
         ):
-            raise ValueError("A note must contain text (maximum 200000 characters)")
+            raise ValueError(N_("A note must contain text (maximum 200000 characters)"))
         if type(note.revision) is not int or note.revision < 1:
             raise ValueError("Invalid note revision")
         for stamp in (note.created, note.modified):
@@ -468,7 +469,7 @@ class NoteStore:
                 ).rowcount
                 if count != 1:
                     raise NoteConflict(
-                        "This note changed elsewhere. Your draft has been preserved."
+                        N_("This note changed elsewhere. Your draft has been preserved.")
                     )
             self._write(note)
             self._prune_labels()
@@ -492,7 +493,9 @@ class NoteStore:
                 ).rowcount
                 != 1
             ):
-                raise NoteConflict("This note changed elsewhere. Your draft has been preserved.")
+                raise NoteConflict(
+                    N_("This note changed elsewhere. Your draft has been preserved.")
+                )
             self._prune_labels()
         self.generation += 1
 
@@ -570,7 +573,7 @@ class NoteStore:
         if destination.resolve() == self.path.resolve() or (
             destination.exists() and os.path.samefile(destination, self.path)
         ):
-            raise NotesError("Choose a backup file different from the notes database")
+            raise NotesError(N_("Choose a backup file different from the notes database"))
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             self.ensure_recovered()
@@ -583,7 +586,7 @@ class NoteStore:
                 ensure_ascii=False,
             ).encode("utf-8")
         if len(content) > MAX_BACKUP:
-            raise NotesError("Notes backup exceeds the 32 MiB limit")
+            raise NotesError(N_("Notes backup exceeds the 32 MiB limit"))
         temporary = None
         try:
             with tempfile.NamedTemporaryFile(
@@ -612,7 +615,7 @@ class NoteStore:
         with Path(source).open("rb") as stream:
             data = stream.read(MAX_BACKUP + 1)
         if len(data) > MAX_BACKUP:
-            raise NotesError("Notes backup exceeds the 32 MiB limit")
+            raise NotesError(N_("Notes backup exceeds the 32 MiB limit"))
         try:
             value = annotation_json(data)
             if (
