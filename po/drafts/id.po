@@ -1,0 +1,960 @@
+# Draft interface translations for Bible. Human language review pending.
+# Distributed under the same license as Bible (GPL-2.0-only).
+msgid ""
+msgstr ""
+"Project-Id-Version: Bible 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-28 18:42+0000\n"
+"PO-Revision-Date: 2026-11-28 18:43+0000\n"
+"Last-Translator: Bible contributors (draft)\n"
+"Language: id\n"
+"Language-Team: id <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: bible/annotations_ui/annotation_card.py:132 bible/passage_actions.py:263
+#: bible/passage_actions.py:272 bible/passage_actions.py:274
+#: bible/passage_actions.py:589 bible/reading/reading_tab.py:227
+msgid "Highlight"
+msgstr "Sorot"
+
+#: bible/annotations_ui/annotation_card.py:132
+#: bible/annotations_ui/annotation_card.py:281
+msgid "Open note"
+msgstr "Buka catatan"
+
+#: bible/annotations_ui/highlight_ui.py:132
+#: bible/annotations_ui/highlight_ui.py:142
+msgid "Highlights"
+msgstr "Sorotan"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+#: bible/catalogue/catalogue_window.py:835
+#: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
+msgid "Open"
+msgstr "Buka"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:221
+#: bible/annotations_ui/notes_window.py:685
+#: bible/annotations_ui/notes_window.py:869
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+msgid "Save"
+msgstr "Simpan"
+
+#: bible/annotations_ui/highlight_ui.py:270
+#: bible/annotations_ui/notes_window.py:870
+#: bible/annotations_ui/notes_window.py:1929 bible/application_surfaces.py:329
+#: bible/catalogue/catalogue_window.py:453
+#: bible/catalogue/catalogue_window.py:2147
+#: bible/catalogue/module_management.py:174
+#: bible/catalogue/module_management.py:300 bible/shared_ui.py:22
+msgid "Cancel"
+msgstr "Batal"
+
+#: bible/annotations_ui/highlight_ui.py:291
+#: bible/annotations_ui/notes_window.py:1950
+msgid "Done"
+msgstr "Selesai"
+
+#: bible/annotations_ui/note_links.py:56
+msgid "Linked passages"
+msgstr "Bagian Alkitab tertaut"
+
+#: bible/annotations_ui/note_links.py:71 bible/annotations_ui/note_links.py:103
+#: bible/annotations_ui/notes_window.py:61
+msgid "Add"
+msgstr "Tambah"
+
+#: bible/annotations_ui/note_links.py:73 bible/annotations_ui/note_links.py:77
+msgid "Add a linked passage"
+msgstr "Tautkan bagian Alkitab"
+
+#: bible/annotations_ui/notes_window.py:53
+#: bible/annotations_ui/notes_window.py:57
+#: bible/annotations_ui/notes_window.py:63
+#: bible/annotations_ui/notes_window.py:66
+msgid "Add a label"
+msgstr "Tambah label"
+
+#: bible/annotations_ui/notes_window.py:54
+msgid "Labels"
+msgstr "Label"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "Edit note"
+msgstr "Sunting catatan"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "New note"
+msgstr "Catatan baru"
+
+#: bible/annotations_ui/notes_window.py:250
+#: bible/annotations_ui/notes_window.py:254
+#: bible/annotations_ui/notes_window.py:1231
+msgid "Open in Bible"
+msgstr "Buka di Alkitab"
+
+#: bible/annotations_ui/notes_window.py:337
+msgid "Bold"
+msgstr "Tebal"
+
+#: bible/annotations_ui/notes_window.py:338
+msgid "Italic"
+msgstr "Miring"
+
+#: bible/annotations_ui/notes_window.py:339
+msgid "Bulleted list"
+msgstr "Daftar berpoin"
+
+#: bible/annotations_ui/notes_window.py:340
+msgid "Numbered list"
+msgstr "Daftar bernomor"
+
+#: bible/annotations_ui/notes_window.py:365
+msgid "Note text"
+msgstr "Isi catatan"
+
+#: bible/annotations_ui/notes_window.py:416
+#: bible/annotations_ui/notes_window.py:418
+msgid "Delete note…"
+msgstr "Hapus catatan…"
+
+#: bible/annotations_ui/notes_window.py:561
+#: bible/annotations_ui/notes_window.py:613
+#: bible/annotations_ui/notes_window.py:618
+msgid "Note saved."
+msgstr "Catatan disimpan."
+
+#: bible/annotations_ui/notes_window.py:681
+msgid "Unsaved changes"
+msgstr "Perubahan belum disimpan"
+
+#: bible/annotations_ui/notes_window.py:683
+msgid "Keep editing"
+msgstr "Lanjutkan penyuntingan"
+
+#: bible/annotations_ui/notes_window.py:685
+#: bible/catalogue/catalogue_window.py:595
+#: bible/catalogue/catalogue_window.py:837
+#: bible/catalogue/catalogue_window.py:1651 bible/study/place_map.py:64
+msgid "Retry"
+msgstr "Coba lagi"
+
+#: bible/annotations_ui/notes_window.py:720
+#: bible/annotations_ui/notes_window.py:734
+msgid "My notes"
+msgstr "Catatan saya"
+
+#: bible/annotations_ui/notes_window.py:735
+msgid "Back to reading"
+msgstr "Kembali ke bacaan"
+
+#: bible/annotations_ui/notes_window.py:738
+msgid "Backup and restore"
+msgstr "Cadangkan dan pulihkan"
+
+#: bible/annotations_ui/notes_window.py:757
+#: bible/annotations_ui/notes_window.py:760
+msgid "Search notes or references"
+msgstr "Cari catatan atau rujukan"
+
+#: bible/annotations_ui/notes_window.py:847
+msgid "No matching note."
+msgstr "Tidak ditemukan catatan yang cocok."
+
+#: bible/annotations_ui/notes_window.py:849
+#, python-brace-format
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} catatan"
+
+#. Translators: Open is the confirmation button for selecting a backup file.
+#: bible/annotations_ui/notes_window.py:864
+msgctxt "file chooser"
+msgid "Open"
+msgstr "Buka"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Back up notes"
+msgstr "Cadangkan catatan"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Restore notes"
+msgstr "Pulihkan catatan"
+
+#: bible/annotations_ui/notes_window.py:934
+msgid "Filter by label"
+msgstr "Saring menurut label"
+
+#: bible/annotations_ui/notes_window.py:944
+msgid "Search labels"
+msgstr "Cari label"
+
+#: bible/annotations_ui/notes_window.py:1038
+msgid "Today"
+msgstr "Hari ini"
+
+#: bible/annotations_ui/notes_window.py:1040
+msgid "Yesterday"
+msgstr "Kemarin"
+
+#: bible/annotations_ui/notes_window.py:1084
+msgid "Notes and highlights"
+msgstr "Catatan dan sorotan"
+
+#: bible/annotations_ui/notes_window.py:1112
+#: bible/annotations_ui/notes_window.py:1482
+msgid "All"
+msgstr "Semua"
+
+#: bible/annotations_ui/notes_window.py:1125
+msgid "Book"
+msgstr "Kitab"
+
+#: bible/annotations_ui/notes_window.py:1137
+msgid "Highlight color"
+msgstr "Warna sorotan"
+
+#: bible/annotations_ui/notes_window.py:1541
+msgid "No annotations yet."
+msgstr "Belum ada anotasi."
+
+#: bible/application_surfaces.py:27 bible/application_surfaces.py:28
+msgid "Main menu"
+msgstr "Menu utama"
+
+#: bible/application_surfaces.py:48
+msgid "About Bible"
+msgstr "Tentang Bible"
+
+#: bible/application_surfaces.py:92
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: bible/application_surfaces.py:96 bible/application_surfaces.py:98
+msgid "General"
+msgstr "Umum"
+
+#: bible/application_surfaces.py:150
+msgid "Application language"
+msgstr "Bahasa aplikasi"
+
+#: bible/application_surfaces.py:152 bible/application_surfaces.py:158
+#: bible/reading/appearance.py:103 bible/reading/appearance.py:252
+#: bible/reading/reading_preferences.py:93
+msgid "System"
+msgstr "Sistem"
+
+#: bible/application_surfaces.py:156
+msgid "Interface appearance"
+msgstr "Tampilan antarmuka"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:254 bible/reading/reading_preferences.py:93
+msgid "Dark"
+msgstr "Gelap"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:253 bible/reading/reading_preferences.py:93
+msgid "Light"
+msgstr "Terang"
+
+#: bible/application_surfaces.py:172
+msgid "Data and backups"
+msgstr "Data dan cadangan"
+
+#: bible/application_surfaces.py:202
+msgid "Keyboard Shortcuts"
+msgstr "Pintasan papan ketik"
+
+#: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
+#: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
+#: packaging/io.github.icfmp.Bible.metainfo.xml:4
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Bible"
+msgstr "Bible"
+
+#: bible/application_surfaces.py:215 bible/reading/reading_tab.py:139
+msgid "Previous chapter"
+msgstr "Pasal sebelumnya"
+
+#: bible/application_surfaces.py:216 bible/reading/reading_tab.py:142
+msgid "Next chapter"
+msgstr "Pasal berikutnya"
+
+#: bible/application_surfaces.py:236
+msgid "Quit"
+msgstr "Keluar"
+
+#: bible/application_surfaces.py:276
+msgid "Welcome to Bible"
+msgstr "Selamat datang di Bible"
+
+#: bible/application_surfaces.py:277
+msgid "Choose a Bible to start reading and studying."
+msgstr "Pilih Alkitab untuk mulai membaca dan belajar."
+
+#: bible/application_surfaces.py:284
+msgid "Your downloaded texts stay available offline."
+msgstr "Teks yang diunduh tetap dapat dibaca secara luring."
+
+#: bible/application_surfaces.py:290
+msgid "Choose my Bible"
+msgstr "Pilih Alkitab saya"
+
+#: bible/application_surfaces.py:294
+msgid "Later"
+msgstr "Nanti"
+
+#: bible/application_surfaces.py:325
+msgid "Restore a backup…"
+msgstr "Pulihkan cadangan…"
+
+#: bible/application_surfaces.py:359
+msgid "Unable to restore backup."
+msgstr "Cadangan tidak dapat dipulihkan."
+
+#: bible/catalogue/catalogue_window.py:43
+#: bible/catalogue/catalogue_window.py:132
+msgid "Library"
+msgstr "Pustaka"
+
+#: bible/catalogue/catalogue_window.py:128 bible/study/place_cards.py:62
+#: bible/study/word_study.py:55 bible/study/word_study.py:57
+msgid "Back"
+msgstr "Kembali"
+
+#: bible/catalogue/catalogue_window.py:144
+msgid "Check for module updates"
+msgstr "Periksa pembaruan modul"
+
+#: bible/catalogue/catalogue_window.py:173
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:254
+msgid "Bibles"
+msgstr "Alkitab"
+
+#: bible/catalogue/catalogue_window.py:175
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:246
+#: bible/study/study_panel.py:116
+msgid "Commentaries"
+msgstr "Tafsir"
+
+#: bible/catalogue/catalogue_window.py:178
+#: bible/catalogue/catalogue_window.py:211
+msgid "Study tools"
+msgstr "Alat studi"
+
+#: bible/catalogue/catalogue_window.py:204
+#: bible/catalogue/catalogue_window.py:206
+#: bible/catalogue/catalogue_window.py:1140
+msgid "Search resources"
+msgstr "Cari sumber"
+
+#: bible/catalogue/catalogue_window.py:218
+#: bible/catalogue/catalogue_window.py:645
+#: bible/catalogue/language_picker.py:135
+msgid "Language"
+msgstr "Bahasa"
+
+#: bible/catalogue/catalogue_window.py:222
+msgid "All sources"
+msgstr "Semua sumber"
+
+#: bible/catalogue/catalogue_window.py:227
+#: bible/catalogue/catalogue_window.py:366
+#: bible/catalogue/catalogue_window.py:649
+#: bible/catalogue/catalogue_window.py:1513
+msgid "Source"
+msgstr "Sumber"
+
+#: bible/catalogue/catalogue_window.py:280
+msgid "Clear filters"
+msgstr "Hapus filter"
+
+#: bible/catalogue/catalogue_window.py:293
+#: bible/catalogue/catalogue_window.py:626
+#: bible/catalogue/catalogue_window.py:1466
+#: bible/catalogue/catalogue_window.py:1477
+msgid "No matching resource."
+msgstr "Tidak ditemukan sumber yang cocok."
+
+#: bible/catalogue/catalogue_window.py:332
+#: bible/catalogue/catalogue_window.py:1631
+msgid "Installed — available offline"
+msgstr "Terpasang, tersedia luring"
+
+#: bible/catalogue/catalogue_window.py:336
+#: bible/catalogue/catalogue_window.py:831
+#: bible/catalogue/catalogue_window.py:1639
+msgid "Read"
+msgstr "Baca"
+
+#: bible/catalogue/catalogue_window.py:340
+#: bible/catalogue/catalogue_window.py:839
+#: bible/catalogue/catalogue_window.py:1653
+msgid "Download"
+msgstr "Unduh"
+
+#: bible/catalogue/catalogue_window.py:365
+msgid "Source and attribution"
+msgstr "Sumber dan atribusi"
+
+#: bible/catalogue/catalogue_window.py:374
+msgid "License and conditions of use"
+msgstr "Lisensi dan ketentuan penggunaan"
+
+#: bible/catalogue/catalogue_window.py:375
+msgid "License"
+msgstr "Lisensi"
+
+#: bible/catalogue/catalogue_window.py:455
+msgid "Cancel download"
+msgstr "Batalkan unduhan"
+
+#: bible/catalogue/catalogue_window.py:618
+msgid "Loading catalogue…"
+msgstr "Memuat katalog…"
+
+#: bible/catalogue/catalogue_window.py:622
+msgid "Catalogue unavailable"
+msgstr "Katalog tidak tersedia"
+
+#: bible/catalogue/catalogue_window.py:647 bible/study/study_search.py:89
+#: bible/study/study_search.py:90 bible/ui.py:164
+msgid "Search"
+msgstr "Cari"
+
+#: bible/catalogue/catalogue_window.py:788
+#: bible/catalogue/catalogue_window.py:833
+#: bible/catalogue/catalogue_window.py:1647
+#: bible/catalogue/module_management.py:95
+msgid "Update"
+msgstr "Perbarui"
+
+#: bible/catalogue/catalogue_window.py:803
+msgid "Paused"
+msgstr "Dijeda"
+
+#: bible/catalogue/catalogue_window.py:805
+#: bible/catalogue/catalogue_window.py:1687
+msgid "Queued"
+msgstr "Dalam antrean"
+
+#: bible/catalogue/catalogue_window.py:807
+#: bible/catalogue/catalogue_window.py:1840
+#: bible/catalogue/catalogue_window.py:1864
+msgid "Failed"
+msgstr "Gagal"
+
+#: bible/catalogue/catalogue_window.py:809
+#: bible/catalogue/catalogue_window.py:1649
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#: bible/catalogue/catalogue_window.py:811
+msgid "Installed"
+msgstr "Terpasang"
+
+#: bible/catalogue/catalogue_window.py:1483
+msgid "Commentary"
+msgstr "Tafsir"
+
+#: bible/catalogue/catalogue_window.py:1485 bible/resource_details.py:248
+msgid "Dictionary or lexicon"
+msgstr "Kamus atau leksikon"
+
+#: bible/catalogue/catalogue_window.py:1881
+#: bible/catalogue/catalogue_window.py:1883
+#: bible/catalogue/catalogue_window.py:2018
+#: bible/catalogue/catalogue_window.py:2035
+#: bible/catalogue/module_management.py:346 bible/youversion_install.py:135
+msgid "Download cancelled."
+msgstr "Unduhan dibatalkan."
+
+#: bible/catalogue/catalogue_window.py:1896
+msgid "Retry using the same button."
+msgstr "Coba lagi dengan tombol yang sama."
+
+#: bible/catalogue/catalogue_window.py:1979
+msgid "Converting the translation…"
+msgstr "Mengonversi terjemahan…"
+
+#: bible/catalogue/catalogue_window.py:1988
+#: bible/catalogue/catalogue_window.py:1990
+msgid "Installing and checking…"
+msgstr "Memasang dan memeriksa…"
+
+#: bible/catalogue/catalogue_window.py:1993
+msgid "Downloading…"
+msgstr "Mengunduh…"
+
+#: bible/catalogue/catalogue_window.py:2193
+#, python-brace-format
+msgid "Downloading {name}…"
+msgstr "Mengunduh {name}…"
+
+#: bible/catalogue/catalogue_window.py:2196
+#, python-brace-format
+msgid "Installed: {name}"
+msgstr "Terpasang: {name}"
+
+#: bible/catalogue/language_picker.py:18 bible/catalogue/language_picker.py:185
+#: bible/catalogue/language_picker.py:236
+msgid "All languages"
+msgstr "Semua bahasa"
+
+#: bible/catalogue/module_management.py:17
+msgid "Update available"
+msgstr "Pembaruan tersedia"
+
+#: bible/catalogue/module_management.py:97
+msgid "Restore previous version"
+msgstr "Pulihkan versi sebelumnya"
+
+#: bible/catalogue/module_management.py:99
+#: bible/catalogue/module_management.py:101
+#: bible/catalogue/module_management.py:109
+#: bible/catalogue/module_management.py:301
+msgid "Remove"
+msgstr "Hapus"
+
+#: bible/catalogue/module_management.py:135
+msgid "Checking for module updates…"
+msgstr "Memeriksa pembaruan modul…"
+
+#: bible/catalogue/version_chooser.py:100
+#: bible/catalogue/version_chooser.py:105
+#: bible/catalogue/version_chooser.py:114
+msgid "Download other translations…"
+msgstr "Unduh terjemahan lain…"
+
+#: bible/catalogue/version_chooser.py:300
+#: bible/catalogue/version_chooser.py:301
+#: bible/catalogue/version_chooser.py:304
+#: bible/catalogue/version_chooser.py:305 bible/reading/navigation.py:420
+#: bible/reading/navigation.py:658
+msgid "Missing translation"
+msgstr "Terjemahan tidak ditemukan"
+
+#: bible/catalogue/version_chooser.py:317
+#: bible/catalogue/version_chooser.py:335 bible/reading/navigation.py:420
+#: bible/reading/reading_tab.py:316 bible/ui.py:1201
+msgid "Choose a translation"
+msgstr "Pilih terjemahan"
+
+#: bible/editorial_view.py:176 bible/reading/immersion.py:606
+#: bible/reading/navigation.py:627 bible/ui.py:1599
+msgid "Unable to read this passage."
+msgstr "Bagian ini tidak dapat dibaca."
+
+#: bible/languages.py:108 bible/languages.py:118
+#, python-brace-format
+msgid "Unidentified language ({code})"
+msgstr "Bahasa tidak dikenal ({code})"
+
+#: bible/passage_actions.py:298 bible/passage_actions.py:300
+msgid "Copy formats"
+msgstr "Format salinan"
+
+#: bible/passage_actions.py:308 bible/passage_actions.py:583
+msgid "Text only"
+msgstr "Hanya teks"
+
+#: bible/passage_actions.py:309 bible/passage_actions.py:584
+msgid "Text + reference"
+msgstr "Teks dan rujukan"
+
+#: bible/passage_actions.py:310 bible/passage_actions.py:585
+msgid "Reference only"
+msgstr "Hanya rujukan"
+
+#: bible/passage_actions.py:314
+msgid "Add note"
+msgstr "Tambah catatan"
+
+#: bible/passage_actions.py:822
+msgid "Copy"
+msgstr "Salin"
+
+#: bible/reading/appearance.py:54 bible/reading/immersion.py:218
+#: bible/ui.py:173
+msgid "Reading appearance"
+msgstr "Tampilan bacaan"
+
+#: bible/reading/appearance.py:61 bible/study/search_popover.py:25
+msgid "Text"
+msgstr "Teks"
+
+#: bible/reading/appearance.py:85 bible/reading/appearance.py:87
+msgid "Decrease text size"
+msgstr "Perkecil teks"
+
+#: bible/reading/appearance.py:86 bible/reading/appearance.py:88
+msgid "Increase text size"
+msgstr "Perbesar teks"
+
+#: bible/reading/appearance.py:92
+msgid "Text size"
+msgstr "Ukuran teks"
+
+#: bible/reading/appearance.py:97
+msgid "Appearance"
+msgstr "Tampilan"
+
+#: bible/reading/appearance.py:176
+msgid "Chapter headings"
+msgstr "Judul pasal"
+
+#: bible/reading/appearance.py:177
+msgid "Verse numbers"
+msgstr "Nomor ayat"
+
+#: bible/reading/appearance.py:178
+msgid "Show highlights"
+msgstr "Tampilkan sorotan"
+
+#: bible/reading/appearance.py:179
+msgid "Show note indicators"
+msgstr "Tampilkan penanda catatan"
+
+#: bible/reading/appearance.py:205
+msgid "More reading settings…"
+msgstr "Pengaturan bacaan lainnya…"
+
+#: bible/reading/appearance.py:306
+#, python-brace-format
+msgid "{size} pt"
+msgstr "{size} pt"
+
+#: bible/reading/immersion.py:191 bible/reading/immersion.py:194
+msgid "Leave immersive mode"
+msgstr "Keluar dari mode imersif"
+
+#: bible/reading/immersion.py:211 bible/reading/navigation.py:528
+#: bible/reading/reading_tab.py:271 bible/reading/reading_tab.py:272
+#: bible/study/passage_study.py:57 bible/ui.py:114 bible/ui.py:134
+msgid "Choose a passage"
+msgstr "Pilih bagian Alkitab"
+
+#: bible/reading/immersion.py:226 bible/reading/immersion.py:258
+msgid "Open this passage in the Bible"
+msgstr "Buka bagian ini dalam Alkitab"
+
+#: bible/reading/navigation.py:41
+msgid "Direct reference"
+msgstr "Rujukan langsung"
+
+#: bible/reading/navigation.py:49
+msgid "Book suggestions"
+msgstr "Saran kitab"
+
+#: bible/reading/navigation.py:70 bible/reading/navigation.py:71
+msgid "Search books"
+msgstr "Cari kitab"
+
+#: bible/reading/navigation.py:121
+msgid "Chapters"
+msgstr "Pasal"
+
+#: bible/reading/navigation.py:135
+msgid "Books"
+msgstr "Kitab-kitab"
+
+#: bible/reading/navigation.py:141 bible/reading/navigation.py:146
+#: bible/reading/navigation.py:148
+msgid "History"
+msgstr "Riwayat"
+
+#: bible/reading/navigation.py:458
+msgid "New Testament"
+msgstr "Perjanjian Baru"
+
+#: bible/reading/navigation.py:458
+msgid "Old Testament"
+msgstr "Perjanjian Lama"
+
+#: bible/reading/navigation.py:538
+#, python-brace-format
+msgid "Chapter {chapter}"
+msgstr "Pasal {chapter}"
+
+#: bible/reading/reading_preferences.py:24
+msgid "Reading"
+msgstr "Membaca"
+
+#: bible/reading/reading_preferences.py:40
+msgid "Study content"
+msgstr "Konten studi"
+
+#: bible/reading/reading_tab.py:217
+msgid "Add a passage note"
+msgstr "Tambah catatan untuk bagian ini"
+
+#: bible/reading/reading_tab.py:218 bible/study/passage_study.py:88
+#: bible/study/passage_study.py:91 bible/study/word_study.py:251
+msgid "Original text"
+msgstr "Teks asli"
+
+#: bible/reading/reading_tab.py:221
+msgid "Copy reference"
+msgstr "Salin rujukan"
+
+#: bible/reading/reading_tab.py:277 bible/reference_preview.py:199
+#: bible/ui.py:149 bible/ui.py:408
+msgid "New tab"
+msgstr "Tab baru"
+
+#: bible/reading/reading_tab.py:284
+msgid "Translation not installed"
+msgstr "Terjemahan belum terpasang"
+
+#: bible/reference_preview.py:152 bible/study/passage_study.py:48
+#: bible/study/passage_study.py:49 bible/study/word_study.py:31
+#: bible/study/word_study.py:32
+msgid "Close"
+msgstr "Tutup"
+
+#: bible/reference_preview.py:198
+msgid "Open in current tab"
+msgstr "Buka di tab saat ini"
+
+#: bible/reference_preview.py:199
+msgid "Open in new tab"
+msgstr "Buka di tab baru"
+
+#: bible/reference_preview.py:243 bible/study/place_cards.py:529
+#: bible/study/study_references.py:504 bible/study/study_search.py:765
+#: bible/study/word_study.py:488 bible/study/word_study.py:836
+msgid "This passage is unavailable in the selected translation."
+msgstr "Bagian ini tidak tersedia dalam terjemahan yang dipilih."
+
+#: bible/resource_details.py:247
+msgid "Study resources"
+msgstr "Sumber studi"
+
+#: bible/resource_details.py:271
+msgid "Conditions and attribution:"
+msgstr "Ketentuan dan atribusi:"
+
+#: bible/search_terms.py:68
+msgid "Enter a word or phrase."
+msgstr "Masukkan kata atau frasa."
+
+#: bible/source_note_marker.py:39
+msgid "Translation notes"
+msgstr "Catatan terjemahan"
+
+#: bible/study/passage_study.py:18
+msgid "Study passage"
+msgstr "Pelajari bagian Alkitab"
+
+#: bible/study/passage_study.py:91
+msgid "Choose a Bible passage to study."
+msgstr "Pilih bagian Alkitab untuk dipelajari."
+
+#: bible/study/place_cards.py:57 bible/study/place_cards.py:144
+msgid "Places in this passage"
+msgstr "Tempat dalam bagian ini"
+
+#: bible/study/place_cards.py:72 bible/study/place_cards.py:155
+#: bible/study/place_cards.py:315
+#, python-brace-format
+msgid "Studied passage: {passage}"
+msgstr "Bagian yang dipelajari: {passage}"
+
+#: bible/study/place_cards.py:203
+#, python-brace-format
+msgid "{count} recorded place."
+msgid_plural "{count} recorded places."
+msgstr[0] "{count} tempat tercatat."
+
+#: bible/study/place_cards.py:240 bible/study/study_references.py:515
+#, python-brace-format
+msgid "Related to {count} selected verse."
+msgid_plural "Related to {count} selected verses."
+msgstr[0] "Berkaitan dengan {count} ayat yang dipilih."
+
+#: bible/study/search_popover.py:26
+msgid "Themes"
+msgstr "Tema"
+
+#: bible/study/study_panel.py:53
+msgid "Passage study"
+msgstr "Studi bagian Alkitab"
+
+#: bible/study/study_panel.py:60 bible/study/study_panel.py:61
+msgid "Hide study"
+msgstr "Sembunyikan panel studi"
+
+#: bible/study/study_panel.py:79 bible/study/study_panel.py:414
+msgid "Choose a commentary"
+msgstr "Pilih tafsir"
+
+#: bible/study/study_panel.py:110 bible/workspace_selector.py:19
+msgid "Notes"
+msgstr "Catatan"
+
+#: bible/study/study_panel.py:111 bible/study/study_references.py:329
+msgid "References"
+msgstr "Rujukan"
+
+#: bible/study/study_panel.py:205
+msgid "Download a commentary"
+msgstr "Unduh tafsir"
+
+#: bible/study/study_panel.py:213
+msgid "No commentary available"
+msgstr "Tafsir tidak tersedia"
+
+#: bible/study/study_panel.py:520
+msgid "Unable to read this commentary."
+msgstr "Tafsir ini tidak dapat dibaca."
+
+#: bible/study/study_panel.py:573
+msgid "No commentary for this passage."
+msgstr "Tidak ada tafsir untuk bagian ini."
+
+#: bible/study/study_references.py:58 bible/study/study_references.py:173
+msgid "Download reference data"
+msgstr "Unduh data rujukan silang"
+
+#: bible/study/study_references.py:108
+msgid "Loading references…"
+msgstr "Memuat rujukan…"
+
+#: bible/study/study_references.py:136
+msgid "No cross-references"
+msgstr "Tidak ada rujukan silang"
+
+#: bible/study/study_references.py:158 bible/study/study_references.py:204
+msgid "Cross-references"
+msgstr "Rujukan silang"
+
+#: bible/study/study_search.py:51
+msgid "A word or phrase…"
+msgstr "Kata atau frasa…"
+
+#: bible/study/study_search.py:51
+msgid "Search for a theme…"
+msgstr "Cari tema…"
+
+#: bible/study/study_search.py:76
+msgid "Search translation"
+msgstr "Terjemahan untuk pencarian"
+
+#: bible/study/study_search.py:84
+msgid "Search scope"
+msgstr "Cakupan pencarian"
+
+#: bible/study/study_search.py:96 bible/study/study_search.py:191
+msgid "Searching…"
+msgstr "Mencari…"
+
+#: bible/study/study_search.py:122
+msgid "Download topic data"
+msgstr "Unduh data tema"
+
+#: bible/study/study_search.py:144 bible/study/study_search.py:148
+msgid "All themes"
+msgstr "Semua tema"
+
+#: bible/study/study_search.py:195 bible/study/word_study.py:842
+msgid "More results"
+msgstr "Hasil lainnya"
+
+#: bible/study/study_search.py:426
+msgid "Whole Bible"
+msgstr "Seluruh Alkitab"
+
+#: bible/study/study_search.py:545
+msgid "Choose an installed translation."
+msgstr "Pilih terjemahan yang sudah terpasang."
+
+#: bible/study/study_search.py:603
+#, python-brace-format
+msgid "{count} passage"
+msgid_plural "{count} passages"
+msgstr[0] "{count} bagian"
+
+#: bible/study/study_search.py:605
+#, python-brace-format
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} hasil"
+
+#: bible/study/study_search.py:614
+msgid "No matching passages."
+msgstr "Tidak ditemukan bagian yang cocok."
+
+#: bible/study/word_study.py:370
+msgid "Download study data"
+msgstr "Unduh data studi"
+
+#: bible/study/word_study.py:498
+msgid "Greek text"
+msgstr "Teks Yunani"
+
+#: bible/study/word_study.py:498
+msgid "Hebrew / Aramaic text"
+msgstr "Teks Ibrani atau Aram"
+
+#: bible/study_resources.py:89
+msgid "Bible cross-references"
+msgstr "Rujukan silang Alkitab"
+
+#: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Study"
+msgstr "Studi"
+
+#: bible/ui.py:169
+msgid "Immersive mode"
+msgstr "Mode imersif"
+
+#: bible/ui.py:998
+msgid "Download a Bible"
+msgstr "Unduh Alkitab"
+
+#: bible/ui.py:1279 bible/ui.py:1285
+msgid "Compare translations"
+msgstr "Bandingkan terjemahan"
+
+#: bible/ui.py:1285
+msgid "Exit parallel view"
+msgstr "Keluar dari tampilan sejajar"
+
+#: bible/workspace_selector.py:27
+msgid "Application space"
+msgstr "Ruang aplikasi"
+
+#: packaging/io.github.icfmp.Bible.desktop:4
+msgid "Read downloaded Bible translations"
+msgstr "Baca terjemahan Alkitab yang telah diunduh"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:5
+msgid "Read and study downloaded Bible translations"
+msgstr "Baca dan pelajari terjemahan Alkitab yang telah diunduh"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:10
+msgid "Bible is a native desktop application for reading and studying Scripture. Choose translations and study resources from the Library, then read downloaded resources offline."
+msgstr "Bible adalah aplikasi desktop untuk membaca dan mempelajari Kitab Suci. Pilih terjemahan dan sumber studi dari Pustaka, lalu baca materi yang telah diunduh secara luring."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:11
+msgid "Compare translations side by side, explore references and original words when the corresponding study data is installed, and keep personal passage notes, labels and highlights locally."
+msgstr "Bandingkan terjemahan secara berdampingan, telusuri rujukan dan kata dalam bahasa asli jika data studi yang sesuai telah dipasang, serta simpan catatan pribadi, label, dan sorotan di perangkat Anda."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:12
+msgid "No complete Bible translation is bundled. Available editions and their download conditions depend on their providers. No Bible account is required for ordinary reading and local annotations."
+msgstr "Aplikasi ini tidak menyertakan terjemahan Alkitab yang lengkap. Edisi yang tersedia dan ketentuan unduh bergantung pada penyedianya. Akun Bible tidak diperlukan untuk membaca dan membuat anotasi lokal."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Scripture"
+msgstr "Kitab Suci"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:25
+msgid "Reading and parallel study in the native application"
+msgstr "Membaca dan belajar secara paralel di aplikasi"

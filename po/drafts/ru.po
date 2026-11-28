@@ -1,0 +1,970 @@
+# Draft interface translations for Bible. Human language review pending.
+# Distributed under the same license as Bible (GPL-2.0-only).
+msgid ""
+msgstr ""
+"Project-Id-Version: Bible 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-28 18:42+0000\n"
+"PO-Revision-Date: 2026-11-28 18:43+0000\n"
+"Last-Translator: Bible contributors (draft)\n"
+"Language: ru\n"
+"Language-Team: ru <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: bible/annotations_ui/annotation_card.py:132 bible/passage_actions.py:263
+#: bible/passage_actions.py:272 bible/passage_actions.py:274
+#: bible/passage_actions.py:589 bible/reading/reading_tab.py:227
+msgid "Highlight"
+msgstr "Выделить"
+
+#: bible/annotations_ui/annotation_card.py:132
+#: bible/annotations_ui/annotation_card.py:281
+msgid "Open note"
+msgstr "Открыть заметку"
+
+#: bible/annotations_ui/highlight_ui.py:132
+#: bible/annotations_ui/highlight_ui.py:142
+msgid "Highlights"
+msgstr "Выделения"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+#: bible/catalogue/catalogue_window.py:835
+#: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
+msgid "Open"
+msgstr "Открыть"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:221
+#: bible/annotations_ui/notes_window.py:685
+#: bible/annotations_ui/notes_window.py:869
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+msgid "Save"
+msgstr "Сохранить"
+
+#: bible/annotations_ui/highlight_ui.py:270
+#: bible/annotations_ui/notes_window.py:870
+#: bible/annotations_ui/notes_window.py:1929 bible/application_surfaces.py:329
+#: bible/catalogue/catalogue_window.py:453
+#: bible/catalogue/catalogue_window.py:2147
+#: bible/catalogue/module_management.py:174
+#: bible/catalogue/module_management.py:300 bible/shared_ui.py:22
+msgid "Cancel"
+msgstr "Отмена"
+
+#: bible/annotations_ui/highlight_ui.py:291
+#: bible/annotations_ui/notes_window.py:1950
+msgid "Done"
+msgstr "Готово"
+
+#: bible/annotations_ui/note_links.py:56
+msgid "Linked passages"
+msgstr "Связанные отрывки"
+
+#: bible/annotations_ui/note_links.py:71 bible/annotations_ui/note_links.py:103
+#: bible/annotations_ui/notes_window.py:61
+msgid "Add"
+msgstr "Добавить"
+
+#: bible/annotations_ui/note_links.py:73 bible/annotations_ui/note_links.py:77
+msgid "Add a linked passage"
+msgstr "Связать отрывок"
+
+#: bible/annotations_ui/notes_window.py:53
+#: bible/annotations_ui/notes_window.py:57
+#: bible/annotations_ui/notes_window.py:63
+#: bible/annotations_ui/notes_window.py:66
+msgid "Add a label"
+msgstr "Добавить метку"
+
+#: bible/annotations_ui/notes_window.py:54
+msgid "Labels"
+msgstr "Метки"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "Edit note"
+msgstr "Изменить заметку"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "New note"
+msgstr "Новая заметка"
+
+#: bible/annotations_ui/notes_window.py:250
+#: bible/annotations_ui/notes_window.py:254
+#: bible/annotations_ui/notes_window.py:1231
+msgid "Open in Bible"
+msgstr "Открыть в Библии"
+
+#: bible/annotations_ui/notes_window.py:337
+msgid "Bold"
+msgstr "Полужирный"
+
+#: bible/annotations_ui/notes_window.py:338
+msgid "Italic"
+msgstr "Курсив"
+
+#: bible/annotations_ui/notes_window.py:339
+msgid "Bulleted list"
+msgstr "Маркированный список"
+
+#: bible/annotations_ui/notes_window.py:340
+msgid "Numbered list"
+msgstr "Нумерованный список"
+
+#: bible/annotations_ui/notes_window.py:365
+msgid "Note text"
+msgstr "Текст заметки"
+
+#: bible/annotations_ui/notes_window.py:416
+#: bible/annotations_ui/notes_window.py:418
+msgid "Delete note…"
+msgstr "Удалить заметку…"
+
+#: bible/annotations_ui/notes_window.py:561
+#: bible/annotations_ui/notes_window.py:613
+#: bible/annotations_ui/notes_window.py:618
+msgid "Note saved."
+msgstr "Заметка сохранена."
+
+#: bible/annotations_ui/notes_window.py:681
+msgid "Unsaved changes"
+msgstr "Несохранённые изменения"
+
+#: bible/annotations_ui/notes_window.py:683
+msgid "Keep editing"
+msgstr "Продолжить редактирование"
+
+#: bible/annotations_ui/notes_window.py:685
+#: bible/catalogue/catalogue_window.py:595
+#: bible/catalogue/catalogue_window.py:837
+#: bible/catalogue/catalogue_window.py:1651 bible/study/place_map.py:64
+msgid "Retry"
+msgstr "Повторить"
+
+#: bible/annotations_ui/notes_window.py:720
+#: bible/annotations_ui/notes_window.py:734
+msgid "My notes"
+msgstr "Мои заметки"
+
+#: bible/annotations_ui/notes_window.py:735
+msgid "Back to reading"
+msgstr "Вернуться к чтению"
+
+#: bible/annotations_ui/notes_window.py:738
+msgid "Backup and restore"
+msgstr "Резервное копирование и восстановление"
+
+#: bible/annotations_ui/notes_window.py:757
+#: bible/annotations_ui/notes_window.py:760
+msgid "Search notes or references"
+msgstr "Поиск заметок или ссылок"
+
+#: bible/annotations_ui/notes_window.py:847
+msgid "No matching note."
+msgstr "Подходящих заметок нет."
+
+#: bible/annotations_ui/notes_window.py:849
+#, python-brace-format
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} заметка"
+msgstr[1] "{count} заметки"
+msgstr[2] "{count} заметок"
+
+#. Translators: Open is the confirmation button for selecting a backup file.
+#: bible/annotations_ui/notes_window.py:864
+msgctxt "file chooser"
+msgid "Open"
+msgstr "Открыть"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Back up notes"
+msgstr "Создать копию заметок"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Restore notes"
+msgstr "Восстановить заметки"
+
+#: bible/annotations_ui/notes_window.py:934
+msgid "Filter by label"
+msgstr "Фильтровать по метке"
+
+#: bible/annotations_ui/notes_window.py:944
+msgid "Search labels"
+msgstr "Поиск меток"
+
+#: bible/annotations_ui/notes_window.py:1038
+msgid "Today"
+msgstr "Сегодня"
+
+#: bible/annotations_ui/notes_window.py:1040
+msgid "Yesterday"
+msgstr "Вчера"
+
+#: bible/annotations_ui/notes_window.py:1084
+msgid "Notes and highlights"
+msgstr "Заметки и выделения"
+
+#: bible/annotations_ui/notes_window.py:1112
+#: bible/annotations_ui/notes_window.py:1482
+msgid "All"
+msgstr "Все"
+
+#: bible/annotations_ui/notes_window.py:1125
+msgid "Book"
+msgstr "Книга"
+
+#: bible/annotations_ui/notes_window.py:1137
+msgid "Highlight color"
+msgstr "Цвет выделения"
+
+#: bible/annotations_ui/notes_window.py:1541
+msgid "No annotations yet."
+msgstr "Аннотаций пока нет."
+
+#: bible/application_surfaces.py:27 bible/application_surfaces.py:28
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: bible/application_surfaces.py:48
+msgid "About Bible"
+msgstr "О приложении Bible"
+
+#: bible/application_surfaces.py:92
+msgid "Preferences"
+msgstr "Настройки"
+
+#: bible/application_surfaces.py:96 bible/application_surfaces.py:98
+msgid "General"
+msgstr "Общие"
+
+#: bible/application_surfaces.py:150
+msgid "Application language"
+msgstr "Язык приложения"
+
+#: bible/application_surfaces.py:152 bible/application_surfaces.py:158
+#: bible/reading/appearance.py:103 bible/reading/appearance.py:252
+#: bible/reading/reading_preferences.py:93
+msgid "System"
+msgstr "Системный"
+
+#: bible/application_surfaces.py:156
+msgid "Interface appearance"
+msgstr "Оформление интерфейса"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:254 bible/reading/reading_preferences.py:93
+msgid "Dark"
+msgstr "Тёмная"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:253 bible/reading/reading_preferences.py:93
+msgid "Light"
+msgstr "Светлая"
+
+#: bible/application_surfaces.py:172
+msgid "Data and backups"
+msgstr "Данные и резервные копии"
+
+#: bible/application_surfaces.py:202
+msgid "Keyboard Shortcuts"
+msgstr "Сочетания клавиш"
+
+#: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
+#: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
+#: packaging/io.github.icfmp.Bible.metainfo.xml:4
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Bible"
+msgstr "Bible"
+
+#: bible/application_surfaces.py:215 bible/reading/reading_tab.py:139
+msgid "Previous chapter"
+msgstr "Предыдущая глава"
+
+#: bible/application_surfaces.py:216 bible/reading/reading_tab.py:142
+msgid "Next chapter"
+msgstr "Следующая глава"
+
+#: bible/application_surfaces.py:236
+msgid "Quit"
+msgstr "Выйти"
+
+#: bible/application_surfaces.py:276
+msgid "Welcome to Bible"
+msgstr "Добро пожаловать в Bible"
+
+#: bible/application_surfaces.py:277
+msgid "Choose a Bible to start reading and studying."
+msgstr "Выберите Библию, чтобы начать чтение и изучение."
+
+#: bible/application_surfaces.py:284
+msgid "Your downloaded texts stay available offline."
+msgstr "Загруженные тексты доступны без интернета."
+
+#: bible/application_surfaces.py:290
+msgid "Choose my Bible"
+msgstr "Выбрать Библию"
+
+#: bible/application_surfaces.py:294
+msgid "Later"
+msgstr "Позже"
+
+#: bible/application_surfaces.py:325
+msgid "Restore a backup…"
+msgstr "Восстановить резервную копию…"
+
+#: bible/application_surfaces.py:359
+msgid "Unable to restore backup."
+msgstr "Не удалось восстановить резервную копию."
+
+#: bible/catalogue/catalogue_window.py:43
+#: bible/catalogue/catalogue_window.py:132
+msgid "Library"
+msgstr "Библиотека"
+
+#: bible/catalogue/catalogue_window.py:128 bible/study/place_cards.py:62
+#: bible/study/word_study.py:55 bible/study/word_study.py:57
+msgid "Back"
+msgstr "Назад"
+
+#: bible/catalogue/catalogue_window.py:144
+msgid "Check for module updates"
+msgstr "Проверить обновления модулей"
+
+#: bible/catalogue/catalogue_window.py:173
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:254
+msgid "Bibles"
+msgstr "Библии"
+
+#: bible/catalogue/catalogue_window.py:175
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:246
+#: bible/study/study_panel.py:116
+msgid "Commentaries"
+msgstr "Комментарии"
+
+#: bible/catalogue/catalogue_window.py:178
+#: bible/catalogue/catalogue_window.py:211
+msgid "Study tools"
+msgstr "Инструменты для изучения"
+
+#: bible/catalogue/catalogue_window.py:204
+#: bible/catalogue/catalogue_window.py:206
+#: bible/catalogue/catalogue_window.py:1140
+msgid "Search resources"
+msgstr "Поиск ресурсов"
+
+#: bible/catalogue/catalogue_window.py:218
+#: bible/catalogue/catalogue_window.py:645
+#: bible/catalogue/language_picker.py:135
+msgid "Language"
+msgstr "Язык"
+
+#: bible/catalogue/catalogue_window.py:222
+msgid "All sources"
+msgstr "Все источники"
+
+#: bible/catalogue/catalogue_window.py:227
+#: bible/catalogue/catalogue_window.py:366
+#: bible/catalogue/catalogue_window.py:649
+#: bible/catalogue/catalogue_window.py:1513
+msgid "Source"
+msgstr "Источник"
+
+#: bible/catalogue/catalogue_window.py:280
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+#: bible/catalogue/catalogue_window.py:293
+#: bible/catalogue/catalogue_window.py:626
+#: bible/catalogue/catalogue_window.py:1466
+#: bible/catalogue/catalogue_window.py:1477
+msgid "No matching resource."
+msgstr "Подходящих ресурсов нет."
+
+#: bible/catalogue/catalogue_window.py:332
+#: bible/catalogue/catalogue_window.py:1631
+msgid "Installed — available offline"
+msgstr "Установлено, доступно без интернета"
+
+#: bible/catalogue/catalogue_window.py:336
+#: bible/catalogue/catalogue_window.py:831
+#: bible/catalogue/catalogue_window.py:1639
+msgid "Read"
+msgstr "Читать"
+
+#: bible/catalogue/catalogue_window.py:340
+#: bible/catalogue/catalogue_window.py:839
+#: bible/catalogue/catalogue_window.py:1653
+msgid "Download"
+msgstr "Загрузить"
+
+#: bible/catalogue/catalogue_window.py:365
+msgid "Source and attribution"
+msgstr "Источник и указание авторства"
+
+#: bible/catalogue/catalogue_window.py:374
+msgid "License and conditions of use"
+msgstr "Лицензия и условия использования"
+
+#: bible/catalogue/catalogue_window.py:375
+msgid "License"
+msgstr "Лицензия"
+
+#: bible/catalogue/catalogue_window.py:455
+msgid "Cancel download"
+msgstr "Отменить загрузку"
+
+#: bible/catalogue/catalogue_window.py:618
+msgid "Loading catalogue…"
+msgstr "Загрузка каталога…"
+
+#: bible/catalogue/catalogue_window.py:622
+msgid "Catalogue unavailable"
+msgstr "Каталог недоступен"
+
+#: bible/catalogue/catalogue_window.py:647 bible/study/study_search.py:89
+#: bible/study/study_search.py:90 bible/ui.py:164
+msgid "Search"
+msgstr "Поиск"
+
+#: bible/catalogue/catalogue_window.py:788
+#: bible/catalogue/catalogue_window.py:833
+#: bible/catalogue/catalogue_window.py:1647
+#: bible/catalogue/module_management.py:95
+msgid "Update"
+msgstr "Обновить"
+
+#: bible/catalogue/catalogue_window.py:803
+msgid "Paused"
+msgstr "Приостановлено"
+
+#: bible/catalogue/catalogue_window.py:805
+#: bible/catalogue/catalogue_window.py:1687
+msgid "Queued"
+msgstr "В очереди"
+
+#: bible/catalogue/catalogue_window.py:807
+#: bible/catalogue/catalogue_window.py:1840
+#: bible/catalogue/catalogue_window.py:1864
+msgid "Failed"
+msgstr "Ошибка"
+
+#: bible/catalogue/catalogue_window.py:809
+#: bible/catalogue/catalogue_window.py:1649
+msgid "Archived"
+msgstr "В архиве"
+
+#: bible/catalogue/catalogue_window.py:811
+msgid "Installed"
+msgstr "Установлено"
+
+#: bible/catalogue/catalogue_window.py:1483
+msgid "Commentary"
+msgstr "Комментарий"
+
+#: bible/catalogue/catalogue_window.py:1485 bible/resource_details.py:248
+msgid "Dictionary or lexicon"
+msgstr "Словарь или лексикон"
+
+#: bible/catalogue/catalogue_window.py:1881
+#: bible/catalogue/catalogue_window.py:1883
+#: bible/catalogue/catalogue_window.py:2018
+#: bible/catalogue/catalogue_window.py:2035
+#: bible/catalogue/module_management.py:346 bible/youversion_install.py:135
+msgid "Download cancelled."
+msgstr "Загрузка отменена."
+
+#: bible/catalogue/catalogue_window.py:1896
+msgid "Retry using the same button."
+msgstr "Повторите попытку той же кнопкой."
+
+#: bible/catalogue/catalogue_window.py:1979
+msgid "Converting the translation…"
+msgstr "Преобразование перевода…"
+
+#: bible/catalogue/catalogue_window.py:1988
+#: bible/catalogue/catalogue_window.py:1990
+msgid "Installing and checking…"
+msgstr "Установка и проверка…"
+
+#: bible/catalogue/catalogue_window.py:1993
+msgid "Downloading…"
+msgstr "Загрузка…"
+
+#: bible/catalogue/catalogue_window.py:2193
+#, python-brace-format
+msgid "Downloading {name}…"
+msgstr "Загрузка: {name}…"
+
+#: bible/catalogue/catalogue_window.py:2196
+#, python-brace-format
+msgid "Installed: {name}"
+msgstr "Установлено: {name}"
+
+#: bible/catalogue/language_picker.py:18 bible/catalogue/language_picker.py:185
+#: bible/catalogue/language_picker.py:236
+msgid "All languages"
+msgstr "Все языки"
+
+#: bible/catalogue/module_management.py:17
+msgid "Update available"
+msgstr "Доступно обновление"
+
+#: bible/catalogue/module_management.py:97
+msgid "Restore previous version"
+msgstr "Восстановить предыдущую версию"
+
+#: bible/catalogue/module_management.py:99
+#: bible/catalogue/module_management.py:101
+#: bible/catalogue/module_management.py:109
+#: bible/catalogue/module_management.py:301
+msgid "Remove"
+msgstr "Удалить"
+
+#: bible/catalogue/module_management.py:135
+msgid "Checking for module updates…"
+msgstr "Проверка обновлений модулей…"
+
+#: bible/catalogue/version_chooser.py:100
+#: bible/catalogue/version_chooser.py:105
+#: bible/catalogue/version_chooser.py:114
+msgid "Download other translations…"
+msgstr "Загрузить другие переводы…"
+
+#: bible/catalogue/version_chooser.py:300
+#: bible/catalogue/version_chooser.py:301
+#: bible/catalogue/version_chooser.py:304
+#: bible/catalogue/version_chooser.py:305 bible/reading/navigation.py:420
+#: bible/reading/navigation.py:658
+msgid "Missing translation"
+msgstr "Перевод отсутствует"
+
+#: bible/catalogue/version_chooser.py:317
+#: bible/catalogue/version_chooser.py:335 bible/reading/navigation.py:420
+#: bible/reading/reading_tab.py:316 bible/ui.py:1201
+msgid "Choose a translation"
+msgstr "Выбрать перевод"
+
+#: bible/editorial_view.py:176 bible/reading/immersion.py:606
+#: bible/reading/navigation.py:627 bible/ui.py:1599
+msgid "Unable to read this passage."
+msgstr "Не удалось прочитать этот отрывок."
+
+#: bible/languages.py:108 bible/languages.py:118
+#, python-brace-format
+msgid "Unidentified language ({code})"
+msgstr "Неизвестный язык ({code})"
+
+#: bible/passage_actions.py:298 bible/passage_actions.py:300
+msgid "Copy formats"
+msgstr "Форматы копирования"
+
+#: bible/passage_actions.py:308 bible/passage_actions.py:583
+msgid "Text only"
+msgstr "Только текст"
+
+#: bible/passage_actions.py:309 bible/passage_actions.py:584
+msgid "Text + reference"
+msgstr "Текст и ссылка"
+
+#: bible/passage_actions.py:310 bible/passage_actions.py:585
+msgid "Reference only"
+msgstr "Только ссылка"
+
+#: bible/passage_actions.py:314
+msgid "Add note"
+msgstr "Добавить заметку"
+
+#: bible/passage_actions.py:822
+msgid "Copy"
+msgstr "Копировать"
+
+#: bible/reading/appearance.py:54 bible/reading/immersion.py:218
+#: bible/ui.py:173
+msgid "Reading appearance"
+msgstr "Оформление чтения"
+
+#: bible/reading/appearance.py:61 bible/study/search_popover.py:25
+msgid "Text"
+msgstr "Текст"
+
+#: bible/reading/appearance.py:85 bible/reading/appearance.py:87
+msgid "Decrease text size"
+msgstr "Уменьшить размер текста"
+
+#: bible/reading/appearance.py:86 bible/reading/appearance.py:88
+msgid "Increase text size"
+msgstr "Увеличить размер текста"
+
+#: bible/reading/appearance.py:92
+msgid "Text size"
+msgstr "Размер текста"
+
+#: bible/reading/appearance.py:97
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: bible/reading/appearance.py:176
+msgid "Chapter headings"
+msgstr "Заголовки глав"
+
+#: bible/reading/appearance.py:177
+msgid "Verse numbers"
+msgstr "Номера стихов"
+
+#: bible/reading/appearance.py:178
+msgid "Show highlights"
+msgstr "Показывать выделения"
+
+#: bible/reading/appearance.py:179
+msgid "Show note indicators"
+msgstr "Показывать значки заметок"
+
+#: bible/reading/appearance.py:205
+msgid "More reading settings…"
+msgstr "Другие настройки чтения…"
+
+#: bible/reading/appearance.py:306
+#, python-brace-format
+msgid "{size} pt"
+msgstr "{size} пт"
+
+#: bible/reading/immersion.py:191 bible/reading/immersion.py:194
+msgid "Leave immersive mode"
+msgstr "Выйти из режима погружения"
+
+#: bible/reading/immersion.py:211 bible/reading/navigation.py:528
+#: bible/reading/reading_tab.py:271 bible/reading/reading_tab.py:272
+#: bible/study/passage_study.py:57 bible/ui.py:114 bible/ui.py:134
+msgid "Choose a passage"
+msgstr "Выбрать отрывок"
+
+#: bible/reading/immersion.py:226 bible/reading/immersion.py:258
+msgid "Open this passage in the Bible"
+msgstr "Открыть этот отрывок в Библии"
+
+#: bible/reading/navigation.py:41
+msgid "Direct reference"
+msgstr "Ввод ссылки на отрывок"
+
+#: bible/reading/navigation.py:49
+msgid "Book suggestions"
+msgstr "Предлагаемые книги"
+
+#: bible/reading/navigation.py:70 bible/reading/navigation.py:71
+msgid "Search books"
+msgstr "Поиск книг"
+
+#: bible/reading/navigation.py:121
+msgid "Chapters"
+msgstr "Главы"
+
+#: bible/reading/navigation.py:135
+msgid "Books"
+msgstr "Книги"
+
+#: bible/reading/navigation.py:141 bible/reading/navigation.py:146
+#: bible/reading/navigation.py:148
+msgid "History"
+msgstr "История"
+
+#: bible/reading/navigation.py:458
+msgid "New Testament"
+msgstr "Новый Завет"
+
+#: bible/reading/navigation.py:458
+msgid "Old Testament"
+msgstr "Ветхий Завет"
+
+#: bible/reading/navigation.py:538
+#, python-brace-format
+msgid "Chapter {chapter}"
+msgstr "Глава {chapter}"
+
+#: bible/reading/reading_preferences.py:24
+msgid "Reading"
+msgstr "Чтение"
+
+#: bible/reading/reading_preferences.py:40
+msgid "Study content"
+msgstr "Материалы для изучения"
+
+#: bible/reading/reading_tab.py:217
+msgid "Add a passage note"
+msgstr "Добавить заметку к отрывку"
+
+#: bible/reading/reading_tab.py:218 bible/study/passage_study.py:88
+#: bible/study/passage_study.py:91 bible/study/word_study.py:251
+msgid "Original text"
+msgstr "Текст оригинала"
+
+#: bible/reading/reading_tab.py:221
+msgid "Copy reference"
+msgstr "Копировать ссылку"
+
+#: bible/reading/reading_tab.py:277 bible/reference_preview.py:199
+#: bible/ui.py:149 bible/ui.py:408
+msgid "New tab"
+msgstr "Новая вкладка"
+
+#: bible/reading/reading_tab.py:284
+msgid "Translation not installed"
+msgstr "Перевод не установлен"
+
+#: bible/reference_preview.py:152 bible/study/passage_study.py:48
+#: bible/study/passage_study.py:49 bible/study/word_study.py:31
+#: bible/study/word_study.py:32
+msgid "Close"
+msgstr "Закрыть"
+
+#: bible/reference_preview.py:198
+msgid "Open in current tab"
+msgstr "Открыть в текущей вкладке"
+
+#: bible/reference_preview.py:199
+msgid "Open in new tab"
+msgstr "Открыть в новой вкладке"
+
+#: bible/reference_preview.py:243 bible/study/place_cards.py:529
+#: bible/study/study_references.py:504 bible/study/study_search.py:765
+#: bible/study/word_study.py:488 bible/study/word_study.py:836
+msgid "This passage is unavailable in the selected translation."
+msgstr "Этого отрывка нет в выбранном переводе."
+
+#: bible/resource_details.py:247
+msgid "Study resources"
+msgstr "Ресурсы для изучения"
+
+#: bible/resource_details.py:271
+msgid "Conditions and attribution:"
+msgstr "Условия и указание авторства:"
+
+#: bible/search_terms.py:68
+msgid "Enter a word or phrase."
+msgstr "Введите слово или фразу."
+
+#: bible/source_note_marker.py:39
+msgid "Translation notes"
+msgstr "Примечания к переводу"
+
+#: bible/study/passage_study.py:18
+msgid "Study passage"
+msgstr "Изучить отрывок"
+
+#: bible/study/passage_study.py:91
+msgid "Choose a Bible passage to study."
+msgstr "Выберите отрывок Библии для изучения."
+
+#: bible/study/place_cards.py:57 bible/study/place_cards.py:144
+msgid "Places in this passage"
+msgstr "Места в этом отрывке"
+
+#: bible/study/place_cards.py:72 bible/study/place_cards.py:155
+#: bible/study/place_cards.py:315
+#, python-brace-format
+msgid "Studied passage: {passage}"
+msgstr "Изучаемый отрывок: {passage}"
+
+#: bible/study/place_cards.py:203
+#, python-brace-format
+msgid "{count} recorded place."
+msgid_plural "{count} recorded places."
+msgstr[0] "Найдено: {count} место."
+msgstr[1] "Найдено: {count} места."
+msgstr[2] "Найдено: {count} мест."
+
+#: bible/study/place_cards.py:240 bible/study/study_references.py:515
+#, python-brace-format
+msgid "Related to {count} selected verse."
+msgid_plural "Related to {count} selected verses."
+msgstr[0] "Связано с {count} выбранным стихом."
+msgstr[1] "Связано с {count} выбранными стихами."
+msgstr[2] "Связано с {count} выбранными стихами."
+
+#: bible/study/search_popover.py:26
+msgid "Themes"
+msgstr "Темы"
+
+#: bible/study/study_panel.py:53
+msgid "Passage study"
+msgstr "Изучение отрывка"
+
+#: bible/study/study_panel.py:60 bible/study/study_panel.py:61
+msgid "Hide study"
+msgstr "Скрыть панель изучения"
+
+#: bible/study/study_panel.py:79 bible/study/study_panel.py:414
+msgid "Choose a commentary"
+msgstr "Выбрать комментарий"
+
+#: bible/study/study_panel.py:110 bible/workspace_selector.py:19
+msgid "Notes"
+msgstr "Заметки"
+
+#: bible/study/study_panel.py:111 bible/study/study_references.py:329
+msgid "References"
+msgstr "Ссылки"
+
+#: bible/study/study_panel.py:205
+msgid "Download a commentary"
+msgstr "Загрузить комментарий"
+
+#: bible/study/study_panel.py:213
+msgid "No commentary available"
+msgstr "Комментарий недоступен"
+
+#: bible/study/study_panel.py:520
+msgid "Unable to read this commentary."
+msgstr "Не удалось прочитать этот комментарий."
+
+#: bible/study/study_panel.py:573
+msgid "No commentary for this passage."
+msgstr "Для этого отрывка нет комментария."
+
+#: bible/study/study_references.py:58 bible/study/study_references.py:173
+msgid "Download reference data"
+msgstr "Загрузить данные перекрёстных ссылок"
+
+#: bible/study/study_references.py:108
+msgid "Loading references…"
+msgstr "Загрузка ссылок…"
+
+#: bible/study/study_references.py:136
+msgid "No cross-references"
+msgstr "Нет перекрёстных ссылок"
+
+#: bible/study/study_references.py:158 bible/study/study_references.py:204
+msgid "Cross-references"
+msgstr "Перекрёстные ссылки"
+
+#: bible/study/study_search.py:51
+msgid "A word or phrase…"
+msgstr "Слово или фраза…"
+
+#: bible/study/study_search.py:51
+msgid "Search for a theme…"
+msgstr "Поиск темы…"
+
+#: bible/study/study_search.py:76
+msgid "Search translation"
+msgstr "Перевод для поиска"
+
+#: bible/study/study_search.py:84
+msgid "Search scope"
+msgstr "Область поиска"
+
+#: bible/study/study_search.py:96 bible/study/study_search.py:191
+msgid "Searching…"
+msgstr "Поиск…"
+
+#: bible/study/study_search.py:122
+msgid "Download topic data"
+msgstr "Загрузить данные тем"
+
+#: bible/study/study_search.py:144 bible/study/study_search.py:148
+msgid "All themes"
+msgstr "Все темы"
+
+#: bible/study/study_search.py:195 bible/study/word_study.py:842
+msgid "More results"
+msgstr "Ещё результаты"
+
+#: bible/study/study_search.py:426
+msgid "Whole Bible"
+msgstr "Вся Библия"
+
+#: bible/study/study_search.py:545
+msgid "Choose an installed translation."
+msgstr "Выберите установленный перевод."
+
+#: bible/study/study_search.py:603
+#, python-brace-format
+msgid "{count} passage"
+msgid_plural "{count} passages"
+msgstr[0] "{count} отрывок"
+msgstr[1] "{count} отрывка"
+msgstr[2] "{count} отрывков"
+
+#: bible/study/study_search.py:605
+#, python-brace-format
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результата"
+msgstr[2] "{count} результатов"
+
+#: bible/study/study_search.py:614
+msgid "No matching passages."
+msgstr "Подходящих отрывков нет."
+
+#: bible/study/word_study.py:370
+msgid "Download study data"
+msgstr "Загрузить данные для изучения"
+
+#: bible/study/word_study.py:498
+msgid "Greek text"
+msgstr "Греческий текст"
+
+#: bible/study/word_study.py:498
+msgid "Hebrew / Aramaic text"
+msgstr "Еврейский или арамейский текст"
+
+#: bible/study_resources.py:89
+msgid "Bible cross-references"
+msgstr "Перекрёстные ссылки Библии"
+
+#: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Study"
+msgstr "Изучение"
+
+#: bible/ui.py:169
+msgid "Immersive mode"
+msgstr "Режим погружения"
+
+#: bible/ui.py:998
+msgid "Download a Bible"
+msgstr "Загрузить Библию"
+
+#: bible/ui.py:1279 bible/ui.py:1285
+msgid "Compare translations"
+msgstr "Сравнить переводы"
+
+#: bible/ui.py:1285
+msgid "Exit parallel view"
+msgstr "Выйти из параллельного просмотра"
+
+#: bible/workspace_selector.py:27
+msgid "Application space"
+msgstr "Раздел приложения"
+
+#: packaging/io.github.icfmp.Bible.desktop:4
+msgid "Read downloaded Bible translations"
+msgstr "Читайте загруженные переводы Библии"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:5
+msgid "Read and study downloaded Bible translations"
+msgstr "Читайте и изучайте загруженные переводы Библии"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:10
+msgid "Bible is a native desktop application for reading and studying Scripture. Choose translations and study resources from the Library, then read downloaded resources offline."
+msgstr "Bible — приложение для настольных компьютеров, предназначенное для чтения и изучения Священного Писания. Выберите переводы и материалы в Библиотеке, а затем читайте загруженные ресурсы без интернета."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:11
+msgid "Compare translations side by side, explore references and original words when the corresponding study data is installed, and keep personal passage notes, labels and highlights locally."
+msgstr "Сравнивайте переводы параллельно, изучайте ссылки и слова оригинала при наличии нужных данных и храните личные заметки, метки и выделения на компьютере."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:12
+msgid "No complete Bible translation is bundled. Available editions and their download conditions depend on their providers. No Bible account is required for ordinary reading and local annotations."
+msgstr "Приложение не содержит полного перевода Библии. Доступные издания и условия загрузки определяют их поставщики. Для чтения и локальных аннотаций учётная запись Bible не нужна."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Scripture"
+msgstr "Священное Писание"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:25
+msgid "Reading and parallel study in the native application"
+msgstr "Чтение и параллельное изучение в приложении"
