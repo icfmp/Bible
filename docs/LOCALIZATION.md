@@ -1,7 +1,7 @@
 # Localizing Bible
 
-English is the source language. French lives in `po/fr.po`, and
-`po/LINGUAS` names the catalogues compiled and included in the app. The
+English is the source language. `po/LINGUAS` names the catalogues compiled
+and included in the app. [Translation status and review](../po/README.md). The
 Flatpak includes the active catalogues and localizes the launcher and
 AppStream metadata from the same PO files. The operating system chooses the
 interface language by default. Bible still honors the saved English or
@@ -45,13 +45,13 @@ theme vocabulary from #167 has its own data lifecycle.
 `check` compares the template against source extraction and runs GNU
 `msgfmt --check` on active and draft catalogues. The build installs one MO
 per enabled locale and generates localized desktop metadata. CI verifies
-French and English fallback from the actual installed Flatpak. To try a
+each enabled catalogue and English fallback from the actual installed Flatpak. To try a
 candidate language locally, check that Preferences uses System and compile
 the catalogue into a separate preview directory:
 
 ```sh
 mkdir -p /tmp/bible-locale-preview/es/LC_MESSAGES
-msgfmt --check -o /tmp/bible-locale-preview/es/LC_MESSAGES/bible.mo po/drafts/es.po
+msgfmt --check -o /tmp/bible-locale-preview/es/LC_MESSAGES/bible.mo po/es.po
 BIBLE_LOCALEDIR=/tmp/bible-locale-preview LANGUAGE=es python3 -m bible
 ```
 
@@ -61,5 +61,5 @@ App text direction and Unicode rendering are handled by GTK and Pango.
 The direction of the rendered Bible or original-language word is determined
 separately. For a new language, a native reader should review terminology,
 install and error flows, keyboard interaction, input methods and fonts on
-the target desktop. Add the locale to `po/LINGUAS` after the catalogue has
-received language review and passed installed GTK checks.
+the target desktop. The eight additional locales are available for feedback
+in alpha. Human language review remains part of stable v1 acceptance.

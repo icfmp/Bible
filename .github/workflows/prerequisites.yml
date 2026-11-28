@@ -217,7 +217,28 @@ jobs:
           flatpak run --user --env=PYTHONPATH=/app/lib/bible-python --command=python3 io.github.icfmp.Bible -c 'import Sword; from bible.ui import Window; print("Bundle OK")'
       - name: Check shipped interface catalogue selection
         run: |
-          flatpak run --user --env=PYTHONPATH=/app/lib/bible-python --env=LANGUAGE=fr --command=python3 io.github.icfmp.Bible -c 'from bible.i18n import LANGUAGE, tr; assert (LANGUAGE, tr("Study")) == ("fr", "Étude")'
+          python3 - <<'PYTHON'
+          import subprocess
+          from tools.localization import active_catalogues
+
+          probe = """
+          import os
+          from bible.i18n import LANGUAGE, tr
+
+          assert LANGUAGE == os.environ["LANGUAGE"], LANGUAGE
+          study = tr("Study")
+          assert study != "Study", LANGUAGE
+          if LANGUAGE == "fr":
+              assert study == "Étude", study
+          print(f"{LANGUAGE}: {study}")
+          """
+          for catalogue in active_catalogues():
+              subprocess.run([
+                  "flatpak", "run", "--user", "--env=PYTHONPATH=/app/lib/bible-python",
+                  f"--env=LANGUAGE={catalogue.stem}", "--command=python3",
+                  "io.github.icfmp.Bible", "-c", probe,
+              ], check=True)
+          PYTHON
           flatpak run --user --env=PYTHONPATH=/app/lib/bible-python --env=LANGUAGE=zz:en --command=python3 io.github.icfmp.Bible -c 'from bible.i18n import LANGUAGE, tr; assert (LANGUAGE, tr("Study")) == ("en", "Study")'
       - name: Vérifier les cartes et brouillons dans le Flatpak installé
         run: |
