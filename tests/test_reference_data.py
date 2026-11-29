@@ -172,6 +172,39 @@ class ReferenceDataTests(unittest.TestCase):
 
 
 class ReferenceNumberingTests(unittest.TestCase):
+    def test_approximate_module_requires_indexed_evidence_of_distinct_chapter_layout(self) -> None:
+        from tests.fixtures import module_fixture
+        from bible.reference_resolution import VersificationMismatch
+        from bible.reference_targets import local_excerpt, source_references
+        from bible.sword_provider import Reader
+
+        for has_layout_evidence in (False, True):
+            with (
+                self.subTest(has_layout_evidence=has_layout_evidence),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                root = Path(directory)
+                entries = [("Ps.23.1", "VERIFIED BODY TEST"), ("Ps.34.2", "SHIFTED BODY TEST")]
+                if has_layout_evidence:
+                    entries.append(("Ps.119.176", "CHAPTER NUMBERING TEST"))
+                module_fixture(root, "Sample", entries, versification="NRSV")
+                config = root / "mods.d/test.conf"
+                config.write_bytes(
+                    config.read_bytes().replace(
+                        b"Versification=NRSV",
+                        b"# Closest standard versification\nVersification=NRSV",
+                    )
+                )
+                reader = Reader(root, "Sample")
+                if has_layout_evidence:
+                    self.assertEqual(source_references(reader, "Ps.23.1", "Ps.23.1"), ["Ps.23.1"])
+                    self.assertEqual(local_excerpt(reader, "Ps.23.1").text, "VERIFIED BODY TEST")
+                else:
+                    with self.assertRaises(VersificationMismatch):
+                        source_references(reader, "Ps.23.1", "Ps.23.1")
+                with self.assertRaises(VersificationMismatch):
+                    source_references(reader, "Ps.34.2", "Ps.34.2")
+
     def test_approximate_module_retains_verified_split_reference(self) -> None:
         from tests.fixtures import module_fixture
         from bible.reference_resolution import VersificationMismatch

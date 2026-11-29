@@ -355,6 +355,7 @@ class Reader:
                 from .reference_targets import Canon
                 from .versification_mapping import table, to_base
 
+                book, chapter, verse = public.split(".")
                 base_parts = to_base(public, self.versification) or ()
                 qualified = any("!" in part for part in base_parts)
                 for system in MAPPED_SYSTEMS:
@@ -369,11 +370,26 @@ class Reader:
                         require_entry=False,
                         include_introductions=True,
                     )
-                    if mapped.introductions or (mapped.start, mapped.end) != (public, public):
-                        raise ValueError(
-                            "Source declares approximate numbering; correspondence is not invariant here: "
-                            + public
-                        )
+                    if (mapped.start, mapped.end, mapped.introductions) == (public, public, ()):
+                        continue
+                    if (
+                        not qualified
+                        and mapped.start
+                        and mapped.start == mapped.end
+                        and not mapped.introductions
+                    ):
+                        other_book, other_chapter, other_verse = mapped.start.split(".")
+                        offset = int(other_chapter) - int(chapter)
+                        if (
+                            offset
+                            and (other_book, other_verse) == (book, verse)
+                            and self._disproved_chapter_offset(book, system) == offset
+                        ):
+                            continue
+                    raise ValueError(
+                        "Source declares approximate numbering; correspondence is not invariant here: "
+                        + public
+                    )
             if (self.module.getConfigEntry("SourceType") or "") == "OSIS":
                 old = self.sword.VerseKey(self.module.getKey())
                 try:
@@ -447,6 +463,46 @@ class Reader:
         if len(cache) > 2048:
             cache.popitem(last=False)
         return issue
+
+    @cached_property
+    def _chapter_offsets(self) -> dict[tuple[str, str], int | None]:
+        return {}
+
+    def _disproved_chapter_offset(self, book: str, system: str) -> int | None:
+        """Confirm a competing chapter layout cannot index an actual source verse.
+
+        A different chapter label alone says nothing about local verse numbering.
+        Require a verified mapping and an indexed entry outside the alternative
+        chapter's bounds. Test the strongest candidate once per book and system.
+        """
+        from .reference_targets import Canon
+        from .versification_mapping import table
+
+        token = book, system
+        if token in self._chapter_offsets:
+            return self._chapter_offsets[token]
+        self._chapter_offsets[token] = None
+        declared, alternative = table(self.versification), table(system)
+        if declared is None or alternative is None:
+            return None
+        limits = zip(declared["canon"].get(book, ()), alternative["canon"].get(book, ()))
+        witness = max(enumerate(limits, 1), key=lambda row: row[1][0] - row[1][1], default=None)
+        if witness is None:
+            return None
+        chapter, (last, other_last) = witness
+        reference = f"{book}.{chapter}.{last}"
+        if last <= other_last or not self.has_reference(reference):
+            return None
+        try:
+            mapped = resolve(reference, self.versification, Canon(system), require_entry=False)
+        except ValueError:
+            return None
+        other_book, other_chapter, other_verse = mapped.start.split(".")
+        if mapped.start != mapped.end or (other_book, int(other_verse)) != (book, last):
+            return None
+        offset = int(other_chapter) - chapter
+        self._chapter_offsets[token] = offset
+        return offset
 
     @cached_property
     def _approximate_numbering(self) -> bool:
