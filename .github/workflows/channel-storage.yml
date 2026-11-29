@@ -80,6 +80,7 @@ jobs:
         if: always()
         with:
           name: alpha-storage-verification
+          retention-days: 30
           path: |
             storage-*.json
             storage-recovery-commit.txt

@@ -2,7 +2,7 @@
 
 ## Product and sources of truth
 Build **Bible**, a free/open-source desktop Bible reading and study application.
-Use docs/CAHIER_DES_CHARGES.md for product requirements and docs/FEUILLE_DE_ROUTE.md for sequencing. Read the relevant sections when starting a new area; do not reread both documents for every small edit. Current client decisions and assigned issues/comments take precedence over historical bootstrap plans.
+Start with the [contributor documentation](docs/README.md). Use the [product requirements](docs/CAHIER_DES_CHARGES.md) and [roadmap](docs/FEUILLE_DE_ROUTE.md) when starting a new area. Current client decisions and assigned issues and comments take precedence over historical bootstrap plans.
 
 The user is the client. Communicate with the client in French. Keep implementation identifiers clear and interface strings translatable. Do not assume access to the conversation that produced these documents.
 
@@ -70,6 +70,12 @@ The user is the client. Communicate with the client in French. Keep implementati
 - A transient network retry must be bounded. Authentication, authorization, signature, provenance and data failures are blockers to diagnose, never checks to suppress. Do not retry a forbidden project/status write until access changes; record the manual status once.
 - Compare persistent content/preferences semantically where appropriate. A normally rewritten session, viewport fraction or temporary cache need not remain byte-identical after app use. Preserve baseline receipts; never reset a profile, overwrite data or weaken a failure assertion just to obtain a green result. Document legitimate volatile changes and any remaining limitation.
 - Finish once the agreed change and relevant checks are complete. Report implemented/tested/published separately when delivery is blocked. Do not add extra features, speculative fixes, bespoke evidence infrastructure or repeated screenshot campaigns to compensate for an unreproduced client symptom.
+
+## Documentation and evidence
+
+- Keep the docs index current. Put user help in `wiki/` and use GitHub issues for live task status. Keep handoffs concise and dated, with links to current issues.
+- Put routine logs, matrices and capture series in 30-day CI artifacts. Record results and exact release provenance in a durable PR, issue or release summary. Keep tracked evidence only for a maintained reference, an enduring decision or a reproducible test fixture, with its purpose documented.
+- Keep reusable diagnostics in `tools/` or `tests/`. Follow the [validation evidence guide](docs/VALIDATION.md#validation-evidence) for archive links and fixture attribution.
 
 ## Numbered prereleases until the first stable release
 - Standing client authorization (23 October 2026): every completed application delivery batch published to the signed alpha channel must also receive a numbered GitHub prerelease, until the first official stable release. Do not require the client to request this again. This authorization does not cover a stable release, Flathub submission, spending or repository administration.

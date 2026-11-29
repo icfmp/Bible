@@ -84,12 +84,12 @@ Lis AGENTS.md, docs/CAHIER_DES_CHARGES.md et cette feuille de route. Réalise l'
 
 Lecture immersive et commentaires continus implémentés sur la branche de
 livraison. Vérifications locales et procédure d’essai :
-[LECTURE_IMMERSIVE_24_25.md](LECTURE_IMMERSIVE_24_25.md). Conserver comme critères
+[LECTURE_IMMERSIVE_24_25.md](archive/2026-10/LECTURE_IMMERSIVE_24_25.md). Conserver comme critères
 restants la construction Flatpak de ce commit, sa CI GitHub et l’essai manuel
 GNOME. La comparaison simultanée de plusieurs commentaires et leur mise en
 forme riche intégrale restent distinctes des capacités vérifiées ici.
 
-Le [bilan jusqu’à #25](SUIVI_JUSQU_A_25.md) distingue le code disponible des
+Le [bilan jusqu’à #25](archive/2026-10/SUIVI_JUSQU_A_25.md) distingue le code disponible des
 critères manuels et de distribution encore ouverts : App Icon Preview (#13),
 activation et validation HTTPS du canal signé (#17), CI du commit final et
 essai GNOME. Ne pas assimiler ce bilan à la clôture de toutes ces issues.

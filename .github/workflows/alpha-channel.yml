@@ -102,6 +102,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: alpha-public-verification
+          retention-days: 30
           path: |
             incoming/verified.json
             public-before-provenance.json

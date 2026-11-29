@@ -170,7 +170,7 @@ liens et limites proviennent de SWORD. Les entrées absentes et les différences
 de versification ne sont pas compensées par des correspondances inventées.
 Le prototype conserve un commentaire visible à la fois.
 
-Voir [le guide et ses limites](LECTURE_IMMERSIVE_24_25.md). Ces changements sont
+Voir [le guide et ses limites](archive/2026-10/LECTURE_IMMERSIVE_24_25.md). Ces changements sont
 vérifiés localement ; ils ne constituent pas une nouvelle release Flatpak
 publiée ni un essai manuel GNOME.
 
@@ -183,4 +183,4 @@ Le complément de livraison jusqu’à #25 rend explicite la direction de chaque
 ressource dans les lecteurs ordinaires et de comparaison, sans inverser les
 commandes françaises/anglaises. Le suivi automatique tient compte des mouvements
 réels pendant un glissement prolongé de barre native. État détaillé et blocages
-de validation/distribution : [SUIVI_JUSQU_A_25.md](SUIVI_JUSQU_A_25.md).
+de validation/distribution : [SUIVI_JUSQU_A_25.md](archive/2026-10/SUIVI_JUSQU_A_25.md).

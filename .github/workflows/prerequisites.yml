@@ -167,6 +167,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Bible-test-results
+          retention-days: 30
           path: |
             test-results.log
             ui-fr-results.log
@@ -360,6 +361,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Bible-client-feedback-evidence
+          retention-days: 30
           path: |
             ${{ runner.temp }}/client-feedback/
             packaged-client-feedback.log
