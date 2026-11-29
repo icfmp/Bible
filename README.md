@@ -14,7 +14,7 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 - Open passages in separate tabs.
 - Write passage notes with labels and search your notes.
 - Customize typography, colors and fullscreen reading.
-- Available in English and French.
+- Available in English and French, with eight additional interface translations in alpha. [Translation status](po/README.md)
 
 **Alpha software:** expect bugs and interface changes. Linux x86_64 is currently supported. No Bible translation is bundled; each resource has its own terms of use.
 

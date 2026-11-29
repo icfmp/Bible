@@ -1,0 +1,2875 @@
+# Draft interface translations for Bible. Human language review pending.
+# Distributed under the same license as Bible (GPL-2.0-only).
+msgid ""
+msgstr ""
+"Project-Id-Version: Bible 0.1\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-28 18:42+0000\n"
+"PO-Revision-Date: 2026-11-28 18:43+0000\n"
+"Last-Translator: Bible contributors (draft)\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: bible/annotations_ui/annotation_card.py:35
+#: bible/annotations_ui/passage_notes.py:539
+msgid "Original translation unavailable."
+msgstr "Tradução original indisponível."
+
+#: bible/annotations_ui/annotation_card.py:71
+#: bible/annotations_ui/notes_window.py:1766
+msgid "This highlight changed elsewhere. Reopen it before editing."
+msgstr "Este destaque foi alterado em outro lugar. Abra-o novamente antes de editar."
+
+#: bible/annotations_ui/annotation_card.py:77
+#: bible/annotations_ui/passage_notes.py:682 bible/reading/reading_tab.py:228
+msgid "Remove highlight"
+msgstr "Remover destaque"
+
+#: bible/annotations_ui/annotation_card.py:86
+msgid "Remove this highlight?"
+msgstr "Remover este destaque?"
+
+#: bible/annotations_ui/annotation_card.py:87
+msgid "The related notes are kept."
+msgstr "As notas associadas serão mantidas."
+
+#: bible/annotations_ui/annotation_card.py:132
+#: bible/annotations_ui/annotation_card.py:281
+msgid "Open note"
+msgstr "Abrir nota"
+
+#: bible/annotations_ui/annotation_card.py:132 bible/passage_actions.py:263
+#: bible/passage_actions.py:272 bible/passage_actions.py:274
+#: bible/passage_actions.py:589 bible/reading/reading_tab.py:227
+msgid "Highlight"
+msgstr "Realçar"
+
+#: bible/annotations_ui/annotation_card.py:147
+#: bible/annotations_ui/annotation_card.py:152
+#: bible/annotations_ui/highlight_ui.py:143
+#: bible/annotations_ui/notes_window.py:1229
+msgid "Highlight actions"
+msgstr "Ações do destaque"
+
+#: bible/annotations_ui/annotation_card.py:174
+#, python-brace-format
+msgid "+{count} passages"
+msgstr "+{count} passagens"
+
+#: bible/annotations_ui/annotation_card.py:262
+msgid "Empty note"
+msgstr "Nota vazia"
+
+#: bible/annotations_ui/highlight_ui.py:132
+#: bible/annotations_ui/highlight_ui.py:142
+msgid "Highlights"
+msgstr "Destaques"
+
+#: bible/annotations_ui/highlight_ui.py:162
+#: bible/annotations_ui/highlight_ui.py:165
+msgid "Search highlighted passages"
+msgstr "Pesquisar passagens destacadas"
+
+#: bible/annotations_ui/highlight_ui.py:225
+#: bible/annotations_ui/notes_window.py:1547
+msgid "Highlights unavailable. The original file is preserved."
+msgstr "Os destaques não estão disponíveis. O arquivo original foi preservado."
+
+#: bible/annotations_ui/highlight_ui.py:230
+msgid "No highlights yet."
+msgstr "Nenhum destaque ainda."
+
+#: bible/annotations_ui/highlight_ui.py:259
+msgid "No installed translation can open this highlight. The highlight is retained."
+msgstr "Nenhuma tradução instalada permite abrir essa passagem. O destaque será mantido."
+
+#: bible/annotations_ui/highlight_ui.py:264
+#: bible/annotations_ui/notes_window.py:1925
+msgid "Back up highlights"
+msgstr "Fazer backup dos destaques"
+
+#: bible/annotations_ui/highlight_ui.py:264
+#: bible/annotations_ui/notes_window.py:1925
+msgid "Restore highlights"
+msgstr "Restaurar destaques"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:221
+#: bible/annotations_ui/notes_window.py:685
+#: bible/annotations_ui/notes_window.py:869
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+msgid "Save"
+msgstr "Salvar"
+
+#: bible/annotations_ui/highlight_ui.py:269
+#: bible/annotations_ui/notes_window.py:1928 bible/application_surfaces.py:328
+#: bible/catalogue/catalogue_window.py:835
+#: bible/catalogue/catalogue_window.py:1639 bible/reference_preview.py:198
+msgid "Open"
+msgstr "Abrir"
+
+#: bible/annotations_ui/highlight_ui.py:270
+#: bible/annotations_ui/notes_window.py:870
+#: bible/annotations_ui/notes_window.py:1929 bible/application_surfaces.py:329
+#: bible/catalogue/catalogue_window.py:453
+#: bible/catalogue/catalogue_window.py:2147
+#: bible/catalogue/module_management.py:174
+#: bible/catalogue/module_management.py:300 bible/shared_ui.py:22
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: bible/annotations_ui/highlight_ui.py:284
+#: bible/annotations_ui/notes_window.py:886
+#: bible/annotations_ui/notes_window.py:1943 bible/application_surfaces.py:342
+msgid "Choose a local file."
+msgstr "Escolha um arquivo local."
+
+#: bible/annotations_ui/highlight_ui.py:291
+#: bible/annotations_ui/notes_window.py:1950
+msgid "Done"
+msgstr "Concluído"
+
+#: bible/annotations_ui/highlight_ui.py:298
+#: bible/annotations_ui/notes_window.py:1957
+msgid "Restore highlights?"
+msgstr "Restaurar os destaques?"
+
+#: bible/annotations_ui/highlight_ui.py:300
+#: bible/annotations_ui/notes_window.py:1959
+msgid "Merge the backup with existing highlights. Notes and translations are unchanged."
+msgstr "Combine o backup com os destaques existentes. As notas e traduções serão mantidas."
+
+#: bible/annotations_ui/note_editing.py:150
+msgid "Ctrl+click or Ctrl+Enter to preview a Bible reference."
+msgstr "Use Ctrl+clique ou Ctrl+Enter para visualizar uma referência bíblica."
+
+#: bible/annotations_ui/note_links.py:26 bible/annotations_ui/note_links.py:31
+msgid "Enter a passage such as John 3:16–18."
+msgstr "Digite uma passagem, como John 3:16–18."
+
+#: bible/annotations_ui/note_links.py:36
+msgid "Unknown Bible book."
+msgstr "Livro da Bíblia desconhecido."
+
+#: bible/annotations_ui/note_links.py:56
+msgid "Linked passages"
+msgstr "Passagens vinculadas"
+
+#: bible/annotations_ui/note_links.py:62
+msgid "Show linked passages"
+msgstr "Mostrar passagens vinculadas"
+
+#: bible/annotations_ui/note_links.py:71 bible/annotations_ui/note_links.py:103
+#: bible/annotations_ui/notes_window.py:61
+msgid "Add"
+msgstr "Adicionar"
+
+#: bible/annotations_ui/note_links.py:73 bible/annotations_ui/note_links.py:77
+msgid "Add a linked passage"
+msgstr "Vincular uma passagem"
+
+#: bible/annotations_ui/note_links.py:88
+msgid "John 3:16–18"
+msgstr "John 3:16–18"
+
+#: bible/annotations_ui/note_links.py:89
+msgid "Linked passage"
+msgstr "Passagem vinculada"
+
+#: bible/annotations_ui/note_links.py:94
+msgid "Numbering follows the original passage. Availability is checked when opening."
+msgstr "A numeração segue a passagem original. A disponibilidade é verificada ao abrir."
+
+#: bible/annotations_ui/note_links.py:106
+msgid "Suggested passages"
+msgstr "Passagens sugeridas"
+
+#: bible/annotations_ui/note_links.py:295
+msgid "Bible excerpt unavailable."
+msgstr "Trecho bíblico indisponível."
+
+#: bible/annotations_ui/note_links.py:319
+msgid "Unlink passage"
+msgstr "Desvincular passagem"
+
+#: bible/annotations_ui/note_links.py:350
+msgid "This passage is already linked."
+msgstr "Essa passagem já está vinculada."
+
+#: bible/annotations_ui/note_links.py:353
+msgid "Too many linked passages"
+msgstr "Há passagens vinculadas demais"
+
+#: bible/annotations_ui/note_preview.py:68
+msgid "Safe preview"
+msgstr "Prévia segura"
+
+#: bible/annotations_ui/note_preview.py:112
+msgid "Bible references: Tab to choose, Enter to preview."
+msgstr "Referências bíblicas: Tab para escolher, Enter para visualizar."
+
+#: bible/annotations_ui/notes_window.py:53
+#: bible/annotations_ui/notes_window.py:57
+#: bible/annotations_ui/notes_window.py:63
+#: bible/annotations_ui/notes_window.py:66
+msgid "Add a label"
+msgstr "Adicionar uma etiqueta"
+
+#: bible/annotations_ui/notes_window.py:54
+msgid "Labels"
+msgstr "Etiquetas"
+
+#: bible/annotations_ui/notes_window.py:140
+msgid "Remove label"
+msgstr "Remover etiqueta"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "Edit note"
+msgstr "Editar nota"
+
+#: bible/annotations_ui/notes_window.py:177
+msgid "New note"
+msgstr "Nova nota"
+
+#: bible/annotations_ui/notes_window.py:250
+#: bible/annotations_ui/notes_window.py:254
+#: bible/annotations_ui/notes_window.py:1231
+msgid "Open in Bible"
+msgstr "Abrir na Bíblia"
+
+#: bible/annotations_ui/notes_window.py:265
+#: bible/annotations_ui/notes_window.py:1627
+msgid "Excerpt"
+msgstr "Trecho"
+
+#: bible/annotations_ui/notes_window.py:330
+msgid "My note"
+msgstr "Minha nota"
+
+#: bible/annotations_ui/notes_window.py:337
+msgid "Bold"
+msgstr "Negrito"
+
+#: bible/annotations_ui/notes_window.py:338
+msgid "Italic"
+msgstr "Itálico"
+
+#: bible/annotations_ui/notes_window.py:339
+msgid "Bulleted list"
+msgstr "Lista com marcadores"
+
+#: bible/annotations_ui/notes_window.py:340
+msgid "Numbered list"
+msgstr "Lista numerada"
+
+#: bible/annotations_ui/notes_window.py:365
+msgid "Note text"
+msgstr "Texto da nota"
+
+#: bible/annotations_ui/notes_window.py:416
+#: bible/annotations_ui/notes_window.py:418
+msgid "Delete note…"
+msgstr "Excluir nota…"
+
+#: bible/annotations_ui/notes_window.py:464
+msgid "Original translation unavailable. Your note is kept."
+msgstr "A tradução original está indisponível. Sua nota será mantida."
+
+#: bible/annotations_ui/notes_window.py:552
+msgid "Saving…"
+msgstr "Salvando…"
+
+#: bible/annotations_ui/notes_window.py:561
+#: bible/annotations_ui/notes_window.py:613
+#: bible/annotations_ui/notes_window.py:618
+msgid "Note saved."
+msgstr "Nota salva."
+
+#: bible/annotations_ui/notes_window.py:566
+msgid "Press Enter to add the label before saving."
+msgstr "Pressione Enter para adicionar a etiqueta antes de salvar."
+
+#: bible/annotations_ui/notes_window.py:569
+msgid "Press Enter to add the passage before saving."
+msgstr "Pressione Enter para adicionar a passagem antes de salvar."
+
+#: bible/annotations_ui/notes_window.py:597
+msgid "Write some text before saving the note."
+msgstr "Escreva algo antes de salvar a nota."
+
+#: bible/annotations_ui/notes_window.py:629
+msgid "Unable to save this note. Your draft is kept."
+msgstr "Não foi possível salvar a nota. Seu rascunho será mantido."
+
+#: bible/annotations_ui/notes_window.py:643
+msgid "Delete this note permanently?"
+msgstr "Excluir esta nota permanentemente?"
+
+#: bible/annotations_ui/notes_window.py:644
+msgid "This removes the note, its labels and all linked passages."
+msgstr "Serão excluídos a nota, suas etiquetas e todos os vínculos com passagens."
+
+#: bible/annotations_ui/notes_window.py:681
+msgid "Unsaved changes"
+msgstr "Alterações não salvas"
+
+#: bible/annotations_ui/notes_window.py:681
+msgid "Save this note before leaving?"
+msgstr "Salvar esta nota antes de sair?"
+
+#: bible/annotations_ui/notes_window.py:683
+msgid "Keep editing"
+msgstr "Continuar editando"
+
+#: bible/annotations_ui/notes_window.py:684
+msgid "Discard"
+msgstr "Descartar"
+
+#: bible/annotations_ui/notes_window.py:685
+#: bible/catalogue/catalogue_window.py:595
+#: bible/catalogue/catalogue_window.py:837
+#: bible/catalogue/catalogue_window.py:1651 bible/study/place_map.py:64
+msgid "Retry"
+msgstr "Tentar novamente"
+
+#: bible/annotations_ui/notes_window.py:720
+#: bible/annotations_ui/notes_window.py:734
+msgid "My notes"
+msgstr "Minhas notas"
+
+#: bible/annotations_ui/notes_window.py:735
+msgid "Back to reading"
+msgstr "Voltar à leitura"
+
+#: bible/annotations_ui/notes_window.py:738
+msgid "Backup and restore"
+msgstr "Backup e restauração"
+
+#: bible/annotations_ui/notes_window.py:757
+#: bible/annotations_ui/notes_window.py:760
+msgid "Search notes or references"
+msgstr "Pesquisar notas ou referências"
+
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Bible order"
+msgstr "Ordem bíblica"
+
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Most recent"
+msgstr "Mais recentes"
+
+#: bible/annotations_ui/notes_window.py:765
+#: bible/annotations_ui/notes_window.py:1151
+msgid "Oldest first"
+msgstr "Mais antigas primeiro"
+
+#: bible/annotations_ui/notes_window.py:769
+msgid "Sort notes"
+msgstr "Ordenar notas"
+
+#: bible/annotations_ui/notes_window.py:777
+msgid "All passages"
+msgstr "Todas as passagens"
+
+#: bible/annotations_ui/notes_window.py:835
+#, python-brace-format
+msgid "Created: {created} · Modified: {modified}"
+msgstr "Criação: {created} · Alteração: {modified}"
+
+#: bible/annotations_ui/notes_window.py:847
+msgid "No matching note."
+msgstr "Nenhuma nota encontrada."
+
+#: bible/annotations_ui/notes_window.py:849
+#, python-brace-format
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} nota"
+msgstr[1] "{count} notas"
+
+#. Translators: Open is the confirmation button for selecting a backup file.
+#: bible/annotations_ui/notes_window.py:864
+msgctxt "file chooser"
+msgid "Open"
+msgstr "Abrir"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Back up notes"
+msgstr "Fazer backup das notas"
+
+#: bible/annotations_ui/notes_window.py:866
+msgid "Restore notes"
+msgstr "Restaurar notas"
+
+#: bible/annotations_ui/notes_window.py:873
+msgid "Notes backup (JSON)"
+msgstr "Backup de notas (JSON)"
+
+#: bible/annotations_ui/notes_window.py:897
+msgid "Notes backup saved."
+msgstr "Backup das notas salvo."
+
+#: bible/annotations_ui/notes_window.py:910
+#, python-brace-format
+msgid "Restore complete. Added / already present / copies kept: {added} / {skipped} / {conflicts}"
+msgstr "Restauração concluída. Adicionadas / já existentes / cópias mantidas: {added} / {skipped} / {conflicts}"
+
+#: bible/annotations_ui/notes_window.py:934
+msgid "Filter by label"
+msgstr "Filtrar por etiqueta"
+
+#: bible/annotations_ui/notes_window.py:944
+msgid "Search labels"
+msgstr "Pesquisar etiquetas"
+
+#: bible/annotations_ui/notes_window.py:1016
+msgid "Remove filter"
+msgstr "Remover filtro"
+
+#: bible/annotations_ui/notes_window.py:1038
+msgid "Today"
+msgstr "Hoje"
+
+#: bible/annotations_ui/notes_window.py:1040
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: bible/annotations_ui/notes_window.py:1084
+msgid "Notes and highlights"
+msgstr "Notas e destaques"
+
+#: bible/annotations_ui/notes_window.py:1093
+#: bible/annotations_ui/notes_window.py:1095
+msgid "Show filters"
+msgstr "Mostrar filtros"
+
+#: bible/annotations_ui/notes_window.py:1112
+#: bible/annotations_ui/notes_window.py:1482
+msgid "All"
+msgstr "Tudo"
+
+#: bible/annotations_ui/notes_window.py:1124
+#: bible/annotations_ui/notes_window.py:1475
+msgid "All books"
+msgstr "Todos os livros"
+
+#: bible/annotations_ui/notes_window.py:1125
+msgid "Book"
+msgstr "Livro"
+
+#: bible/annotations_ui/notes_window.py:1134
+msgid "All colors"
+msgstr "Todas as cores"
+
+#: bible/annotations_ui/notes_window.py:1137
+msgid "Highlight color"
+msgstr "Cor do destaque"
+
+#: bible/annotations_ui/notes_window.py:1147
+msgid "Search annotations"
+msgstr "Pesquisar anotações"
+
+#: bible/annotations_ui/notes_window.py:1157
+msgid "Sort annotations"
+msgstr "Ordenar anotações"
+
+#: bible/annotations_ui/notes_window.py:1163
+msgid "Date sorting uses annotation modification dates. Highlights without dates follow in Bible order."
+msgstr "A ordenação por data usa a última alteração das anotações. Os destaques sem data aparecem no fim, em ordem bíblica."
+
+#: bible/annotations_ui/notes_window.py:1201
+msgid "Back to annotations"
+msgstr "Voltar às anotações"
+
+#: bible/annotations_ui/notes_window.py:1274
+msgid "Other annotations on this passage"
+msgstr "Outras anotações nesta passagem"
+
+#: bible/annotations_ui/notes_window.py:1292
+msgid "Choose an annotation"
+msgstr "Escolher uma anotação"
+
+#: bible/annotations_ui/notes_window.py:1293
+msgid "Your annotations remain available offline."
+msgstr "Suas anotações continuam disponíveis offline."
+
+#: bible/annotations_ui/notes_window.py:1539
+msgid "No matching annotations."
+msgstr "Nenhuma anotação encontrada."
+
+#: bible/annotations_ui/notes_window.py:1541
+msgid "No annotations yet."
+msgstr "Ainda não há anotações."
+
+#: bible/annotations_ui/notes_window.py:1604
+msgid "Install a Bible to display this passage. Your annotation is kept."
+msgstr "Instale uma Bíblia para exibir esta passagem. Sua anotação será mantida."
+
+#: bible/annotations_ui/notes_window.py:1620
+msgid "Displayed in"
+msgstr "Exibido em"
+
+#: bible/annotations_ui/notes_window.py:1631
+#: bible/annotations_ui/passage_notes.py:507
+#: bible/annotations_ui/passage_notes.py:536
+msgid "Passage unavailable or no verified alignment."
+msgstr "Passagem indisponível ou sem correspondência verificada."
+
+#: bible/annotations_ui/notes_window.py:1632
+msgid "Original source"
+msgstr "Fonte original"
+
+#: bible/annotations_ui/notes_window.py:1718
+msgid "See all"
+msgstr "Ver tudo"
+
+#: bible/annotations_ui/passage_notes.py:50
+msgid "No annotations"
+msgstr "Sem anotações"
+
+#: bible/annotations_ui/passage_notes.py:51
+msgid "No personal notes or highlights in this chapter."
+msgstr "Não há notas pessoais nem destaques neste capítulo."
+
+#: bible/annotations_ui/passage_notes.py:243
+msgid "Passage notes"
+msgstr "Notas da passagem"
+
+#: bible/annotations_ui/passage_notes.py:300 bible/application_surfaces.py:317
+#: bible/ui.py:396
+msgid "Notes unavailable. The original file has been preserved."
+msgstr "As notas não estão disponíveis. O arquivo original foi preservado."
+
+#: bible/annotations_ui/passage_notes.py:302
+msgid "No annotations in this chapter."
+msgstr "Não há anotações neste capítulo."
+
+#: bible/application_surfaces.py:27 bible/application_surfaces.py:28
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: bible/application_surfaces.py:48
+msgid "About Bible"
+msgstr "Sobre o Bible"
+
+#: bible/application_surfaces.py:92
+msgid "Preferences"
+msgstr "Preferências"
+
+#: bible/application_surfaces.py:96 bible/application_surfaces.py:98
+msgid "General"
+msgstr "Geral"
+
+#: bible/application_surfaces.py:108 bible/application_surfaces.py:153
+msgid "Restart Bible to apply the application language."
+msgstr "Reinicie o Bible para aplicar o idioma do aplicativo."
+
+#: bible/application_surfaces.py:113
+msgid "Unable to save application preferences."
+msgstr "Não foi possível salvar as preferências do aplicativo."
+
+#: bible/application_surfaces.py:150
+msgid "Application language"
+msgstr "Idioma do aplicativo"
+
+#: bible/application_surfaces.py:152
+msgid "English"
+msgstr "Inglês"
+
+#: bible/application_surfaces.py:152
+msgid "French"
+msgstr "Francês"
+
+#: bible/application_surfaces.py:152 bible/application_surfaces.py:158
+#: bible/reading/appearance.py:103 bible/reading/appearance.py:252
+#: bible/reading/reading_preferences.py:93
+msgid "System"
+msgstr "Sistema"
+
+#: bible/application_surfaces.py:156
+msgid "Interface appearance"
+msgstr "Aparência da interface"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:253 bible/reading/reading_preferences.py:93
+msgid "Light"
+msgstr "Claro"
+
+#: bible/application_surfaces.py:158 bible/reading/appearance.py:103
+#: bible/reading/appearance.py:254 bible/reading/reading_preferences.py:93
+msgid "Dark"
+msgstr "Escuro"
+
+#: bible/application_surfaces.py:159
+msgid "Choose the interface theme."
+msgstr "Escolha o tema da interface."
+
+#: bible/application_surfaces.py:163
+msgid "Restore tabs at startup"
+msgstr "Restaurar abas ao iniciar"
+
+#: bible/application_surfaces.py:164
+msgid "Applies at next launch. Your annotations and downloaded resources are kept."
+msgstr "Vale a partir da próxima vez que o aplicativo for aberto. Suas anotações e recursos baixados serão mantidos."
+
+#: bible/application_surfaces.py:172
+msgid "Data and backups"
+msgstr "Dados e backups"
+
+#: bible/application_surfaces.py:173
+msgid "Notes, labels and highlights only. Bibles and credentials are excluded."
+msgstr "Inclui notas, etiquetas e destaques. Bíblias e credenciais ficam de fora."
+
+#: bible/application_surfaces.py:184
+msgid "Exported annotations are not encrypted."
+msgstr "As anotações exportadas são salvas sem criptografia."
+
+#: bible/application_surfaces.py:202
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: bible/application_surfaces.py:204 bible/catalogue/catalogue_window.py:1490
+#: bible/workspace_selector.py:19 packaging/io.github.icfmp.Bible.desktop:3
+#: packaging/io.github.icfmp.Bible.metainfo.xml:4
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Bible"
+msgstr "Bible"
+
+#: bible/application_surfaces.py:205
+msgid "Reading and application"
+msgstr "Leitura e aplicativo"
+
+#: bible/application_surfaces.py:215 bible/reading/reading_tab.py:139
+msgid "Previous chapter"
+msgstr "Capítulo anterior"
+
+#: bible/application_surfaces.py:216 bible/reading/reading_tab.py:142
+msgid "Next chapter"
+msgstr "Próximo capítulo"
+
+#: bible/application_surfaces.py:219
+msgid "History back"
+msgstr "Voltar no histórico"
+
+#: bible/application_surfaces.py:220
+msgid "History forward"
+msgstr "Avançar no histórico"
+
+#: bible/application_surfaces.py:222
+msgid "Passage note"
+msgstr "Nota da passagem"
+
+#: bible/application_surfaces.py:235
+msgid "Application"
+msgstr "Aplicativo"
+
+#: bible/application_surfaces.py:236
+msgid "Quit"
+msgstr "Sair"
+
+#: bible/application_surfaces.py:254
+msgid "Read and study the Bible. Downloaded resources keep their own licenses."
+msgstr "Leia e estude a Bíblia. Cada recurso baixado mantém sua licença."
+
+#: bible/application_surfaces.py:258
+msgid "Third-party notices"
+msgstr "Avisos de terceiros"
+
+#: bible/application_surfaces.py:276
+msgid "Welcome to Bible"
+msgstr "Boas-vindas ao Bible"
+
+#: bible/application_surfaces.py:277
+msgid "Choose a Bible to start reading and studying."
+msgstr "Escolha uma Bíblia para começar a ler e estudar."
+
+#: bible/application_surfaces.py:284
+msgid "Your downloaded texts stay available offline."
+msgstr "Os textos baixados continuam disponíveis offline."
+
+#: bible/application_surfaces.py:290
+msgid "Choose my Bible"
+msgstr "Escolher minha Bíblia"
+
+#: bible/application_surfaces.py:294
+msgid "Later"
+msgstr "Mais tarde"
+
+#: bible/application_surfaces.py:325
+msgid "Restore a backup…"
+msgstr "Restaurar um backup…"
+
+#: bible/application_surfaces.py:325
+msgid "Export a backup…"
+msgstr "Exportar um backup…"
+
+#: bible/application_surfaces.py:354
+msgid "Backup restored. Existing annotations kept. Safety backup:"
+msgstr "Backup restaurado. As anotações existentes foram mantidas. Cópia de segurança:"
+
+#: bible/application_surfaces.py:359
+msgid "Unable to restore backup."
+msgstr "Não foi possível restaurar o backup."
+
+#: bible/application_surfaces.py:363
+msgid "Restore annotations?"
+msgstr "Restaurar anotações?"
+
+#: bible/application_surfaces.py:365
+msgid "Merge notes and highlights. Existing highlights are kept on conflict; differing notes are copied. A verified safety backup is saved first."
+msgstr "Combine notas e destaques. Se houver conflito, os destaques existentes serão mantidos e as notas diferentes serão copiadas. Antes, será salvo um backup verificado."
+
+#: bible/application_surfaces.py:372
+msgid "Backup exported."
+msgstr "Backup exportado."
+
+#: bible/application_surfaces.py:374
+msgid "Unable to complete backup operation."
+msgstr "Não foi possível concluir a operação de backup."
+
+#: bible/catalogue/catalogue_window.py:43
+#: bible/catalogue/catalogue_window.py:132
+msgid "Library"
+msgstr "Biblioteca"
+
+#: bible/catalogue/catalogue_window.py:128 bible/study/place_cards.py:62
+#: bible/study/word_study.py:55 bible/study/word_study.py:57
+msgid "Back"
+msgstr "Voltar"
+
+#: bible/catalogue/catalogue_window.py:134
+#: bible/catalogue/catalogue_window.py:137
+#: bible/catalogue/catalogue_window.py:283
+#: bible/catalogue/catalogue_window.py:595
+msgid "Refresh catalogue"
+msgstr "Atualizar catálogo"
+
+#: bible/catalogue/catalogue_window.py:141
+#: bible/catalogue/catalogue_window.py:142
+msgid "Library actions"
+msgstr "Ações da Biblioteca"
+
+#: bible/catalogue/catalogue_window.py:144
+msgid "Check for module updates"
+msgstr "Verificar atualizações de módulos"
+
+#: bible/catalogue/catalogue_window.py:150
+msgid "Update all verified modules"
+msgstr "Atualizar todos os módulos verificados"
+
+#: bible/catalogue/catalogue_window.py:155
+#: bible/catalogue/module_updates_window.py:33
+#: bible/catalogue/module_updates_window.py:99
+msgid "Installed module information"
+msgstr "Informações do módulo instalado"
+
+#: bible/catalogue/catalogue_window.py:173
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:254
+msgid "Bibles"
+msgstr "Bíblias"
+
+#: bible/catalogue/catalogue_window.py:175
+#: bible/catalogue/catalogue_window.py:211 bible/resource_details.py:246
+#: bible/study/study_panel.py:116
+msgid "Commentaries"
+msgstr "Comentários"
+
+#: bible/catalogue/catalogue_window.py:178
+#: bible/catalogue/catalogue_window.py:211
+msgid "Study tools"
+msgstr "Ferramentas de estudo"
+
+#: bible/catalogue/catalogue_window.py:204
+#: bible/catalogue/catalogue_window.py:206
+#: bible/catalogue/catalogue_window.py:1140
+msgid "Search resources"
+msgstr "Pesquisar recursos"
+
+#: bible/catalogue/catalogue_window.py:213
+msgid "Resource type"
+msgstr "Tipo de recurso"
+
+#: bible/catalogue/catalogue_window.py:218
+#: bible/catalogue/catalogue_window.py:645
+#: bible/catalogue/language_picker.py:135
+msgid "Language"
+msgstr "Idioma"
+
+#: bible/catalogue/catalogue_window.py:222
+msgid "All sources"
+msgstr "Todas as fontes"
+
+#: bible/catalogue/catalogue_window.py:227
+#: bible/catalogue/catalogue_window.py:366
+#: bible/catalogue/catalogue_window.py:649
+#: bible/catalogue/catalogue_window.py:1513
+msgid "Source"
+msgstr "Fonte"
+
+#: bible/catalogue/catalogue_window.py:280
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+#: bible/catalogue/catalogue_window.py:293
+#: bible/catalogue/catalogue_window.py:626
+#: bible/catalogue/catalogue_window.py:1466
+#: bible/catalogue/catalogue_window.py:1477
+msgid "No matching resource."
+msgstr "Nenhum recurso encontrado."
+
+#: bible/catalogue/catalogue_window.py:332
+#: bible/catalogue/catalogue_window.py:1631
+msgid "Installed — available offline"
+msgstr "Instalado, disponível offline"
+
+#: bible/catalogue/catalogue_window.py:336
+#: bible/catalogue/catalogue_window.py:831
+#: bible/catalogue/catalogue_window.py:1639
+msgid "Read"
+msgstr "Ler"
+
+#: bible/catalogue/catalogue_window.py:340
+#: bible/catalogue/catalogue_window.py:839
+#: bible/catalogue/catalogue_window.py:1653
+msgid "Download"
+msgstr "Baixar"
+
+#: bible/catalogue/catalogue_window.py:346
+msgid "Description"
+msgstr "Descrição"
+
+#: bible/catalogue/catalogue_window.py:352
+msgid "Resource information"
+msgstr "Informações do recurso"
+
+#: bible/catalogue/catalogue_window.py:365
+msgid "Source and attribution"
+msgstr "Fonte e atribuição"
+
+#: bible/catalogue/catalogue_window.py:368
+msgid "Text source"
+msgstr "Fonte do texto"
+
+#: bible/catalogue/catalogue_window.py:374
+msgid "License and conditions of use"
+msgstr "Licença e condições de uso"
+
+#: bible/catalogue/catalogue_window.py:375
+msgid "License"
+msgstr "Licença"
+
+#: bible/catalogue/catalogue_window.py:390
+msgid "Technical details"
+msgstr "Detalhes técnicos"
+
+#: bible/catalogue/catalogue_window.py:413
+#: bible/catalogue/module_management.py:110
+msgid "Personal notes and highlights are retained when removing a resource."
+msgstr "As notas pessoais e os destaques são mantidos ao remover um recurso."
+
+#: bible/catalogue/catalogue_window.py:433
+#: bible/catalogue/catalogue_window.py:797
+#: bible/catalogue/catalogue_window.py:1802
+#: bible/catalogue/catalogue_window.py:1993
+msgid "Downloading"
+msgstr "Baixando"
+
+#: bible/catalogue/catalogue_window.py:455
+msgid "Cancel download"
+msgstr "Cancelar download"
+
+#: bible/catalogue/catalogue_window.py:459
+msgid "Resume"
+msgstr "Retomar"
+
+#: bible/catalogue/catalogue_window.py:461
+msgid "Resume queued downloads"
+msgstr "Retomar downloads na fila"
+
+#: bible/catalogue/catalogue_window.py:482
+msgid "Saved catalogue — available offline."
+msgstr "Catálogo salvo, disponível offline."
+
+#: bible/catalogue/catalogue_window.py:488
+msgid "Loading saved resources…"
+msgstr "Carregando recursos salvos…"
+
+#: bible/catalogue/catalogue_window.py:610
+msgid "Refreshing sources…"
+msgstr "Atualizando fontes…"
+
+#: bible/catalogue/catalogue_window.py:612
+msgid "Partial catalogue. Retry to reload unavailable sources."
+msgstr "Catálogo parcial. Tente novamente para recarregar as fontes indisponíveis."
+
+#: bible/catalogue/catalogue_window.py:618
+msgid "Loading catalogue…"
+msgstr "Carregando catálogo…"
+
+#: bible/catalogue/catalogue_window.py:622
+msgid "Catalogue unavailable"
+msgstr "Catálogo indisponível"
+
+#: bible/catalogue/catalogue_window.py:624
+msgid "No Bible found"
+msgstr "Nenhuma Bíblia encontrada"
+
+#: bible/catalogue/catalogue_window.py:628
+msgid "Catalogue not loaded"
+msgstr "Catálogo não carregado"
+
+#: bible/catalogue/catalogue_window.py:636
+msgid "Retry or open installed resources. No files were removed."
+msgstr "Tente novamente ou abra um recurso instalado. Nenhum arquivo foi removido."
+
+#: bible/catalogue/catalogue_window.py:639
+msgid "No resources match the current filters. Clear filters, choose another language or refresh."
+msgstr "Nenhum recurso corresponde aos filtros atuais. Limpe os filtros, escolha outro idioma ou atualize o catálogo."
+
+#: bible/catalogue/catalogue_window.py:642
+msgid "Refresh the catalogue to discover resources."
+msgstr "Atualize o catálogo para ver os recursos disponíveis."
+
+#: bible/catalogue/catalogue_window.py:647 bible/study/study_search.py:89
+#: bible/study/study_search.py:90 bible/ui.py:164
+msgid "Search"
+msgstr "Pesquisar"
+
+#: bible/catalogue/catalogue_window.py:659
+msgid "Preparing saved resource metadata…"
+msgstr "Preparando os metadados salvos dos recursos…"
+
+#: bible/catalogue/catalogue_window.py:661
+msgid "Looking for available resources from the selected sources…"
+msgstr "Buscando recursos disponíveis nas fontes selecionadas…"
+
+#: bible/catalogue/catalogue_window.py:663
+msgid "Preparing Library…"
+msgstr "Preparando a Biblioteca…"
+
+#: bible/catalogue/catalogue_window.py:788
+#: bible/catalogue/catalogue_window.py:833
+#: bible/catalogue/catalogue_window.py:1647
+#: bible/catalogue/module_management.py:95
+msgid "Update"
+msgstr "Atualizar"
+
+#: bible/catalogue/catalogue_window.py:792
+msgid "Preparing"
+msgstr "Preparando"
+
+#: bible/catalogue/catalogue_window.py:793
+#: bible/catalogue/catalogue_window.py:794
+msgid "Converting"
+msgstr "Convertendo"
+
+#: bible/catalogue/catalogue_window.py:795
+msgid "Checking"
+msgstr "Verificando"
+
+#: bible/catalogue/catalogue_window.py:796
+msgid "Installing"
+msgstr "Instalando"
+
+#: bible/catalogue/catalogue_window.py:801
+msgid "Checking resource information…"
+msgstr "Verificando informações do recurso…"
+
+#: bible/catalogue/catalogue_window.py:803
+msgid "Paused"
+msgstr "Pausado"
+
+#: bible/catalogue/catalogue_window.py:805
+#: bible/catalogue/catalogue_window.py:1687
+msgid "Queued"
+msgstr "Na fila"
+
+#: bible/catalogue/catalogue_window.py:807
+#: bible/catalogue/catalogue_window.py:1840
+#: bible/catalogue/catalogue_window.py:1864
+msgid "Failed"
+msgstr "Falhou"
+
+#: bible/catalogue/catalogue_window.py:809
+#: bible/catalogue/catalogue_window.py:1649
+msgid "Archived"
+msgstr "Arquivado"
+
+#: bible/catalogue/catalogue_window.py:811
+msgid "Installed"
+msgstr "Instalado"
+
+#: bible/catalogue/catalogue_window.py:827
+#: bible/catalogue/catalogue_window.py:1643
+msgid "Dismiss failed download"
+msgstr "Dispensar aviso de falha no download"
+
+#: bible/catalogue/catalogue_window.py:829
+#: bible/catalogue/catalogue_window.py:1645
+msgid "Cancel queued download"
+msgstr "Cancelar download na fila"
+
+#: bible/catalogue/catalogue_window.py:936
+msgid "The download queue is unavailable. Existing resources were preserved."
+msgstr "A fila de downloads está indisponível. Os recursos existentes foram preservados."
+
+#: bible/catalogue/catalogue_window.py:993
+msgid "This queued resource is no longer available from its source."
+msgstr "A fonte não oferece mais este recurso da fila."
+
+#: bible/catalogue/catalogue_window.py:1016
+msgid "The queued operation could not start. Review this resource."
+msgstr "Não foi possível iniciar a operação na fila. Revise este recurso."
+
+#: bible/catalogue/catalogue_window.py:1040
+msgid "This reading tab is no longer available. Open Library again from the intended tab."
+msgstr "Esta aba de leitura não está mais disponível. Abra a Biblioteca na aba desejada."
+
+#: bible/catalogue/catalogue_window.py:1142
+msgid "Search commentaries"
+msgstr "Pesquisar comentários"
+
+#: bible/catalogue/catalogue_window.py:1144
+msgid "Search Bibles"
+msgstr "Pesquisar Bíblias"
+
+#: bible/catalogue/catalogue_window.py:1483
+msgid "Commentary"
+msgstr "Comentário"
+
+#: bible/catalogue/catalogue_window.py:1484
+msgid "Study resource"
+msgstr "Recurso de estudo"
+
+#: bible/catalogue/catalogue_window.py:1485 bible/resource_details.py:248
+msgid "Dictionary or lexicon"
+msgstr "Dicionário ou léxico"
+
+#: bible/catalogue/catalogue_window.py:1486 bible/resource_details.py:249
+msgid "General book"
+msgstr "Livro geral"
+
+#: bible/catalogue/catalogue_window.py:1513
+msgid "Source and text source"
+msgstr "Fonte e origem do texto"
+
+#: bible/catalogue/catalogue_window.py:1518
+msgid "Open source"
+msgstr "Abrir fonte"
+
+#: bible/catalogue/catalogue_window.py:1518
+msgid "Open source catalogue"
+msgstr "Abrir catálogo da fonte"
+
+#: bible/catalogue/catalogue_window.py:1525
+msgid "Open original text"
+msgstr "Abrir texto original"
+
+#: bible/catalogue/catalogue_window.py:1531
+msgid "License details"
+msgstr "Detalhes da licença"
+
+#: bible/catalogue/catalogue_window.py:1546 bible/resource_details.py:274
+msgid "Loading edition details…"
+msgstr "Carregando detalhes da edição…"
+
+#: bible/catalogue/catalogue_window.py:1577
+msgid "Source description language"
+msgstr "Idioma da descrição da fonte"
+
+#: bible/catalogue/catalogue_window.py:1582 bible/resource_details.py:237
+msgid "Profile approval reported by the source"
+msgstr "Aprovação do perfil informada pela fonte"
+
+#: bible/catalogue/catalogue_window.py:1656
+msgid "Refresh this source to verify whether this removed version is still available."
+msgstr "Atualize esta fonte para verificar se a versão removida ainda está disponível."
+
+#: bible/catalogue/catalogue_window.py:1678
+#, python-brace-format
+msgid "{count} paused"
+msgstr "Pausados: {count}"
+
+#: bible/catalogue/catalogue_window.py:1680
+#, python-brace-format
+msgid "{count} queued"
+msgstr "Na fila: {count}"
+
+#: bible/catalogue/catalogue_window.py:1687
+msgid "Downloads paused after restart"
+msgstr "Downloads pausados após reiniciar"
+
+#: bible/catalogue/catalogue_window.py:1881
+#: bible/catalogue/catalogue_window.py:1883
+#: bible/catalogue/catalogue_window.py:2018
+#: bible/catalogue/catalogue_window.py:2035
+#: bible/catalogue/module_management.py:346 bible/youversion_install.py:135
+msgid "Download cancelled."
+msgstr "Download cancelado."
+
+#: bible/catalogue/catalogue_window.py:1886
+msgid "The study data could not be verified. Previously installed data was preserved."
+msgstr "Não foi possível verificar os dados de estudo. Os dados instalados anteriormente foram preservados."
+
+#: bible/catalogue/catalogue_window.py:1890
+msgid "The study tool could not be downloaded or installed. Previously installed data was preserved."
+msgstr "Não foi possível baixar ou instalar a ferramenta de estudo. Os dados instalados anteriormente foram preservados."
+
+#: bible/catalogue/catalogue_window.py:1896
+msgid "Retry using the same button."
+msgstr "Tente novamente com o mesmo botão."
+
+#: bible/catalogue/catalogue_window.py:1971
+msgid "Preparing the translation…"
+msgstr "Preparando a tradução…"
+
+#: bible/catalogue/catalogue_window.py:1973
+msgid "Preparing study data…"
+msgstr "Preparando os dados de estudo…"
+
+#: bible/catalogue/catalogue_window.py:1979
+msgid "Converting the translation…"
+msgstr "Convertendo a tradução…"
+
+#: bible/catalogue/catalogue_window.py:1980
+msgid "Converting to SWORD…"
+msgstr "Convertendo para SWORD…"
+
+#: bible/catalogue/catalogue_window.py:1981
+msgid "Checking all chapters, introductions and translation notes…"
+msgstr "Verificando todos os capítulos, introduções e notas da tradução…"
+
+#: bible/catalogue/catalogue_window.py:1988
+#: bible/catalogue/catalogue_window.py:1990
+msgid "Installing and checking…"
+msgstr "Instalando e verificando…"
+
+#: bible/catalogue/catalogue_window.py:1993
+msgid "Downloading…"
+msgstr "Baixando…"
+
+#: bible/catalogue/catalogue_window.py:1993
+#: bible/catalogue/catalogue_window.py:2001
+#: bible/catalogue/module_management.py:238
+msgid "Size unknown"
+msgstr "Tamanho desconhecido"
+
+#: bible/catalogue/catalogue_window.py:2072
+msgid "The study resource changed. Review this download again."
+msgstr "O recurso de estudo foi alterado. Revise este download novamente."
+
+#: bible/catalogue/catalogue_window.py:2081
+msgid "A different version is already installed. Check for updates before retrying."
+msgstr "Já há outra versão instalada. Verifique se há atualizações antes de tentar novamente."
+
+#: bible/catalogue/catalogue_window.py:2091 bible/resource_details.py:204
+msgid "No offline package supplied by the source."
+msgstr "A fonte não fornece um pacote para uso offline."
+
+#: bible/catalogue/catalogue_window.py:2100
+msgid "Source conditions changed. Review this download again."
+msgstr "As condições da fonte mudaram. Revise este download novamente."
+
+#: bible/catalogue/catalogue_window.py:2109
+msgid "You are responsible for checking that you have permission to download, convert and use this edition offline."
+msgstr "Cabe a você verificar se tem permissão para baixar, converter e usar esta edição offline."
+
+#: bible/catalogue/catalogue_window.py:2113
+#, python-brace-format
+msgid "The source requires an email agreement (version {version}). Satisfy this requirement with the provider before continuing."
+msgstr "A fonte exige um acordo por e-mail (versão {version}). Cumpra esse requisito com o fornecedor antes de continuar."
+
+#: bible/catalogue/catalogue_window.py:2120
+msgid "Bible does not submit an agreement or claim provider approval."
+msgstr "O Bible não envia acordos nem afirma ter a aprovação do fornecedor."
+
+#: bible/catalogue/catalogue_window.py:2122
+msgid "Download from Bible.com?"
+msgstr "Baixar de Bible.com?"
+
+#: bible/catalogue/catalogue_window.py:2148
+msgid "I have the required permission"
+msgstr "Tenho a permissão necessária"
+
+#: bible/catalogue/catalogue_window.py:2193
+#, python-brace-format
+msgid "Downloading {name}…"
+msgstr "Baixando {name}…"
+
+#: bible/catalogue/catalogue_window.py:2196
+#, python-brace-format
+msgid "Installed: {name}"
+msgstr "Instalado: {name}"
+
+#: bible/catalogue/language_picker.py:18 bible/catalogue/language_picker.py:185
+#: bible/catalogue/language_picker.py:236
+msgid "All languages"
+msgstr "Todos os idiomas"
+
+#: bible/catalogue/language_picker.py:40 bible/catalogue/language_picker.py:41
+msgid "Search languages"
+msgstr "Pesquisar idiomas"
+
+#: bible/catalogue/language_picker.py:95
+msgid "Common languages"
+msgstr "Idiomas frequentes"
+
+#: bible/catalogue/language_picker.py:97
+msgid "Other languages"
+msgstr "Outros idiomas"
+
+#: bible/catalogue/module_management.py:15
+msgid "Check for updates to compare this installed edition."
+msgstr "Verifique se há atualizações para comparar com esta edição instalada."
+
+#: bible/catalogue/module_management.py:16
+msgid "The installed version matches the checked source catalogue."
+msgstr "A versão instalada corresponde à do catálogo consultado."
+
+#: bible/catalogue/module_management.py:17
+msgid "Update available"
+msgstr "Atualização disponível"
+
+#: bible/catalogue/module_management.py:19
+msgid "This installed edition is absent from the checked source catalogue."
+msgstr "Esta edição instalada não consta no catálogo consultado."
+
+#: bible/catalogue/module_management.py:20
+msgid "Updates from this source are not supported."
+msgstr "Não há suporte a atualizações desta fonte."
+
+#: bible/catalogue/module_management.py:22
+msgid "Source identity or verse numbering changed. The installed module was preserved."
+msgstr "A identidade da fonte ou a numeração dos versículos mudou. O módulo instalado foi preservado."
+
+#: bible/catalogue/module_management.py:24
+msgid "The source describes a different edition. No replacement is offered."
+msgstr "A fonte descreve outra edição. O módulo não será substituído."
+
+#: bible/catalogue/module_management.py:26
+#: bible/catalogue/module_management.py:29
+msgid "The source does not supply enough edition identity to verify an update."
+msgstr "A fonte não fornece informações suficientes sobre a edição para verificar uma atualização."
+
+#: bible/catalogue/module_management.py:32
+msgid "The package changed without a new version. No replacement is offered."
+msgstr "O pacote mudou sem mudança de versão. O módulo não será substituído."
+
+#: bible/catalogue/module_management.py:34
+msgid "Encrypted modules cannot be updated safely by this version."
+msgstr "Esta versão do Bible não pode atualizar módulos criptografados com segurança."
+
+#: bible/catalogue/module_management.py:35
+msgid "A comparable source version is unavailable."
+msgstr "Não há uma versão da fonte que permita a comparação."
+
+#: bible/catalogue/module_management.py:36
+msgid "The checked catalogue version is older than the installed version."
+msgstr "A versão do catálogo consultado é mais antiga que a instalada."
+
+#: bible/catalogue/module_management.py:38
+msgid "Original package fingerprints are unavailable or local files changed. No replacement is offered."
+msgstr "As impressões digitais do pacote original não estão disponíveis ou os arquivos locais mudaram. O módulo não será substituído."
+
+#: bible/catalogue/module_management.py:97
+msgid "Restore previous version"
+msgstr "Restaurar a versão anterior"
+
+#: bible/catalogue/module_management.py:99
+#: bible/catalogue/module_management.py:101
+#: bible/catalogue/module_management.py:109
+#: bible/catalogue/module_management.py:301
+msgid "Remove"
+msgstr "Remover"
+
+#: bible/catalogue/module_management.py:135
+msgid "Checking for module updates…"
+msgstr "Verificando atualizações de módulos…"
+
+#: bible/catalogue/module_management.py:138
+msgid "The source check failed. Saved metadata is not proof that this module is up to date."
+msgstr "A verificação da fonte falhou. Os metadados salvos não comprovam que o módulo esteja atualizado."
+
+#: bible/catalogue/module_management.py:141
+msgid "Module check complete."
+msgstr "Verificação dos módulos concluída."
+
+#: bible/catalogue/module_management.py:164
+msgid "Update verified modules?"
+msgstr "Atualizar os módulos verificados?"
+
+#: bible/catalogue/module_management.py:175
+#: bible/catalogue/update_discovery.py:336
+msgid "Update all"
+msgstr "Atualizar todos"
+
+#: bible/catalogue/module_management.py:204
+msgid "No version notes supplied by the source."
+msgstr "A fonte não forneceu notas da versão."
+
+#: bible/catalogue/module_management.py:208
+msgid "Catalogue version notes"
+msgstr "Notas da versão no catálogo"
+
+#: bible/catalogue/module_management.py:227
+msgid "Source catalogue version"
+msgstr "Versão no catálogo da fonte"
+
+#: bible/catalogue/module_management.py:227
+#: bible/catalogue/module_updates_window.py:108
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: bible/catalogue/module_management.py:233
+#: bible/catalogue/module_management.py:238
+#: bible/catalogue/update_discovery.py:316
+msgid "Download size"
+msgstr "Tamanho do download"
+
+#: bible/catalogue/module_management.py:273
+msgid "Remove resource?"
+msgstr "Remover recurso?"
+
+#: bible/catalogue/module_management.py:273
+msgid "Restore previous version?"
+msgstr "Restaurar versão anterior?"
+
+#: bible/catalogue/module_management.py:282
+msgid "Downloaded resource files will be removed. Personal notes, highlights and the saved reading passage will be retained."
+msgstr "Os arquivos baixados deste recurso serão removidos. Suas notas pessoais, destaques e a passagem de leitura salva serão mantidos."
+
+#: bible/catalogue/module_management.py:289
+msgid "Restore the previous verified package. Personal annotations will be retained."
+msgstr "Restaure o pacote verificado anterior. Suas anotações pessoais serão mantidas."
+
+#: bible/catalogue/module_management.py:297
+msgid "This is the last installed Bible. You can download it again from Library."
+msgstr "Esta é a última Bíblia instalada. Você pode baixá-la novamente pela Biblioteca."
+
+#: bible/catalogue/module_management.py:301
+msgid "Restore"
+msgstr "Restaurar"
+
+#: bible/catalogue/module_management.py:374
+msgid "The resource operation completed, but some stored files could not be cleaned up."
+msgstr "A operação foi concluída, mas alguns arquivos do recurso não puderam ser removidos."
+
+#: bible/catalogue/module_management.py:381
+#: bible/catalogue/module_ui_lifecycle.py:185
+msgid "Updating resource…"
+msgstr "Atualizando recurso…"
+
+#: bible/catalogue/module_management.py:382
+msgid "Restoring resource…"
+msgstr "Restaurando recurso…"
+
+#: bible/catalogue/module_management.py:383
+msgid "Removing resource…"
+msgstr "Removendo recurso…"
+
+#: bible/catalogue/module_management.py:386
+msgid "Resource updated."
+msgstr "Recurso atualizado."
+
+#: bible/catalogue/module_management.py:387
+msgid "Previous version restored."
+msgstr "Versão anterior restaurada."
+
+#: bible/catalogue/module_management.py:388
+msgid "Resource removed. Personal annotations were retained."
+msgstr "Recurso removido. Suas anotações pessoais foram mantidas."
+
+#: bible/catalogue/module_updates_window.py:43
+msgid "Checking installed modules…"
+msgstr "Verificando módulos instalados…"
+
+#: bible/catalogue/module_updates_window.py:63
+msgid "Externally managed or copied modules are read-only here. Use the resource details in Library for supported module operations."
+msgstr "Módulos copiados ou gerenciados fora do Bible são somente leitura aqui. Consulte os detalhes do recurso na Biblioteca para ver as operações disponíveis."
+
+#: bible/catalogue/module_updates_window.py:106
+msgid "Installed version"
+msgstr "Versão instalada"
+
+#: bible/catalogue/module_updates_window.py:117
+msgid "Edition identity not verified"
+msgstr "Identidade da edição não verificada"
+
+#: bible/catalogue/module_updates_window.py:119
+msgid "No verified curated edition"
+msgstr "Nenhuma edição verificada no catálogo"
+
+#: bible/catalogue/module_updates_window.py:127
+msgid "No installed SWORD modules found."
+msgstr "Nenhum módulo SWORD instalado foi encontrado."
+
+#: bible/catalogue/update_discovery.py:276
+#: bible/catalogue/update_discovery.py:383
+msgid "Resource updates"
+msgstr "Atualizações de recursos"
+
+#: bible/catalogue/update_discovery.py:326
+msgid "Previously checked catalogue"
+msgstr "Catálogo consultado anteriormente"
+
+#: bible/catalogue/update_discovery.py:328
+msgid "Verified resource updates"
+msgstr "Atualizações de recursos verificadas"
+
+#: bible/catalogue/version_chooser.py:100
+#: bible/catalogue/version_chooser.py:105
+#: bible/catalogue/version_chooser.py:114
+msgid "Download other translations…"
+msgstr "Baixar outras traduções…"
+
+#: bible/catalogue/version_chooser.py:229
+#: bible/catalogue/version_chooser.py:336
+#: bible/catalogue/version_chooser.py:337
+#: bible/catalogue/version_chooser.py:338 bible/study/word_study.py:79
+msgid "Version"
+msgstr "Versão"
+
+#: bible/catalogue/version_chooser.py:300
+#: bible/catalogue/version_chooser.py:301
+#: bible/catalogue/version_chooser.py:304
+#: bible/catalogue/version_chooser.py:305 bible/reading/navigation.py:420
+#: bible/reading/navigation.py:658
+msgid "Missing translation"
+msgstr "Tradução ausente"
+
+#: bible/catalogue/version_chooser.py:317
+#: bible/catalogue/version_chooser.py:335 bible/reading/navigation.py:420
+#: bible/reading/reading_tab.py:316 bible/ui.py:1201
+msgid "Choose a translation"
+msgstr "Escolher uma tradução"
+
+#: bible/commentary_format.py:567 bible/commentary_format.py:576
+#: bible/reading/immersion.py:280
+msgid "Read source preface"
+msgstr "Ler o prefácio da fonte"
+
+#: bible/commentary_index.py:188 bible/reading/navigation.py:105
+msgid "Introduction"
+msgstr "Introdução"
+
+#: bible/download_queue.py:174
+msgid "A different edition or operation for this resource is already queued."
+msgstr "Já existe na fila outra edição ou operação para este recurso."
+
+#: bible/editorial_view.py:148 bible/reading/navigation.py:108
+msgid "Book introduction"
+msgstr "Introdução ao livro"
+
+#: bible/editorial_view.py:174
+msgid "No introduction supplied by this edition."
+msgstr "Esta edição não fornece uma introdução."
+
+#: bible/editorial_view.py:176 bible/reading/immersion.py:606
+#: bible/reading/navigation.py:627 bible/ui.py:1599
+msgid "Unable to read this passage."
+msgstr "Não foi possível ler esta passagem."
+
+#: bible/highlights.py:53 bible/passage_actions.py:591
+#: bible/reading/reading_tab.py:223
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: bible/highlights.py:54 bible/passage_actions.py:592
+#: bible/reading/reading_tab.py:224
+msgid "Green"
+msgstr "Verde"
+
+#: bible/highlights.py:55 bible/passage_actions.py:593
+#: bible/reading/reading_tab.py:225
+msgid "Blue"
+msgstr "Azul"
+
+#: bible/inline_markers.py:138
+msgid "Notes on this verse"
+msgstr "Notas deste versículo"
+
+#: bible/inline_markers.py:138
+msgid "Places in this verse"
+msgstr "Lugares neste versículo"
+
+#: bible/inline_markers.py:138
+msgid "note"
+msgstr "nota"
+
+#: bible/languages.py:108 bible/languages.py:118
+#, python-brace-format
+msgid "Unidentified language ({code})"
+msgstr "Idioma não identificado ({code})"
+
+#: bible/notes.py:100 bible/notes.py:103
+msgid "Invalid label"
+msgstr "Etiqueta inválida"
+
+#: bible/notes.py:110
+msgid "Invalid labels"
+msgstr "Etiquetas inválidas"
+
+#: bible/notes.py:132
+msgid "Invalid linked passage"
+msgstr "Passagem vinculada inválida"
+
+#: bible/notes.py:135
+msgid "A linked passage must be ordered within one book"
+msgstr "A passagem vinculada deve estar em ordem e dentro de um único livro"
+
+#: bible/notes.py:139
+msgid "Invalid linked passage numbering"
+msgstr "Numeração inválida da passagem vinculada"
+
+#: bible/notes.py:187
+msgid "A note passage must be ordered within one book"
+msgstr "A passagem da nota deve estar em ordem e dentro de um único livro"
+
+#: bible/notes.py:202
+msgid "A note must contain text (maximum 200000 characters)"
+msgstr "A nota deve conter texto (máximo de 200 mil caracteres)"
+
+#: bible/notes.py:472 bible/notes.py:497
+msgid "This note changed elsewhere. Your draft has been preserved."
+msgstr "Esta nota foi alterada em outro lugar. Seu rascunho foi preservado."
+
+#: bible/notes.py:576
+msgid "Choose a backup file different from the notes database"
+msgstr "Escolha um arquivo de backup diferente do banco de dados de notas"
+
+#: bible/notes.py:589 bible/notes.py:618
+msgid "Notes backup exceeds the 32 MiB limit"
+msgstr "O backup de notas excede o limite de 32 MiB"
+
+#: bible/passage_actions.py:241
+msgid "Passage actions"
+msgstr "Ações da passagem"
+
+#: bible/passage_actions.py:298 bible/passage_actions.py:300
+msgid "Copy formats"
+msgstr "Formatos de cópia"
+
+#: bible/passage_actions.py:308 bible/passage_actions.py:583
+msgid "Text only"
+msgstr "Apenas texto"
+
+#: bible/passage_actions.py:309 bible/passage_actions.py:584
+msgid "Text + reference"
+msgstr "Texto e referência"
+
+#: bible/passage_actions.py:310 bible/passage_actions.py:585
+msgid "Reference only"
+msgstr "Apenas referência"
+
+#: bible/passage_actions.py:314
+msgid "Add note"
+msgstr "Adicionar nota"
+
+#: bible/passage_actions.py:822
+msgid "Copy"
+msgstr "Copiar"
+
+#: bible/reading/appearance.py:54 bible/reading/immersion.py:218
+#: bible/ui.py:173
+msgid "Reading appearance"
+msgstr "Aparência da leitura"
+
+#: bible/reading/appearance.py:61 bible/study/search_popover.py:25
+msgid "Text"
+msgstr "Texto"
+
+#: bible/reading/appearance.py:66
+msgid "Simple"
+msgstr "Simples"
+
+#: bible/reading/appearance.py:70 bible/reading/appearance.py:76
+#: bible/reading/appearance.py:303
+msgid "Reading font"
+msgstr "Fonte de leitura"
+
+#: bible/reading/appearance.py:85 bible/reading/appearance.py:87
+msgid "Decrease text size"
+msgstr "Diminuir o tamanho do texto"
+
+#: bible/reading/appearance.py:86 bible/reading/appearance.py:88
+msgid "Increase text size"
+msgstr "Aumentar o tamanho do texto"
+
+#: bible/reading/appearance.py:92
+msgid "Text size"
+msgstr "Tamanho do texto"
+
+#: bible/reading/appearance.py:97
+msgid "Appearance"
+msgstr "Aparência"
+
+#: bible/reading/appearance.py:105
+msgid "Reading mode"
+msgstr "Modo de leitura"
+
+#: bible/reading/appearance.py:122 bible/reading/reading_preferences.py:107
+msgid "Day palettes"
+msgstr "Paletas claras"
+
+#: bible/reading/appearance.py:123 bible/reading/reading_preferences.py:108
+msgid "Paper (sepia)"
+msgstr "Papel (sépia)"
+
+#: bible/reading/appearance.py:123 bible/reading/reading_preferences.py:108
+msgid "White"
+msgstr "Branco"
+
+#: bible/reading/appearance.py:127 bible/reading/reading_preferences.py:112
+msgid "Night palettes"
+msgstr "Paletas escuras"
+
+#: bible/reading/appearance.py:128 bible/reading/reading_preferences.py:113
+msgid "Black"
+msgstr "Preto"
+
+#: bible/reading/appearance.py:128 bible/reading/reading_preferences.py:113
+msgid "Dark grey"
+msgstr "Cinza-escuro"
+
+#: bible/reading/appearance.py:161
+msgid "Visible elements"
+msgstr "Elementos visíveis"
+
+#: bible/reading/appearance.py:176
+msgid "Chapter headings"
+msgstr "Títulos de capítulo"
+
+#: bible/reading/appearance.py:177
+msgid "Verse numbers"
+msgstr "Números dos versículos"
+
+#: bible/reading/appearance.py:178
+msgid "Show highlights"
+msgstr "Mostrar destaques"
+
+#: bible/reading/appearance.py:179
+msgid "Show note indicators"
+msgstr "Mostrar marcadores de notas"
+
+#: bible/reading/appearance.py:180
+msgid "Show place markers"
+msgstr "Mostrar marcadores de lugares"
+
+#: bible/reading/appearance.py:205
+msgid "More reading settings…"
+msgstr "Mais configurações de leitura…"
+
+#: bible/reading/appearance.py:306
+#, python-brace-format
+msgid "{size} pt"
+msgstr "{size} pt"
+
+#: bible/reading/appearance.py:311
+#, python-brace-format
+msgid "Text size: {size} (allowed range: {minimum}–{maximum} pt)"
+msgstr "Tamanho do texto: {size} (intervalo permitido: {minimum}–{maximum} pt)"
+
+#: bible/reading/appearance.py:336
+msgid "Colors follow the system high contrast setting."
+msgstr "As cores seguem a configuração de alto contraste do sistema."
+
+#: bible/reading/comparison_rows.py:118
+msgid "No verse in this edition."
+msgstr "Esta edição não contém este versículo."
+
+#: bible/reading/immersion.py:96
+msgid "Reading page"
+msgstr "Página de leitura"
+
+#: bible/reading/immersion.py:150 bible/reading/immersion.py:153
+#: bible/reading/immersion.py:608
+msgid "Preparing reading pages…"
+msgstr "Preparando páginas de leitura…"
+
+#: bible/reading/immersion.py:191 bible/reading/immersion.py:194
+msgid "Leave immersive mode"
+msgstr "Sair do modo imersivo"
+
+#: bible/reading/immersion.py:211 bible/reading/navigation.py:528
+#: bible/reading/reading_tab.py:271 bible/reading/reading_tab.py:272
+#: bible/study/passage_study.py:57 bible/ui.py:114 bible/ui.py:134
+msgid "Choose a passage"
+msgstr "Escolher uma passagem"
+
+#: bible/reading/immersion.py:224 bible/reading/immersion.py:752
+msgid "Previous available entry"
+msgstr "Entrada anterior disponível"
+
+#: bible/reading/immersion.py:225 bible/reading/immersion.py:754
+msgid "Next available entry"
+msgstr "Próxima entrada disponível"
+
+#: bible/reading/immersion.py:226 bible/reading/immersion.py:258
+msgid "Open this passage in the Bible"
+msgstr "Abrir esta passagem na Bíblia"
+
+#: bible/reading/immersion.py:234
+msgid "Commentary actions"
+msgstr "Ações do comentário"
+
+#: bible/reading/immersion.py:262
+msgid "Source and conditions"
+msgstr "Fonte e condições"
+
+#: bible/reading/immersion.py:340 bible/reading/immersion.py:353
+msgid "Next pages"
+msgstr "Próximas páginas"
+
+#: bible/reading/immersion.py:340 bible/reading/immersion.py:353
+msgid "Previous pages"
+msgstr "Páginas anteriores"
+
+#: bible/reading/navigation.py:36
+msgid "John 3:16 · Jn 3 · Ps 23"
+msgstr "John 3:16 · Jn 3 · Ps 23"
+
+#: bible/reading/navigation.py:41
+msgid "Direct reference"
+msgstr "Referência direta"
+
+#: bible/reading/navigation.py:49
+msgid "Book suggestions"
+msgstr "Sugestões de livros"
+
+#: bible/reading/navigation.py:52
+msgid "Tab completes the selected book. Enter opens the passage."
+msgstr "Tab completa o livro selecionado. Enter abre a passagem."
+
+#: bible/reading/navigation.py:70 bible/reading/navigation.py:71
+msgid "Search books"
+msgstr "Pesquisar livros"
+
+#: bible/reading/navigation.py:88
+msgid "No matching book."
+msgstr "Nenhum livro correspondente."
+
+#: bible/reading/navigation.py:121
+msgid "Chapters"
+msgstr "Capítulos"
+
+#: bible/reading/navigation.py:135
+msgid "Books"
+msgstr "Livros"
+
+#: bible/reading/navigation.py:141 bible/reading/navigation.py:146
+#: bible/reading/navigation.py:148
+msgid "History"
+msgstr "Histórico"
+
+#: bible/reading/navigation.py:304
+msgid "No passage history yet."
+msgstr "Ainda não há histórico de passagens."
+
+#: bible/reading/navigation.py:418
+msgid "No readable passage in this translation."
+msgstr "Nenhuma passagem pode ser lida nesta tradução."
+
+#: bible/reading/navigation.py:458
+msgid "New Testament"
+msgstr "Novo Testamento"
+
+#: bible/reading/navigation.py:458
+msgid "Old Testament"
+msgstr "Antigo Testamento"
+
+#: bible/reading/navigation.py:538
+#, python-brace-format
+msgid "Chapter {chapter}"
+msgstr "Capítulo {chapter}"
+
+#: bible/reading/navigation.py:610 bible/reading/navigation.py:616
+#: bible/reading/navigation.py:623 bible/reading/navigation.py:669
+#: bible/reading/reading_tab.py:355 bible/ui.py:1100
+msgid "This passage is not available in this translation."
+msgstr "Esta passagem não está disponível nesta tradução."
+
+#: bible/reading/navigation.py:620
+msgid "Unrecognized or out-of-range reference."
+msgstr "Referência desconhecida ou fora do intervalo."
+
+#: bible/reading/navigation.py:661 bible/study/study_panel.py:515
+msgid "Different versifications. Automatic alignment is unavailable."
+msgstr "A versificação é diferente. O alinhamento automático está indisponível."
+
+#: bible/reading/navigation.py:663 bible/reading/navigation.py:671
+msgid "Choose a chapter in this translation to start reading."
+msgstr "Escolha um capítulo desta tradução para começar a ler."
+
+#: bible/reading/reading_preferences.py:24
+msgid "Reading"
+msgstr "Leitura"
+
+#: bible/reading/reading_preferences.py:32
+msgid "Typography"
+msgstr "Tipografia"
+
+#: bible/reading/reading_preferences.py:34
+msgid "Bible reading"
+msgstr "Leitura da Bíblia"
+
+#: bible/reading/reading_preferences.py:36
+msgid "Serif font"
+msgstr "Fonte com serifa"
+
+#: bible/reading/reading_preferences.py:37
+msgid "Sans-serif font"
+msgstr "Fonte sem serifa"
+
+#: bible/reading/reading_preferences.py:38
+msgid "Text size (pt)"
+msgstr "Tamanho do texto (pt)"
+
+#: bible/reading/reading_preferences.py:40
+msgid "Study content"
+msgstr "Conteúdo de estudo"
+
+#: bible/reading/reading_preferences.py:42
+msgid "Notes, references and commentaries. Interface controls keep the system font."
+msgstr "Notas, referências e comentários. Os controles da interface usam a fonte do sistema."
+
+#: bible/reading/reading_preferences.py:46
+msgid "Font family"
+msgstr "Família tipográfica"
+
+#: bible/reading/reading_preferences.py:47
+msgid "Study text size (pt)"
+msgstr "Tamanho do texto de estudo (pt)"
+
+#: bible/reading/reading_preferences.py:48
+msgid "Use the default study font"
+msgstr "Usar a fonte de estudo padrão"
+
+#: bible/reading/reading_preferences.py:52
+msgid "Layout"
+msgstr "Layout"
+
+#: bible/reading/reading_preferences.py:55
+msgid "Extra line spacing (px)"
+msgstr "Espaço extra entre linhas (px)"
+
+#: bible/reading/reading_preferences.py:59
+msgid "Maximum text width (px)"
+msgstr "Largura máxima do texto (px)"
+
+#: bible/reading/reading_preferences.py:64
+msgid "The window may make the text column narrower."
+msgstr "A janela pode deixar a coluna de texto mais estreita."
+
+#: bible/reading/reading_preferences.py:68
+msgid "Minimum scrolling margin (px)"
+msgstr "Margem mínima de rolagem (px)"
+
+#: bible/reading/reading_preferences.py:73
+msgid "Space at each side. Small windows may reduce it."
+msgstr "Espaço de cada lado. Janelas pequenas podem reduzi-lo."
+
+#: bible/reading/reading_preferences.py:77
+msgid "Text alignment"
+msgstr "Alinhamento do texto"
+
+#: bible/reading/reading_preferences.py:79
+msgid "Justified"
+msgstr "Justificado"
+
+#: bible/reading/reading_preferences.py:79
+msgid "Start of line"
+msgstr "No início da linha"
+
+#: bible/reading/reading_preferences.py:83
+msgid "Immersive columns"
+msgstr "Colunas no modo imersivo"
+
+#: bible/reading/reading_preferences.py:85
+msgid "Automatic"
+msgstr "Automático"
+
+#: bible/reading/reading_preferences.py:85
+msgid "One column"
+msgstr "Uma coluna"
+
+#: bible/reading/reading_preferences.py:87
+msgid "Colors"
+msgstr "Cores"
+
+#: bible/reading/reading_preferences.py:135
+msgid "Reset reading settings"
+msgstr "Redefinir configurações de leitura"
+
+#: bible/reading/reading_preferences.py:172
+msgid "Unable to open the font chooser."
+msgstr "Não foi possível abrir o seletor de fontes."
+
+#: bible/reading/reading_preferences.py:281
+#, python-brace-format
+msgid "Unavailable font: {family}. A fallback is used."
+msgstr "Fonte indisponível: {family}. Uma fonte alternativa está sendo usada."
+
+#: bible/reading/reading_sync.py:273
+msgid "Introduction has no verified verse alignment."
+msgstr "A introdução não tem alinhamento verificado por versículo."
+
+#: bible/reading/reading_tab.py:217
+msgid "Add a passage note"
+msgstr "Adicionar uma nota à passagem"
+
+#: bible/reading/reading_tab.py:218 bible/study/passage_study.py:88
+#: bible/study/passage_study.py:91 bible/study/word_study.py:251
+msgid "Original text"
+msgstr "Texto original"
+
+#: bible/reading/reading_tab.py:219
+msgid "Copy verses without numbers"
+msgstr "Copiar versículos sem números"
+
+#: bible/reading/reading_tab.py:220
+msgid "Copy verses with reference"
+msgstr "Copiar versículos com referência"
+
+#: bible/reading/reading_tab.py:221
+msgid "Copy reference"
+msgstr "Copiar referência"
+
+#: bible/reading/reading_tab.py:277 bible/reference_preview.py:199
+#: bible/ui.py:149 bible/ui.py:408
+msgid "New tab"
+msgstr "Nova aba"
+
+#: bible/reading/reading_tab.py:284
+msgid "Translation not installed"
+msgstr "Tradução não instalada"
+
+#: bible/reading/reading_tab.py:314
+msgid "Choose or download a Bible. Downloaded texts are available offline."
+msgstr "Escolha ou baixe uma Bíblia. Os textos baixados estão disponíveis offline."
+
+#: bible/reading/reading_tab.py:321
+msgid "This translation is no longer installed. Download it again or choose another translation."
+msgstr "Esta tradução não está mais instalada. Baixe-a novamente ou escolha outra."
+
+#: bible/reading/reading_tab.py:334
+msgid "This passage is unavailable. Opened the first available passage."
+msgstr "Esta passagem está indisponível. A primeira passagem disponível foi aberta."
+
+#: bible/reading/reading_tab.py:379
+msgid "Ready"
+msgstr "Pronto"
+
+#: bible/reading/reading_tab.py:611
+msgid "Comparison translation unavailable."
+msgstr "A tradução usada na comparação está indisponível."
+
+#: bible/reading/reading_tab.py:619 bible/study/study_panel.py:488
+msgid "Open a Bible passage to read its commentary."
+msgstr "Abra uma passagem da Bíblia para ler o comentário."
+
+#: bible/reading/reading_tab.py:648
+msgid "This chapter is not available in this translation."
+msgstr "Este capítulo não está disponível nesta tradução."
+
+#: bible/reading/reading_tab.py:729
+msgid "Automatic following unavailable. Reading independently."
+msgstr "O acompanhamento automático está indisponível. Os painéis rolam separadamente."
+
+#: bible/reading/reading_tab.py:955
+msgid "History resource unavailable. The passage has been kept."
+msgstr "O recurso do histórico está indisponível. A passagem foi mantida."
+
+#: bible/reference_preview.py:24
+msgid "Source heading"
+msgstr "Título da fonte"
+
+#: bible/reference_preview.py:149
+msgid "Passage preview"
+msgstr "Prévia da passagem"
+
+#: bible/reference_preview.py:152 bible/study/passage_study.py:48
+#: bible/study/passage_study.py:49 bible/study/word_study.py:31
+#: bible/study/word_study.py:32
+msgid "Close"
+msgstr "Fechar"
+
+#: bible/reference_preview.py:161
+msgid "No active Bible translation"
+msgstr "Nenhuma tradução bíblica ativa"
+
+#: bible/reference_preview.py:164 bible/reference_preview.py:256
+msgid "Translation unavailable."
+msgstr "Tradução indisponível."
+
+#: bible/reference_preview.py:185
+msgid "Local passage text"
+msgstr "Texto local da passagem"
+
+#: bible/reference_preview.py:198
+msgid "Open in current tab"
+msgstr "Abrir na aba atual"
+
+#: bible/reference_preview.py:199
+msgid "Open in new tab"
+msgstr "Abrir em nova aba"
+
+#: bible/reference_preview.py:227
+msgid "Beginning of passage; open it to read more."
+msgstr "Início da passagem. Abra-a para continuar lendo."
+
+#: bible/reference_preview.py:239
+msgid "Open an installed Bible translation to preview this reference."
+msgstr "Abra uma tradução bíblica instalada para visualizar esta referência."
+
+#: bible/reference_preview.py:241 bible/study/place_cards.py:182
+#: bible/study/place_cards.py:527 bible/study/study_panel.py:548
+#: bible/study/study_references.py:421 bible/study/study_references.py:502
+#: bible/study/study_search.py:763 bible/study/word_study.py:494
+msgid "No verified alignment for this passage."
+msgstr "Não há alinhamento verificado para esta passagem."
+
+#: bible/reference_preview.py:243 bible/study/place_cards.py:529
+#: bible/study/study_references.py:504 bible/study/study_search.py:765
+#: bible/study/word_study.py:488 bible/study/word_study.py:836
+msgid "This passage is unavailable in the selected translation."
+msgstr "Esta passagem não está disponível na tradução selecionada."
+
+#: bible/resource_details.py:113
+msgid "Copyright"
+msgstr "Direitos autorais"
+
+#: bible/resource_details.py:114
+msgid "Rights holder"
+msgstr "Titular dos direitos"
+
+#: bible/resource_details.py:115
+msgid "Conditions"
+msgstr "Condições"
+
+#: bible/resource_details.py:116
+msgid "Contact"
+msgstr "Contato"
+
+#: bible/resource_details.py:117
+msgid "Contact name"
+msgstr "Nome do contato"
+
+#: bible/resource_details.py:118
+msgid "Contact address"
+msgstr "Endereço de contato"
+
+#: bible/resource_details.py:119
+msgid "Copyright date"
+msgstr "Data dos direitos autorais"
+
+#: bible/resource_details.py:120
+msgid "Copyright notice"
+msgstr "Aviso de direitos autorais"
+
+#: bible/resource_details.py:121
+msgid "Distribution conditions"
+msgstr "Condições de distribuição"
+
+#: bible/resource_details.py:142 bible/resource_details.py:179
+msgid "Original source notice"
+msgstr "Aviso original da fonte"
+
+#: bible/resource_details.py:197
+msgid "Access key required. Encrypted resources are not supported."
+msgstr "É necessária uma chave de acesso. Recursos criptografados não são compatíveis."
+
+#: bible/resource_details.py:199
+msgid "Unsupported format."
+msgstr "Formato não compatível."
+
+#: bible/resource_details.py:201
+msgid "Distributed by the source. Download is checked before installation."
+msgstr "Distribuído pela fonte. O download é verificado antes da instalação."
+
+#: bible/resource_details.py:207
+msgid "Numbering supplied by this edition"
+msgstr "Numeração fornecida por esta edição"
+
+#: bible/resource_details.py:209
+msgid "Automatic verse alignment with other editions is unavailable. Independent parallel reading remains available."
+msgstr "O alinhamento automático de versículos com outras edições está indisponível. A leitura paralela independente continua disponível."
+
+#: bible/resource_details.py:220
+msgid "Source edition"
+msgstr "Edição de origem"
+
+#: bible/resource_details.py:222
+msgid "Source edition metadata could not be verified."
+msgstr "Não foi possível verificar os metadados da edição de origem."
+
+#: bible/resource_details.py:247
+msgid "Study resources"
+msgstr "Recursos de estudo"
+
+#: bible/resource_details.py:255
+#, python-brace-format
+msgid "Author: {author}"
+msgstr "Autoria: {author}"
+
+#: bible/resource_details.py:262
+msgid "Version notes (source)"
+msgstr "Notas da versão (fonte)"
+
+#: bible/resource_details.py:267
+#, python-brace-format
+msgid "Verse numbering: {numbering}"
+msgstr "Numeração dos versículos: {numbering}"
+
+#: bible/resource_details.py:271
+msgid "Conditions and attribution:"
+msgstr "Condições e atribuição:"
+
+#: bible/resource_details.py:277
+msgid "No additional conditions supplied by the source."
+msgstr "A fonte não forneceu condições adicionais."
+
+#: bible/resource_details.py:281
+msgid "Check the source conditions before downloading. Availability does not grant redistribution rights."
+msgstr "Consulte as condições da fonte antes de baixar. A disponibilidade não concede direitos de redistribuição."
+
+#: bible/search_terms.py:63
+msgid "Close the quoted phrase before searching."
+msgstr "Feche as aspas da expressão antes de pesquisar."
+
+#: bible/search_terms.py:68
+msgid "Enter a word or phrase."
+msgstr "Digite uma palavra ou expressão."
+
+#: bible/shared_ui.py:23
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: bible/source_credit.py:38 bible/study/study_search.py:210
+msgid "Source and license"
+msgstr "Fonte e licença"
+
+#: bible/source_note_marker.py:39
+msgid "Translation notes"
+msgstr "Notas da tradução"
+
+#: bible/study/passage_study.py:18
+msgid "Study passage"
+msgstr "Estudar a passagem"
+
+#: bible/study/passage_study.py:91
+msgid "Choose a Bible passage to study."
+msgstr "Escolha uma passagem da Bíblia para estudar."
+
+#: bible/study/passage_study.py:96
+msgid "Map"
+msgstr "Mapa"
+
+#: bible/study/place_cards.py:17
+msgid "Known identification"
+msgstr "Identificação conhecida"
+
+#: bible/study/place_cards.py:18
+msgid "Probable identification"
+msgstr "Identificação provável"
+
+#: bible/study/place_cards.py:19
+msgid "Disputed identification"
+msgstr "Identificação contestada"
+
+#: bible/study/place_cards.py:57 bible/study/place_cards.py:144
+msgid "Places in this passage"
+msgstr "Lugares nesta passagem"
+
+#: bible/study/place_cards.py:72 bible/study/place_cards.py:155
+#: bible/study/place_cards.py:315
+#, python-brace-format
+msgid "Studied passage: {passage}"
+msgstr "Passagem em estudo: {passage}"
+
+#: bible/study/place_cards.py:87
+msgid "Download place data"
+msgstr "Baixar dados de lugares"
+
+#: bible/study/place_cards.py:173
+msgid "Open a Bible passage to see its places."
+msgstr "Abra uma passagem bíblica para ver seus lugares."
+
+#: bible/study/place_cards.py:176
+msgid "Download place data once to use it offline."
+msgstr "Baixe os dados de lugares uma vez para usá-los offline."
+
+#: bible/study/place_cards.py:186
+msgid "Loading places…"
+msgstr "Carregando lugares…"
+
+#: bible/study/place_cards.py:198
+msgid "Place data is unavailable. Download it again from Library."
+msgstr "Os dados de lugares estão indisponíveis. Baixe-os de novo pela Biblioteca."
+
+#: bible/study/place_cards.py:203
+#, python-brace-format
+msgid "{count} recorded place."
+msgid_plural "{count} recorded places."
+msgstr[0] "{count} local registrado."
+msgstr[1] "{count} locais registrados."
+
+#: bible/study/place_cards.py:207
+msgid "No places recorded for this passage."
+msgstr "Nenhum lugar registrado para esta passagem."
+
+#: bible/study/place_cards.py:240 bible/study/study_references.py:515
+#, python-brace-format
+msgid "Related to {count} selected verse."
+msgid_plural "Related to {count} selected verses."
+msgstr[0] "Relacionado a {count} versículo selecionado."
+msgstr[1] "Relacionado a {count} versículos selecionados."
+
+#: bible/study/place_cards.py:290
+msgid "Several proposed locations"
+msgstr "Vários locais propostos"
+
+#: bible/study/place_cards.py:292
+msgid "Unknown location"
+msgstr "Local desconhecido"
+
+#: bible/study/place_cards.py:328
+msgid "Names recorded by the source"
+msgstr "Nomes registrados pela fonte"
+
+#: bible/study/place_cards.py:353
+msgid "Map unavailable; place information and references remain available."
+msgstr "Mapa indisponível. As informações do lugar e as referências continuam disponíveis."
+
+#: bible/study/place_cards.py:359
+msgid "No identified location; no map pin is shown."
+msgstr "Sem local identificado. Nenhum marcador será exibido no mapa."
+
+#: bible/study/place_cards.py:372
+#, python-brace-format
+msgid "{count} source proposals for this site"
+msgstr "Propostas da fonte para este local: {count}"
+
+#: bible/study/place_cards.py:388
+msgid "Other proposed locations have not been identified on the map."
+msgstr "Outros locais propostos não foram identificados no mapa."
+
+#: bible/study/place_cards.py:404
+msgid "Coordinate source"
+msgstr "Fonte das coordenadas"
+
+#: bible/study/place_cards.py:410
+msgid "Sources and evidence"
+msgstr "Fontes e evidências"
+
+#: bible/study/place_cards.py:416
+msgid "Related Bible references"
+msgstr "Referências bíblicas relacionadas"
+
+#: bible/study/place_cards.py:486
+msgid "Approximate location"
+msgstr "Localização aproximada"
+
+#: bible/study/place_cards.py:488
+msgid "Within the proposed modern settlement"
+msgstr "Dentro do povoado moderno proposto"
+
+#: bible/study/place_cards.py:490
+msgid "Near this location"
+msgstr "Próximo a este local"
+
+#: bible/study/place_cards.py:491
+msgid "Along this geographical feature"
+msgstr "Ao longo deste acidente geográfico"
+
+#: bible/study/place_cards.py:492
+msgid "On this geographical feature"
+msgstr "Neste acidente geográfico"
+
+#: bible/study/place_cards.py:493
+msgid "Within this area"
+msgstr "Dentro desta região"
+
+#: bible/study/place_cards.py:494
+msgid "Around this location"
+msgstr "Nos arredores deste local"
+
+#: bible/study/place_map.py:61 bible/study/place_map.py:82
+msgid "Loading map…"
+msgstr "Carregando mapa…"
+
+#: bible/study/place_map.py:91
+msgid "Modern map with proposed historical locations"
+msgstr "Mapa atual com localizações históricas propostas"
+
+#: bible/study/place_map.py:129
+msgid "Proposed modern locations"
+msgstr "Localizações modernas propostas"
+
+#: bible/study/place_map.py:142
+msgid "Map unavailable offline or because of a connection error."
+msgstr "Mapa indisponível offline ou devido a um erro de conexão."
+
+#: bible/study/search_popover.py:26
+msgid "Themes"
+msgstr "Temas"
+
+#: bible/study/study_panel.py:53
+msgid "Passage study"
+msgstr "Estudo da passagem"
+
+#: bible/study/study_panel.py:60 bible/study/study_panel.py:61
+msgid "Hide study"
+msgstr "Ocultar painel de estudo"
+
+#: bible/study/study_panel.py:79 bible/study/study_panel.py:414
+msgid "Choose a commentary"
+msgstr "Escolher um comentário"
+
+#: bible/study/study_panel.py:82 bible/study/study_panel.py:983
+msgid "Read in immersive mode"
+msgstr "Ler no modo imersivo"
+
+#: bible/study/study_panel.py:110 bible/workspace_selector.py:19
+msgid "Notes"
+msgstr "Notas"
+
+#: bible/study/study_panel.py:111 bible/study/study_references.py:329
+msgid "References"
+msgstr "Referências"
+
+#: bible/study/study_panel.py:149 bible/study/study_panel.py:187
+msgid "Commentary text"
+msgstr "Texto do comentário"
+
+#: bible/study/study_panel.py:205
+msgid "Download a commentary"
+msgstr "Baixar um comentário"
+
+#: bible/study/study_panel.py:213
+msgid "No commentary available"
+msgstr "Nenhum comentário disponível"
+
+#: bible/study/study_panel.py:214
+msgid "This resource has no commentary in this chapter."
+msgstr "Este recurso não contém comentários para este capítulo."
+
+#: bible/study/study_panel.py:289 bible/study/study_panel.py:1130
+#: bible/study/study_resize.py:171
+msgid "Unable to save study preferences."
+msgstr "Não foi possível salvar as preferências de estudo."
+
+#: bible/study/study_panel.py:420
+#, python-brace-format
+msgid "{name} (Missing commentary)"
+msgstr "{name} (comentário indisponível)"
+
+#: bible/study/study_panel.py:422
+msgid "Download more…"
+msgstr "Baixar mais…"
+
+#: bible/study/study_panel.py:466
+msgid "Choose or download a commentary."
+msgstr "Escolha ou baixe um comentário."
+
+#: bible/study/study_panel.py:469
+msgid "This commentary is no longer installed. Choose another or download it again."
+msgstr "Este comentário não está mais instalado. Escolha outro ou baixe-o novamente."
+
+#: bible/study/study_panel.py:520
+msgid "Unable to read this commentary."
+msgstr "Não foi possível ler este comentário."
+
+#: bible/study/study_panel.py:573
+msgid "No commentary for this passage."
+msgstr "Não há comentário para esta passagem."
+
+#: bible/study/study_panel.py:584
+msgid "This passage includes introductory text, shown with the commentary."
+msgstr "Esta passagem inclui uma introdução, exibida junto com o comentário."
+
+#: bible/study/study_panel.py:587
+msgid "This passage includes introductory text without a separate commentary introduction. Showing the aligned verse."
+msgstr "Esta passagem inclui uma introdução sem uma entrada específica no comentário. O versículo correspondente é exibido."
+
+#: bible/study/study_panel.py:1050
+msgid "Commentary resumed. The Bible passage is unchanged."
+msgstr "O comentário foi retomado. A passagem bíblica não mudou."
+
+#: bible/study/study_references.py:58 bible/study/study_references.py:173
+msgid "Download reference data"
+msgstr "Baixar dados de referências cruzadas"
+
+#: bible/study/study_references.py:63
+msgid "Back to first references"
+msgstr "Voltar às primeiras referências"
+
+#: bible/study/study_references.py:108
+msgid "Loading references…"
+msgstr "Carregando referências…"
+
+#: bible/study/study_references.py:118 bible/study/study_references.py:161
+msgid "View all"
+msgstr "Ver tudo"
+
+#: bible/study/study_references.py:136
+msgid "No cross-references"
+msgstr "Sem referências cruzadas"
+
+#: bible/study/study_references.py:137
+msgid "No biblical cross-references are available for this passage."
+msgstr "Não há referências cruzadas bíblicas para esta passagem."
+
+#: bible/study/study_references.py:158 bible/study/study_references.py:204
+msgid "Cross-references"
+msgstr "Referências cruzadas"
+
+#: bible/study/study_references.py:176 bible/study/study_references.py:330
+msgid "Open a Bible passage to see its references."
+msgstr "Abra uma passagem bíblica para ver suas referências."
+
+#: bible/study/study_references.py:224
+msgid "Updating references…"
+msgstr "Atualizando referências…"
+
+#: bible/study/study_references.py:230
+msgid "Updating references. Previous results are temporarily unavailable."
+msgstr "Atualizando referências. Os resultados anteriores estão temporariamente indisponíveis."
+
+#: bible/study/study_references.py:412
+msgid "Download OpenBible reference data once to use it offline."
+msgstr "Baixe os dados de referências do OpenBible uma vez para usá-los offline."
+
+#: bible/study/study_references.py:450
+msgid "Reference data is unavailable. Download it again from Library."
+msgstr "Os dados de referências estão indisponíveis. Baixe-os novamente pela Biblioteca."
+
+#: bible/study/study_references.py:456
+msgid "No cross-references for this passage."
+msgstr "Não há referências cruzadas para esta passagem."
+
+#: bible/study/study_resize.py:24
+msgid "Resize study panel: drag or use Left/Right arrow keys"
+msgstr "Ajustar o tamanho do painel de estudo: arraste ou use as setas esquerda e direita"
+
+#: bible/study/study_resize.py:25
+msgid "Resize study panel"
+msgstr "Ajustar o tamanho do painel de estudo"
+
+#: bible/study/study_search.py:51
+msgid "A word or phrase…"
+msgstr "Uma palavra ou expressão…"
+
+#: bible/study/study_search.py:51
+msgid "Search for a theme…"
+msgstr "Pesquisar um tema…"
+
+#: bible/study/study_search.py:76
+msgid "Search translation"
+msgstr "Tradução para pesquisa"
+
+#: bible/study/study_search.py:84
+msgid "Search scope"
+msgstr "Escopo da pesquisa"
+
+#: bible/study/study_search.py:96 bible/study/study_search.py:191
+msgid "Searching…"
+msgstr "Pesquisando…"
+
+#: bible/study/study_search.py:108 bible/study/study_search.py:110
+msgid "Search syntax"
+msgstr "Sintaxe da pesquisa"
+
+#: bible/study/study_search.py:122
+msgid "Download topic data"
+msgstr "Baixar dados de temas"
+
+#: bible/study/study_search.py:144 bible/study/study_search.py:148
+msgid "All themes"
+msgstr "Todos os temas"
+
+#: bible/study/study_search.py:195 bible/study/word_study.py:842
+msgid "More results"
+msgstr "Mais resultados"
+
+#: bible/study/study_search.py:230
+msgid "Community suggestions; explore the context."
+msgstr "Sugestões da comunidade. Explore o contexto."
+
+#: bible/study/study_search.py:259
+msgid "Enter a phrase and press Enter."
+msgstr "Digite uma expressão e pressione Enter."
+
+#: bible/study/study_search.py:351
+#, python-brace-format
+msgid "{count} reviewed themes"
+msgstr "Temas revisados: {count}"
+
+#: bible/study/study_search.py:354
+msgid "All words first, then strong close matches. Quoted phrases stay exact. Supported Latin accents are ignored."
+msgstr "Primeiro aparecem as correspondências com todas as palavras, depois as mais próximas. Expressões entre aspas são pesquisadas exatamente. Acentos latinos compatíveis são ignorados."
+
+#: bible/study/study_search.py:426
+msgid "Whole Bible"
+msgstr "Toda a Bíblia"
+
+#: bible/study/study_search.py:429
+msgid "Current Book"
+msgstr "Livro atual"
+
+#: bible/study/study_search.py:490 bible/study/study_search.py:633
+msgid "Download topic data once to explore it offline."
+msgstr "Baixe os dados de temas uma vez para explorá-los offline."
+
+#: bible/study/study_search.py:494
+msgid "No topic in the supported vocabulary. Try a shorter word."
+msgstr "O vocabulário disponível não contém esse tema. Tente uma palavra mais curta."
+
+#: bible/study/study_search.py:545
+msgid "Choose an installed translation."
+msgstr "Escolha uma tradução instalada."
+
+#: bible/study/study_search.py:603
+#, python-brace-format
+msgid "{count} passage"
+msgid_plural "{count} passages"
+msgstr[0] "{count} passagem"
+msgstr[1] "{count} passagens"
+
+#: bible/study/study_search.py:605
+#, python-brace-format
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} resultado"
+msgstr[1] "{count} resultados"
+
+#: bible/study/study_search.py:614
+msgid "No matching passages."
+msgstr "Nenhuma passagem encontrada."
+
+#: bible/study/study_search.py:619
+msgid "Search unavailable. Check the installed resource and try again."
+msgstr "Pesquisa indisponível. Verifique o recurso instalado e tente novamente."
+
+#: bible/study/study_search.py:659
+msgid "Enter a phrase of 1–200 characters."
+msgstr "Digite uma expressão de 1 a 200 caracteres."
+
+#: bible/study/study_search.py:719
+msgid "Lemma occurrences in"
+msgstr "Ocorrências do lema em"
+
+#: bible/study/study_search.py:723 bible/study/word_study.py:611
+msgid "English lexical content"
+msgstr "Conteúdo lexical em inglês"
+
+#: bible/study/study_search.py:804
+msgid "Close match"
+msgstr "Correspondência aproximada"
+
+#: bible/study/word_study.py:35 bible/study/word_study.py:405
+msgid "Explore the verse's words"
+msgstr "Explorar as palavras do versículo"
+
+#: bible/study/word_study.py:39 bible/study/word_study.py:41
+msgid "About original words"
+msgstr "Sobre as palavras originais"
+
+#: bible/study/word_study.py:82
+msgid "Select a word to discover its meaning."
+msgstr "Selecione uma palavra para ver seu significado."
+
+#: bible/study/word_study.py:321
+msgid "Download study data once to use word lookup offline."
+msgstr "Baixe os dados de estudo uma vez para consultar palavras offline."
+
+#: bible/study/word_study.py:324
+#, python-brace-format
+msgid "Download study data ({size} MB)"
+msgstr "Baixar dados de estudo ({size} MB)"
+
+#: bible/study/word_study.py:349
+msgid "Loading study data…"
+msgstr "Carregando dados de estudo…"
+
+#: bible/study/word_study.py:367
+msgid "Original text unavailable. Ordinary reading is unchanged."
+msgstr "Texto original indisponível. A leitura normal continua disponível."
+
+#: bible/study/word_study.py:370
+msgid "Download study data"
+msgstr "Baixar dados de estudo"
+
+#: bible/study/word_study.py:388
+msgid "Choose a supplied lexical entry. Dictionary senses are not a claim about this passage."
+msgstr "Escolha uma entrada disponível no léxico. Os significados do dicionário não determinam a interpretação desta passagem."
+
+#: bible/study/word_study.py:397 bible/study/word_study.py:630
+msgid "No lexical entry supplied for these identifiers."
+msgstr "O léxico não fornece entradas para estes identificadores."
+
+#: bible/study/word_study.py:410
+msgid "Original words do not necessarily match translation words one for one."
+msgstr "As palavras do original podem não corresponder uma a uma às da tradução."
+
+#: bible/study/word_study.py:498
+msgid "Greek text"
+msgstr "Texto grego"
+
+#: bible/study/word_study.py:498
+msgid "Hebrew / Aramaic text"
+msgstr "Texto hebraico ou aramaico"
+
+#: bible/study/word_study.py:507
+#, python-brace-format
+msgid "Source reference: {reference}"
+msgstr "Referência da fonte: {reference}"
+
+#: bible/study/word_study.py:556
+msgid "No words supplied for this mapped source verse."
+msgstr "A fonte não fornece palavras para o versículo correspondente."
+
+#: bible/study/word_study.py:560
+msgid "More verses"
+msgstr "Mais versículos"
+
+#: bible/study/word_study.py:568
+msgid "Lexical entries for the selected translation word"
+msgstr "Entradas do léxico para a palavra selecionada na tradução"
+
+#: bible/study/word_study.py:581
+msgid "Strong lexical lookup. Exact STEP token or extended-sense alignment is not established."
+msgstr "Consulta por número de Strong. Não há correspondência exata verificada com um item ou acepção ampliada do STEP."
+
+#: bible/study/word_study.py:642
+msgid "Dictionary meanings describe possible senses, not all meanings intended in this passage."
+msgstr "O dicionário apresenta acepções possíveis. O contexto da passagem determina quais se aplicam."
+
+#: bible/study/word_study.py:649
+msgid "Understand a Greek word"
+msgstr "Entender uma palavra grega"
+
+#: bible/study/word_study.py:651
+msgid "Understand a Hebrew word"
+msgstr "Entender uma palavra hebraica"
+
+#: bible/study/word_study.py:653
+msgid "Understand an Aramaic word"
+msgstr "Entender uma palavra aramaica"
+
+#: bible/study/word_study.py:666
+msgid "Common meanings"
+msgstr "Significados comuns"
+
+#: bible/study/word_study.py:668
+msgid "No meaning supplied by the installed lexicon."
+msgstr "O léxico instalado não fornece um significado."
+
+#: bible/study/word_study.py:673
+msgid "Lexical content"
+msgstr "Conteúdo lexical"
+
+#: bible/study/word_study.py:679
+msgid "Noun"
+msgstr "Substantivo"
+
+#: bible/study/word_study.py:680
+msgid "Verb"
+msgstr "Verbo"
+
+#: bible/study/word_study.py:681
+msgid "Adjective"
+msgstr "Adjetivo"
+
+#: bible/study/word_study.py:682
+msgid "Adverb"
+msgstr "Advérbio"
+
+#: bible/study/word_study.py:683
+msgid "Article"
+msgstr "Artigo"
+
+#: bible/study/word_study.py:684
+msgid "Preposition"
+msgstr "Preposição"
+
+#: bible/study/word_study.py:685
+msgid "Conjunction"
+msgstr "Conjunção"
+
+#: bible/study/word_study.py:686
+msgid "Particle"
+msgstr "Partícula"
+
+#: bible/study/word_study.py:706 bible/study/word_study.py:818
+#, python-brace-format
+msgid "{tokens} source tokens · {verses} distinct verses"
+msgstr "Palavras da fonte: {tokens} · Versículos distintos: {verses}"
+
+#: bible/study/word_study.py:725
+msgid "See other occurrences"
+msgstr "Ver outras ocorrências"
+
+#: bible/study/word_study.py:735
+msgid "Occurrence data is unavailable."
+msgstr "Dados de ocorrências indisponíveis."
+
+#: bible/study/word_study.py:739
+msgid "Linguistic details"
+msgstr "Detalhes linguísticos"
+
+#: bible/study/word_study.py:741
+msgid "Dictionary headword"
+msgstr "Verbete do dicionário"
+
+#: bible/study/word_study.py:795
+msgid "Other occurrences"
+msgstr "Outras ocorrências"
+
+#: bible/study/word_study.py:799
+msgid "Lemma occurrences"
+msgstr "Ocorrências do lema"
+
+#: bible/study/word_study.py:804
+msgid "Counts refer to this source corpus; a word can have different meanings in context."
+msgstr "Os números se referem ao corpus de origem. Uma palavra pode ter significados diferentes conforme o contexto."
+
+#: bible/study_resources.py:89
+msgid "Bible cross-references"
+msgstr "Referências cruzadas da Bíblia"
+
+#: bible/study_resources.py:100
+msgid "Biblical places and offline map"
+msgstr "Lugares bíblicos e mapa offline"
+
+#: bible/study_resources.py:126
+msgid "Curated French/English topics"
+msgstr "Temas revisados em francês e inglês"
+
+#: bible/study_resources.py:140 bible/study_resources.py:194
+#, python-brace-format
+msgid "Reviewed topic names: {revision}"
+msgstr "Nomes de temas revisados: {revision}"
+
+#: bible/study_resources.py:147
+msgid "Greek and Hebrew word study"
+msgstr "Estudo de palavras gregas e hebraicas"
+
+#: bible/study_resources.py:157
+#, python-brace-format
+msgid "Download: {size} MB. Local index: about 275 MB; additional temporary update space is required."
+msgstr "Download: {size} MB. Índice local: cerca de 275 MB. A atualização precisa de espaço temporário adicional."
+
+#: bible/ui.py:158 packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Study"
+msgstr "Estudo"
+
+#: bible/ui.py:169
+msgid "Immersive mode"
+msgstr "Modo imersivo"
+
+#: bible/ui.py:196
+msgid "Download another Bible to compare translations."
+msgstr "Baixe outra Bíblia para comparar traduções."
+
+#: bible/ui.py:203
+msgid "Stop comparison"
+msgstr "Encerrar comparação"
+
+#: bible/ui.py:256
+msgid "Reading tools"
+msgstr "Ferramentas de leitura"
+
+#: bible/ui.py:579
+msgid "Unable to restore the session. The original file has been preserved."
+msgstr "Não foi possível restaurar a sessão. O arquivo original foi preservado."
+
+#: bible/ui.py:581
+msgid "Session saving is disabled to preserve the original file."
+msgstr "O salvamento da sessão foi desativado para preservar o arquivo original."
+
+#: bible/ui.py:609
+msgid "Some installed Bibles could not be read. They are preserved. Retry from Library."
+msgstr "Algumas Bíblias instaladas não puderam ser lidas e foram preservadas. Tente novamente pela Biblioteca."
+
+#: bible/ui.py:617
+msgid "Unable to load application preferences. Original file preserved."
+msgstr "Não foi possível carregar as preferências do aplicativo. O arquivo original foi preservado."
+
+#: bible/ui.py:998
+msgid "Download a Bible"
+msgstr "Baixar uma Bíblia"
+
+#: bible/ui.py:1279 bible/ui.py:1285
+msgid "Compare translations"
+msgstr "Comparar traduções"
+
+#: bible/ui.py:1285
+msgid "Exit parallel view"
+msgstr "Sair da visualização paralela"
+
+#: bible/ui.py:1735
+msgid "Open a Bible passage before creating a note."
+msgstr "Abra uma passagem bíblica antes de criar uma nota."
+
+#: bible/ui.py:1795
+msgid "Save or close the current note before opening another."
+msgstr "Salve ou feche a nota atual antes de abrir outra."
+
+#: bible/ui.py:1823
+msgid "No compatible translation installed. The note remains available."
+msgstr "Nenhuma tradução compatível instalada. A nota continua disponível."
+
+#: bible/ui.py:1868
+msgid "Unable to save the session."
+msgstr "Não foi possível salvar a sessão."
+
+#: bible/workspace_selector.py:27
+msgid "Application space"
+msgstr "Área do aplicativo"
+
+#: bible/youversion_install.py:344
+msgid "Translation conversion or verification failed. No resource was installed."
+msgstr "A conversão ou verificação da tradução falhou. Nenhum recurso foi instalado."
+
+#: bible/youversion_install.py:396
+msgid "Confirm the source conditions before downloading."
+msgstr "Confirme as condições da fonte antes de baixar."
+
+#: bible/youversion_install.py:407
+msgid "Source conditions or edition changed. Refresh the catalogue and review them again."
+msgstr "As condições da fonte ou a edição mudaram. Atualize o catálogo e revise-as novamente."
+
+#: packaging/io.github.icfmp.Bible.desktop:4
+msgid "Read downloaded Bible translations"
+msgstr "Leia traduções da Bíblia baixadas"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:5
+msgid "Read and study downloaded Bible translations"
+msgstr "Leia e estude traduções da Bíblia baixadas"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:10
+msgid "Bible is a native desktop application for reading and studying Scripture. Choose translations and study resources from the Library, then read downloaded resources offline."
+msgstr "O Bible é um aplicativo nativo para ler e estudar as Escrituras no computador. Escolha traduções e recursos de estudo na Biblioteca e leia os materiais baixados offline."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:11
+msgid "Compare translations side by side, explore references and original words when the corresponding study data is installed, and keep personal passage notes, labels and highlights locally."
+msgstr "Compare traduções lado a lado, explore referências e palavras originais quando os dados de estudo correspondentes estiverem instalados e guarde notas, etiquetas e destaques no seu computador."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:12
+msgid "No complete Bible translation is bundled. Available editions and their download conditions depend on their providers. No Bible account is required for ordinary reading and local annotations."
+msgstr "Nenhuma tradução completa da Bíblia acompanha o aplicativo. As edições disponíveis e as condições de download dependem dos fornecedores. Não é preciso ter uma conta no Bible para ler ou fazer anotações locais."
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:17
+msgid "Scripture"
+msgstr "Escrituras"
+
+#: packaging/io.github.icfmp.Bible.metainfo.xml:25
+msgid "Reading and parallel study in the native application"
+msgstr "Leitura e estudo em paralelo no aplicativo"
