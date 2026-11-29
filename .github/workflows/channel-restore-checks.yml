@@ -34,5 +34,6 @@ jobs:
         if: always()
         with:
           name: channel-restore-verification
+          retention-days: 30
           path: flatpak-channel-test.json
           if-no-files-found: warn

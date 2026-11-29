@@ -86,5 +86,6 @@ jobs:
         if: always()
         with:
           name: signed-alpha-performance-comparison
+          retention-days: 30
           path: reports/
           if-no-files-found: error

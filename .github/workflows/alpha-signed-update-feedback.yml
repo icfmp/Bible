@@ -57,7 +57,7 @@ jobs:
           PY
       - name: Obtain frozen previously validated optional topic data
         run: |
-          curl --fail --location --retry 3 --output "$RUNNER_TEMP/openbible-topics.sqlite3.gz" https://raw.githubusercontent.com/icfmp/Bible/1c82609a0947822908fdfab7d3b42f7b79146265/docs/evidence/alpha-performance/fixtures/openbible-topics.sqlite3.gz
+          cp docs/evidence/topic-followups-146-147/fixtures/openbible-topics.sqlite3.gz "$RUNNER_TEMP/openbible-topics.sqlite3.gz"
           echo "f8d8ebe33c339f3f910c930fef1af5713ee9a154bdbb363d7abf1844452a8c2e  $RUNNER_TEMP/openbible-topics.sqlite3.gz" | sha256sum --check
       - name: Prepare real resources and persistent annotations once
         id: prepare_profile
@@ -212,5 +212,6 @@ jobs:
         if: always()
         with:
           name: alpha-signed-update-performance
+          retention-days: 30
           path: reports/
           if-no-files-found: error

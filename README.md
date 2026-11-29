@@ -69,13 +69,7 @@ cd Bible
 Use the system Python so that the distribution's GTK and SWORD bindings are available. The interface follows the system language; use `LANGUAGE=fr /usr/bin/python3 -m bible` to select French when the app preference is set to System. See the
 [localization guide](docs/LOCALIZATION.md) to contribute translations.
 
-### Application layout
-
-`bible/ui.py` assembles the native application window. Feature packages own the
-reading and comparison views (`bible/reading/`), study tools (`bible/study/`),
-annotation editors and cards (`bible/annotations_ui/`), and Library catalogue and
-resource controls (`bible/catalogue/`). The SWORD adapter, reference logic,
-resource installation and personal data stores have separate modules in `bible/`.
+See the [architecture](docs/architecture/README.md) and [local Flatpak build guide](docs/BUILD.md).
 
 ### Python consistency
 
@@ -109,7 +103,7 @@ Bible is free and open source. If you find it useful and would like to help sust
 
 ## Contributing
 
-Bug reports, testing, translations and code contributions are welcome. Please use **English** for issues, pull requests, commit messages and contributor documentation. Read [AGENTS.md](AGENTS.md) before making changes and check the [open issues](https://github.com/icfmp/Bible/issues).
+Bug reports, testing, translations and code contributions are welcome. Please use **English** for issues, pull requests, commit messages and contributor documentation. Start with the [contributor documentation](docs/README.md) and [AGENTS.md](AGENTS.md), and check the [open issues](https://github.com/icfmp/Bible/issues).
 
 ## License
 

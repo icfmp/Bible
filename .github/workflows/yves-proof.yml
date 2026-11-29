@@ -107,6 +107,7 @@ jobs:
         if: always()
         with:
           name: yves-conversion-statistics
+          retention-days: 30
           path: reports/
           if-no-files-found: warn
 
@@ -201,6 +202,7 @@ jobs:
         if: always()
         with:
           name: source-rendering-runtime-probe
+          retention-days: 30
           path: |
             ${{ runner.temp }}/rendering-before/
             ${{ runner.temp }}/rendering-after/

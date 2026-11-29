@@ -109,3 +109,21 @@ reported symptom cannot be reproduced, describe exactly what the change proves
 and what still needs client validation. Repeating similar captures cannot turn
 an unreproduced symptom into a proven correction. Keep implementation, tested
 behavior, publication and client acceptance distinct.
+
+## Validation evidence
+
+Post a durable PR or issue summary with the exact source commit, relevant
+build or package, reproduction steps, results and remaining limits. For
+releases, retain those decisions and provenance in the issue, PR or release
+notes, with links to the signed channel and matching source archive.
+
+Upload routine logs, matrices and capture series as CI artifacts with an
+explicit 30-day retention. Link the run and name the artifact. A temporary
+artifact link alone cannot substantiate an important release decision.
+
+Keep only evidence needed for a reusable regression fixture, a maintained
+reference or an enduring decision. Record its purpose and, for a fixture,
+source, licence and integrity information. Reusable checks belong in
+[`tools/`](../tools/) or [`tests/`](../tests/). Store dated historical
+handoffs in the [archive](archive/README.md) and refer readers to current
+issues for status.
