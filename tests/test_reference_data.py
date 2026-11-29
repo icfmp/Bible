@@ -172,6 +172,42 @@ class ReferenceDataTests(unittest.TestCase):
 
 
 class ReferenceNumberingTests(unittest.TestCase):
+    def test_approximate_module_retains_verified_split_reference(self) -> None:
+        from tests.fixtures import module_fixture
+        from bible.reference_resolution import VersificationMismatch
+        from bible.reference_targets import Canon, destination, local_excerpt, source_references
+        from bible.sword_provider import Reader
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module_fixture(
+                root,
+                "Sample",
+                [
+                    ("Ps.34.1", "PSALM TEST"),
+                    ("3John.1.14", "FIRST PART TEST"),
+                    ("3John.1.15", "SECOND PART TEST"),
+                ],
+                versification="NRSV",
+            )
+            config = next((root / "mods.d").glob("*.conf"))
+            config.write_bytes(
+                config.read_bytes().replace(
+                    b"Versification=NRSV",
+                    b"# Closest standard versification\nVersification=NRSV",
+                )
+            )
+            reader = Reader(root, "Sample")
+            self.assertEqual(source_references(reader, "3John.1.14", "3John.1.14"), ["3John.1.14"])
+            self.assertEqual(
+                local_excerpt(reader, "3John.1.14").verses, (("3John.1.14", "FIRST PART TEST"),)
+            )
+            with self.assertRaises(VersificationMismatch):
+                destination("3John.1.14", Canon("DarbyFr"), require_entry=False)
+            for reference in ("3John.1.15", "Ps.34.1"):
+                with self.subTest(reference=reference), self.assertRaises(VersificationMismatch):
+                    source_references(reader, reference, reference)
+
     def test_complete_targets_do_not_use_excerpt_end_or_require_module_text(self) -> None:
         from bible.reference_targets import Canon, local_target_ranges
 

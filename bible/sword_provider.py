@@ -353,10 +353,23 @@ class Reader:
                 # positions; this is not an attested shifted source mapping.
                 from .reference_resolution import resolve, MAPPED_SYSTEMS
                 from .reference_targets import Canon
+                from .versification_mapping import table, to_base
 
+                base_parts = to_base(public, self.versification) or ()
+                qualified = any("!" in part for part in base_parts)
                 for system in MAPPED_SYSTEMS:
-                    mapped = resolve(public, self.versification, Canon(system), require_entry=False)
-                    if (mapped.start, mapped.end) != (public, public):
+                    # A native-only key space cannot compare a qualified part.
+                    # The resolver still checks the actual requested target.
+                    if qualified and table(system) is None:
+                        continue
+                    mapped = resolve(
+                        public,
+                        self.versification,
+                        Canon(system),
+                        require_entry=False,
+                        include_introductions=True,
+                    )
+                    if mapped.introductions or (mapped.start, mapped.end) != (public, public):
                         raise ValueError(
                             "Source declares approximate numbering; correspondence is not invariant here: "
                             + public
