@@ -2454,6 +2454,10 @@ msgid "Reference data is unavailable. Download it again from Library."
 msgstr "Dane odsyłaczy są niedostępne. Pobierz je ponownie z biblioteki."
 
 #: bible/study/study_references.py:456
+msgid "Some selected verses have no verified alignment."
+msgstr "Dla niektórych wybranych wersetów brak zweryfikowanego dopasowania."
+
+#: bible/study/study_references.py:456
 msgid "No cross-references for this passage."
 msgstr "Brak odsyłaczy do tego fragmentu."
 

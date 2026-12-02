@@ -2451,6 +2451,10 @@ msgid "Reference data is unavailable. Download it again from Library."
 msgstr "Die Verweisdaten sind nicht verfügbar. Lade sie in der Bibliothek erneut herunter."
 
 #: bible/study/study_references.py:456
+msgid "Some selected verses have no verified alignment."
+msgstr "Für einige ausgewählte Verse gibt es keine geprüfte Zuordnung."
+
+#: bible/study/study_references.py:456
 msgid "No cross-references for this passage."
 msgstr "Keine Querverweise für diese Bibelstelle."
 

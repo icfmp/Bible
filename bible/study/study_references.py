@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from gi.repository import Gtk, GLib, Gio, GObject, Pango
 from ..i18n import N_, number, tr, trn
 from ..reference_data import ReferenceData, SOURCE_URL, LICENSE_URL
-from ..reference_targets import source_references, local_excerpt, local_target_ranges
+from ..reference_targets import local_excerpt, local_target_ranges, project_source_references
 from ..reference_preview import passage_title
 from ..reference_resolution import VersificationMismatch
 from ..passage_card import passage_card
@@ -413,7 +413,7 @@ class StudyReferences(Gtk.Box):
             )
             return
         try:
-            origins = source_references(reader, start, end)
+            origins, incomplete = project_source_references(reader, start, end, allow_partial=True)
         except ValueError as error:
             self.rows = []
             self.display_context(context)
@@ -452,10 +452,13 @@ class StudyReferences(Gtk.Box):
                 )
                 self.status.set_tooltip_text(str(error))
                 return False
-            self.message(
-                tr("No cross-references for this passage.") if not self.rows else "",
-                empty=not self.rows,
-            )
+            if incomplete:
+                self.message(tr("Some selected verses have no verified alignment."))
+            else:
+                self.message(
+                    tr("No cross-references for this passage.") if not self.rows else "",
+                    empty=not self.rows,
+                )
             self.populate()
             self.metrics["commits"] += 1
             return False
