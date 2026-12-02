@@ -384,6 +384,33 @@ class StudyReferenceTests(unittest.TestCase):
         self.assertIsNone(w.reference_preview.popover)
         self.assertEqual([(r.start, r.score) for r in refs.rows], [("John.3.16", 19)])
 
+    def test_mixed_selection_keeps_only_verified_cross_references(self) -> None:
+        self.install()
+        refs = self.show()
+        tab = self.window.active_tab
+        buffer = tab.text.get_buffer()
+        can_align = tab.reader.can_align_reference
+        with patch.object(
+            tab.reader,
+            "can_align_reference",
+            side_effect=lambda ref: ref != "John.1.5" and can_align(ref),
+        ):
+            refs.invalidate()
+            self.assertFalse(refs.pending)
+            self.assertEqual(refs.rows, [])
+            self.assertTrue(refs.status.get_visible())
+            buffer.select_range(
+                buffer.get_iter_at_offset(tab._marker_ends["John.1.5"]),
+                buffer.get_iter_at_offset(tab._verse_ranges["John.1.6"][1]),
+            )
+            spin(lambda: not refs.pending and refs.context[2:] == ("John.1.5", "John.1.6"))
+            self.assertEqual([(r.start, r.source_count) for r in refs.rows], [("John.3.16", 1)])
+            self.assertTrue(refs.status.get_visible())
+            self.assertEqual(refs.pages.get_visible_child_name(), "results")
+            tab.navigate("Test", "John.1.6")
+            spin(lambda: not refs.pending and refs.context[2:] == ("John.1.6", "John.1.6"))
+            self.assertFalse(refs.status.get_visible())
+
     def test_missing_data_library_flow_and_offline_browse_do_not_change_bible_resources(
         self,
     ) -> None:

@@ -2448,6 +2448,10 @@ msgid "Reference data is unavailable. Download it again from Library."
 msgstr "참조 데이터를 이용할 수 없습니다. 라이브러리에서 다시 다운로드하세요."
 
 #: bible/study/study_references.py:456
+msgid "Some selected verses have no verified alignment."
+msgstr "선택한 구절 중 일부는 대응하는 구절을 확인하지 못했습니다."
+
+#: bible/study/study_references.py:456
 msgid "No cross-references for this passage."
 msgstr "이 구절에 대한 상호 참조가 없습니다."
 

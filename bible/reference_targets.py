@@ -52,22 +52,45 @@ def _dataset_system(reference: str, paired_system: str) -> str:
 
 def source_references(reader: ReferenceSpace, start: str, end: str) -> list[str]:
     """Project every selected verse into actual OpenBible source addresses."""
+    references, _ = project_source_references(reader, start, end)
+    return references
+
+
+def project_source_references(
+    reader: ReferenceSpace, start: str, end: str, *, allow_partial: bool = False
+) -> tuple[list[str], bool]:
+    """Project selected verses and report whether any could not be mapped.
+
+    Partial results require at least one verified verse. Each source verse
+    is accepted in full, including any split, before contributing results.
+    """
     source = reader.versification
     first, last = reader.key(start).getOSISRef(), reader.key(end).getOSISRef()
-    result = set()
+    result: set[str] = set()
+    first_error: ValueError | None = None
     for count, reference in enumerate(_span(first, last, source, reader), 1):
         if count > 1000:
             raise ValueError("Select at most 1000 verses")
-        if hasattr(reader, "can_align_reference") and not cast(
-            "_AlignmentSource", reader
-        ).can_align_reference(reference):
-            raise VersificationMismatch("Source numbering is not verified: " + reference)
-        system = _dataset_system(reference, source)
-        resolved = resolve(reference, source, Canon(system), require_entry=False)
-        result.update(_span(resolved.start, resolved.end, system))
-    for reference in result:
-        reference_key(reference)
-    return sorted(result, key=reference_key)
+        try:
+            if hasattr(reader, "can_align_reference") and not cast(
+                "_AlignmentSource", reader
+            ).can_align_reference(reference):
+                raise VersificationMismatch("Source numbering is not verified: " + reference)
+            system = _dataset_system(reference, source)
+            resolved = resolve(reference, source, Canon(system), require_entry=False)
+            mapped = list(_span(resolved.start, resolved.end, system))
+            for target in mapped:
+                reference_key(target)
+        except ValueError as error:
+            if not allow_partial:
+                raise
+            if first_error is None:
+                first_error = error
+            continue
+        result.update(mapped)
+    if not result and first_error is not None:
+        raise first_error
+    return sorted(result, key=reference_key), first_error is not None
 
 
 def destination(
