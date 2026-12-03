@@ -302,7 +302,7 @@ class ReaderContracts(unittest.TestCase):
         self.assertTrue(space.related_section.get_visible())
         self.assertEqual(space.related_count.get_text(), "1")
         card = space.related.get_first_child()
-        self.assertTrue(card.has_css_class("study-action-card"))
+        self.assertTrue(card.has_css_class("action-card"))
         self.assertTrue(hasattr(card, "actions"))
         mark = next(a for a in space.all_records if a.mark)
         space.change_highlight(mark, "blue")

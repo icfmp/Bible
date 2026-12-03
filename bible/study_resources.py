@@ -196,6 +196,19 @@ class StudyResources:
             )
         return replace(resource, about=about, revision=revision)
 
+    def verified_update_bytes(
+        self, installed: StudyResource, available: StudyResource
+    ) -> int | None:
+        """Sum changed components only when every advertised digest has a checked archive size."""
+        sizes = {record.sha256: record.size for record in self.catalogue.load().values()}
+        components = set(available.revision.split(":"))
+        if not components <= sizes.keys():
+            return None
+        return (
+            sum(sizes[digest] for digest in components.difference(installed.revision.split(":")))
+            or None
+        )
+
     def unknown(self) -> NoReturn:
         """Keep unknown study choices unavailable instead of synthesizing metadata."""
         raise ValueError("Unknown study resource")

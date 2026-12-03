@@ -449,6 +449,7 @@ class PlaceView(Adw.Bin):
         factory.connect("bind", bind)
         factory.connect("unbind", lambda _, item: item.set_child(None))
         self.references = Gtk.ListView(model=Gtk.NoSelection(model=model), factory=factory)
+        self.references.add_css_class("action-card-list")
         self.card_scroll.set_child(self.references)
         self.card_scroll.get_vadjustment().set_value(0)
 

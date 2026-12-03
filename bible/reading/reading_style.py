@@ -209,16 +209,17 @@ class ReadingStyle:
         study_accents = "".join(
             "."
             + self.scope
-            + "-window .study-action-card.annotation-card.highlight-"
+            + "-window .action-card.reference-card.highlight-"
             + color
             + " { border-left: 3px solid "
             + rgb
             + "; }"
             for color, (rgb, _) in COLORS.items()
         )
+        card_border = ".25" if self.manager.get_high_contrast() else ".14"
+        card_hover = ".55" if self.manager.get_high_contrast() else ".32"
         self.css = f"""
 {swatches}
-{study_accents}
 .workspace-selector > button {{ padding: 4px 14px; min-height: 28px; font-weight: 500; }}
 .workspace-selector.compact > button {{ padding-left: 8px; padding-right: 8px; min-width: 24px; }}
 .resource-updates {{ color: @warning_color; background-color: alpha(@warning_bg_color,.14); border: 1px solid alpha(@warning_color,.3); }}
@@ -226,26 +227,29 @@ class ReadingStyle:
 /* Native edge glow can synchronously JIT-compile a radial-gradient program
    on software OpenGL during wheel reversal. Keep native scrolling without it. */
 scrolledwindow.reading-scroll > overshoot {{ background: none; box-shadow: none; }}
-button.reference-card {{ padding: 10px; margin-top: 4px; margin-bottom: 4px; }}
-button.reference-card:hover {{ background-image: image(alpha(currentColor,.05)); }}
-.{self.scope}-window .action-card {{ background-color: {bg}; color: {fg}; border: 1px solid alpha(currentColor,.14); border-radius: 10px; box-shadow: none; padding: 12px; }}
-.{self.scope}-window .action-card:hover {{ background-color: mix({bg},{fg},.06); }}
-.{self.scope}-window .action-card:focus-visible, .{self.scope}-window .action-card:focus-within {{ outline: 2px solid @accent_color; outline-offset: -2px; }}
+button.reference-card {{ margin-top: 4px; margin-bottom: 4px; }}
+.{self.scope}-window .reference-card {{ padding: 12px; }}
+/* A card and its native row have one surface. Hover, activation and
+   persistent selection change the border without replacing its fill. */
+.{self.scope}-window .action-card {{ background-color: {bg}; background-image: none; color: {fg}; border: 1px solid alpha(currentColor,{card_border}); border-radius: 10px; box-shadow: none; }}
+.{self.scope}-window .action-card:hover {{ border-color: alpha(currentColor,{card_hover}); }}
+.{self.scope}-window .action-card-list > row {{ padding: 0; margin: 0; }}
+.{self.scope}-window .action-card-list > row,
+.{self.scope}-window .action-card-list > flowboxchild {{ background: none; box-shadow: none; }}
+.{self.scope}-window .action-card-list > row:focus-visible,
+.{self.scope}-window .action-card-list > flowboxchild:focus-visible {{ outline: none; }}
+.{self.scope}-window .action-card-list > row:selected .action-card {{ border-color: alpha(currentColor,.48); }}
+.{self.scope}-window .action-card-list > row:selected .action-card:hover {{ border-color: alpha(currentColor,.68); }}
+.{self.scope}-window .action-card:active,
+.{self.scope}-window .action-card-list > row:selected .action-card:active {{ border-color: @accent_color; }}
+{study_accents}
+.{self.scope}-window .action-card:focus-visible,
+.{self.scope}-window .action-card:focus-within,
+.{self.scope}-window .action-card-list > row:focus-visible .action-card,
+.{self.scope}-window .action-card-list > flowboxchild:focus-visible .action-card {{ outline: 2px solid @accent_color; outline-offset: -2px; }}
 .{self.scope}-window .action-card .card-primary {{ padding: 0; min-height: 0; background: transparent; box-shadow: none; }}
-/* Study cards have one neutral surface; row wrappers and child buttons do
-   not paint another hover layer or consume an extra horizontal inset. */
-.study-card-list > row {{ padding: 0; margin: 0; background: none; box-shadow: none; }}
-.study-card-list > row:hover, .study-card-list > row:selected {{ background: none; }}
-.study-card-list > row:focus-visible {{ outline: none; }}
-.annotation-list > row:focus-visible .study-action-card {{ outline: 2px solid @accent_color; outline-offset: -2px; }}
-.{self.scope}-window .study-action-card:hover {{ background-color: {bg}; background-image: none; border-color: alpha(currentColor,.32); }}
-.{self.scope}-window .annotation-list > row:selected .study-action-card {{ background-color: {bg}; background-image: none; border-color: alpha(currentColor,.45); }}
-.{self.scope}-window .study-action-card:focus-within,
-.study-card-list > row:focus-within > .study-action-card {{ outline: 2px solid @accent_color; outline-offset: -2px; }}
-.{self.scope}-window button.study-action-card:active {{ background-color: {bg}; background-image: none; border-color: @accent_color; }}
-.{self.scope}-window .study-action-card .card-primary:hover,
-.{self.scope}-window .study-action-card .card-primary:active {{ background: transparent; box-shadow: none; }}
-.{self.scope}-window .study-action-card .card-primary:focus-visible {{ outline: none; }}
+.{self.scope}-window .action-card .card-primary:active {{ color: @accent_color; }}
+.{self.scope}-window .action-card .card-primary:focus-visible {{ outline: none; }}
 .{self.scope}-window .note-scripture-context {{ background-color: mix({bg},{fg},.035); border-radius: 8px; padding: 12px; }}
 .{self.scope}-surface {{ background-color: {bg}; color: {fg}; }}
 textview.{self.scope} button.inline-marker {{ color: {marker_color}; min-width: 18px; min-height: 18px; padding: 0 1px; margin: 0 1px; border-radius: 4px; }}

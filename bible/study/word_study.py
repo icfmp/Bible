@@ -518,7 +518,10 @@ class WordStudy(Gtk.Box):
                     )
                     if corpus == "tahot-main":
                         flow.set_direction(Gtk.TextDirection.RTL)
+                    flow.add_css_class("action-card-list")
                     self.content.append(flow)
+                    from ..passage_card import style_action_card
+
                     for token in tokens:
                         found = True
                         tile = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -542,7 +545,7 @@ class WordStudy(Gtk.Box):
                                 + (" — " + token["gloss"] if token.get("gloss") else "")
                             ],
                         )
-                        button.set_cursor_from_name("pointer")
+                        style_action_card(button)
                         button._source_token = token
                         button._source_corpus = corpus
                         button.connect(

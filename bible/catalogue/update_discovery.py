@@ -3,11 +3,39 @@
 from __future__ import annotations
 
 import time
+from typing import TYPE_CHECKING
 from gi.repository import Adw, Gtk, GLib
 from .catalogue_session import CatalogueSession
 from .module_management import checked_modules, SUPPORTED
 from ..providers import BY_ID
-from ..i18n import tr
+from ..i18n import number, tr, trn
+
+if TYPE_CHECKING:
+    from ..library import Resource
+    from ..study_resources import StudyResource
+
+
+def update_summary(
+    old: Resource | StudyResource | None,
+    resource: Resource | StudyResource,
+    verified_bytes: int | None = None,
+) -> str:
+    """Use public release versions only; component revisions and raw history stay in metadata."""
+    from ..module_updates import version_key
+    from ..resource_details import download_size
+
+    before = getattr(old, "version", "")
+    after = getattr(resource, "version", "")
+    old_version, new_version = version_key(before), version_key(after)
+    parts = [resource.source]
+    if old_version is not None and new_version is not None and old_version != new_version:
+        parts.append(f"{before} → {after}")
+    else:
+        parts.append(tr("Update available"))
+    size = verified_bytes or getattr(resource, "verified_download_bytes", None)
+    if size is not None:
+        parts.append(download_size(size))
+    return " · ".join(parts)
 
 
 def discovery(owner):
@@ -100,12 +128,22 @@ class ResourceUpdates:
                     else "current"
                 )
                 reports[identifier] = dict(
-                    state=state, available=new, installed=old, error=errors.get("Study tools", "")
+                    state=state,
+                    available=new,
+                    installed=old,
+                    error=errors.get("Study tools", ""),
                 )
             except (OSError, ValueError, KeyError) as error:
                 reports[identifier] = dict(
                     state="local-unverified", available=None, error=str(error)
                 )
+                continue
+            if state == "available":
+                # Optional display information must never downgrade an offer.
+                try:
+                    reports[identifier]["download_bytes"] = study.verified_update_bytes(old, new)
+                except (OSError, ValueError):
+                    pass
 
     def accept(self, reports, inventory=None) -> bool:
         """Accept worker reports on GTK's thread only for the matching current inventory."""
@@ -270,12 +308,13 @@ class ResourceUpdates:
 
     def show(self, owner):
         """Present current update details on GTK's thread; confirmation reuses Library's queue."""
+        eligible = self.eligible()
         window = Adw.Window(
             transient_for=owner,
             modal=True,
             title=tr("Resource updates"),
             default_width=480,
-            default_height=min(560, 170 + 90 * len(self.eligible())),
+            default_height=min(560, 106 + 62 * len(eligible)),
         )
         from ..application_surfaces import secondary_dialog
 
@@ -293,52 +332,40 @@ class ResourceUpdates:
         )
         scroll.set_child(rows)
         box.append(scroll)
-        for identifier, report in self.eligible():
+        from ..resource_details import plain
+
+        for identifier, report in eligible:
             resource = report["available"]
             old = report.get("installed") or self.session.installed.get(identifier)
-            if old is None:
-                continue
-            versions = (
-                old.revision + " → " + resource.revision
-                if resource.kind == "study"
-                else old.version + " → " + resource.version
-            )
-            from ..resource_details import plain
-
-            summary = resource.source + " · " + versions
-            if resource.kind != "study" and resource.release_notes:
-                summary += "\n" + plain(resource.release_notes)
-            if resource.provider_id == "bible-resources":
-                from ..curated_catalogue import package_record
-
-                summary += (
-                    "\n"
-                    + tr("Download size")
-                    + ": "
-                    + f"{package_record(resource)['download']['size_bytes'] / 1024 / 1024:.1f} MiB"
-                )
             row = Adw.ActionRow(
-                title=plain(resource.description), subtitle=summary, use_markup=False
+                title=plain(resource.description),
+                subtitle=update_summary(old, resource, report.get("download_bytes")),
+                use_markup=False,
             )
-            row.set_subtitle_lines(3)
             rows.append(row)
+        count = len(eligible)
+        footer = Gtk.Box(
+            spacing=12, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12
+        )
         label = Gtk.Label(
-            label=tr("Previously checked catalogue")
-            if self.checking
-            else tr("Verified resource updates"),
+            label=trn("{count} update available", "{count} updates available", count).format(
+                count=number(count)
+            ),
             wrap=True,
-            margin_top=12,
-            margin_bottom=8,
+            xalign=0,
+            hexpand=True,
         )
-        label.set_tooltip_text(self.error or None)
-        box.append(label)
-        button = Gtk.Button(
-            label=tr("Update all"), halign=Gtk.Align.END, margin_end=12, margin_bottom=12
+        label.add_css_class("dim-label")
+        label.set_tooltip_text(
+            self.error or (tr("Previously checked catalogue") if self.checking else None)
         )
+        footer.append(label)
+        button = Gtk.Button(label=tr("Update all"), valign=Gtk.Align.CENTER)
         button.add_css_class("suggested-action")
-        button.set_sensitive(bool(self.eligible()))
+        button.set_sensitive(bool(eligible))
         button.connect("clicked", lambda *_: (window.close(), self.queue_all(owner)))
-        box.append(button)
+        footer.append(button)
+        box.append(footer)
         window.set_content(box)
         window.present()
         return window

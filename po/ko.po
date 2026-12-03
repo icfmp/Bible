@@ -1418,9 +1418,11 @@ msgstr "자료 업데이트"
 msgid "Previously checked catalogue"
 msgstr "이전에 확인한 카탈로그"
 
-#: bible/catalogue/update_discovery.py:328
-msgid "Verified resource updates"
-msgstr "확인된 자료 업데이트"
+#: bible/catalogue/update_discovery.py:334
+#, python-brace-format
+msgid "{count} update available"
+msgid_plural "{count} updates available"
+msgstr[0] "업데이트 {count}개 사용 가능"
 
 #: bible/catalogue/version_chooser.py:100
 #: bible/catalogue/version_chooser.py:105

@@ -82,7 +82,7 @@ class StudyReferences(Gtk.Box):
             vexpand=True,
             show_separators=False,
         )
-        self.list.add_css_class("study-card-list")
+        self.list.add_css_class("action-card-list")
         self.list.connect("map", lambda *_: self.position_new_passage())
         scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
         scroll.set_child(self.list)
@@ -326,7 +326,7 @@ class StudyReferences(Gtk.Box):
             self.row_cache = {}
             self.chapter_cache = {}
             self.all_results = False
-            self.heading.set_text(tr("References"))
+            self.heading.set_text("")
             self.message(tr("Open a Bible passage to see its references."))
             return
         start, end = tab.selected_passage()
@@ -475,7 +475,6 @@ class StudyReferences(Gtk.Box):
 
     def button(self):
         button = passage_card()
-        button.add_css_class("study-action-card")
         button.connect("clicked", self.preview)
         return button
 

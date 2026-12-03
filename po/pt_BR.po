@@ -1419,9 +1419,12 @@ msgstr "Atualizações de recursos"
 msgid "Previously checked catalogue"
 msgstr "Catálogo consultado anteriormente"
 
-#: bible/catalogue/update_discovery.py:328
-msgid "Verified resource updates"
-msgstr "Atualizações de recursos verificadas"
+#: bible/catalogue/update_discovery.py:334
+#, python-brace-format
+msgid "{count} update available"
+msgid_plural "{count} updates available"
+msgstr[0] "{count} atualização disponível"
+msgstr[1] "{count} atualizações disponíveis"
 
 #: bible/catalogue/version_chooser.py:100
 #: bible/catalogue/version_chooser.py:105

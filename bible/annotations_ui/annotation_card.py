@@ -122,7 +122,6 @@ def annotation_card(
 
     a = annotation
     card = passage_card(compound=True)
-    card.add_css_class("study-action-card")
     title, empty = card._reference_labels
     title.set_text(passage_label(a.start, a.end, a.system))
     content = card._card_content

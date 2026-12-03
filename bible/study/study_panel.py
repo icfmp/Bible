@@ -15,6 +15,12 @@ from ..shared_ui import MetadataLabel
 from ..sword_provider import CommentaryReader, VersificationMismatch
 from ..reference_resolution import resolve, introduction_key
 from ..reading.scroll_motion import stop_native_scroll
+from ..catalogue.version_chooser import (
+    DirectChoices,
+    choice_details,
+    download_resource_action,
+    fit_resource_choices,
+)
 
 
 class StudyPanel(Gtk.Box):
@@ -23,14 +29,13 @@ class StudyPanel(Gtk.Box):
     def __init__(self, owner) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self.owner = owner
-        self.names = []
-        self._download_choice = object()
+        self.names: list[str | None] = []
         self._syncing = False
         self._choice_idle = 0
         self._choice_name = None
         self._stamp = None
         self._readers = {}
-        self._labels = []
+        self._choice_details: list[tuple[str, str, str]] = []
         self.reader: CommentaryReader | None = None
         self.current_position: int | None = None
         self.loaded = []
@@ -61,23 +66,7 @@ class StudyPanel(Gtk.Box):
         self.hide_button.update_property([Gtk.AccessibleProperty.LABEL], [tr("Hide study")])
         self.hide_button.connect("clicked", lambda *_: owner.study_button.set_active(False))
         self.header.pack_start(self.hide_button)
-        self.choices = Gtk.DropDown(enable_search=True)
-        factory = Gtk.SignalListItemFactory()
-        factory.connect(
-            "setup",
-            lambda _, item: item.set_child(
-                Gtk.Label(
-                    xalign=0, ellipsize=Pango.EllipsizeMode.END, width_chars=1, max_width_chars=24
-                )
-            ),
-        )
-        factory.connect(
-            "bind", lambda _, item: item.get_child().set_text(item.get_item().get_string())
-        )
-        self.choices.set_factory(factory)
-        self.choices.set_list_factory(factory)
-        self.choices.update_property([Gtk.AccessibleProperty.LABEL], [tr("Choose a commentary")])
-        self.choices.connect("notify::selected", self.selection_changed)
+        self.build_commentary_chooser()
         self.immersive_button = Gtk.Button(
             icon_name="view-fullscreen-symbolic", tooltip_text=tr("Read in immersive mode")
         )
@@ -110,9 +99,7 @@ class StudyPanel(Gtk.Box):
         self.tools.add_titled(notes_scroll, "notes", tr("Notes"))
         self.tools.add_titled(self.references, "references", tr("References"))
         self.commentaries = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        self.choices.set_margin_start(12)
-        self.choices.set_margin_end(12)
-        self.commentaries.append(self.choices)
+        self.commentaries.append(self.choice_button)
         self.tools.add_titled(self.commentaries, "commentaries", tr("Commentaries"))
         tool = owner.study_settings.tool
         self.tools.set_visible_child_name(
@@ -139,9 +126,6 @@ class StudyPanel(Gtk.Box):
         self.passage = Gtk.Label()
         for label in (self.passage, self.notes.heading, self.references.heading):
             label.connect("notify::label", lambda *_: self.update_context_heading())
-        self.source.connect(
-            "notify::label", lambda *_: self.choices.set_tooltip_text(self.source.get_text())
-        )
         self.passage.connect(
             "notify::label",
             lambda *_: self.text.update_property(
@@ -272,7 +256,9 @@ class StudyPanel(Gtk.Box):
             and not split.get_collapsed()
             and not getattr(self.owner, "immersion", None)
         )
-        self.context_heading.set_visible(bool(label) and not reader_visible)
+        self.context_heading.set_visible(
+            bool(label) and (self.tool == "references" or not reader_visible)
+        )
         self.tools.update_property([Gtk.AccessibleProperty.DESCRIPTION], [label])
 
     def tool_controls(self) -> None:
@@ -377,11 +363,64 @@ class StudyPanel(Gtk.Box):
     def open_library(self) -> None:
         self.owner.contextual_library("commentary", "commentary")
 
+    def build_commentary_chooser(self) -> None:
+        """Use the reader's wrapped native choices and keep the closed trigger compact."""
+        self.choice_caption = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END, width_chars=1)
+        self.choice_caption.set_hexpand(True)
+        trigger = Gtk.Box(spacing=8)
+        trigger.append(self.choice_caption)
+        trigger.append(Gtk.Image(icon_name="pan-down-symbolic", pixel_size=12))
+        self.choice_button = Gtk.MenuButton(child=trigger, margin_start=12, margin_end=12)
+        self.choice_button.set_can_shrink(True)
+        self.choice_popover = Gtk.Popover()
+        self.choices = DirectChoices()
+        self.choices.connect("notify::selected", self.selection_changed)
+        self.choices.connect("reselected", lambda *_: self.choice_popover.popdown())
+        self.choice_search = Gtk.SearchEntry(placeholder_text=tr("Search commentaries"))
+        self.choice_search.update_property(
+            [Gtk.AccessibleProperty.LABEL], [tr("Search commentaries")]
+        )
+        self.choice_search.connect("changed", self.filter_commentary_choices)
+        self.choice_search.connect("activate", lambda *_: self.choices.activate_first_match())
+        self.choice_search.connect("stop-search", lambda *_: self.choice_popover.popdown())
+        self.download_more = download_resource_action(tr("Download more…"))
+        self.download_more.connect("clicked", lambda *_: self.open_library())
+        content = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
+            margin_top=8,
+            margin_bottom=8,
+            margin_start=8,
+            margin_end=8,
+        )
+        for child in (self.choice_search, self.choices, Gtk.Separator(), self.download_more):
+            content.append(child)
+        self.choice_popover.set_child(content)
+        self.choice_button.set_popover(self.choice_popover)
+        self.choice_popover.connect_after("show", self.show_commentary_choices)
+        self.choice_popover.connect_after("map", lambda *_: self.choice_search.grab_focus())
+        self.choice_popover.connect("closed", lambda *_: self.choice_search.set_text(""))
+        self.owner._reading_popovers.append(self.choice_popover)
+
+    def show_commentary_choices(self, _: Gtk.Popover) -> None:
+        """Restore the committed row after any unconfirmed keyboard navigation."""
+        self.choices.set_selected(self.choices.get_selected())
+        self.fit_commentary_choices()
+
+    def fit_commentary_choices(self) -> None:
+        """Leave room for the search entry and footer around the visible rows."""
+        fit_resource_choices(self.choice_popover, self.choices, self.owner, max_height=500)
+
+    def filter_commentary_choices(self, entry: Gtk.SearchEntry) -> None:
+        self.choices.filter(entry.get_text())
+        self.fit_commentary_choices()
+
     def refresh(self, force: bool = False) -> None:
         """Refresh tool/source choices only when the active tab/inventory context changes or force is requested."""
         self.words.refresh()
         tab = self.owner.active_tab
         if tab is None:
+            self.references.refresh(force=force)
             return
         if self.tool != "commentaries":
             if self.tool == "notes":
@@ -405,27 +444,39 @@ class StudyPanel(Gtk.Box):
             return
         self._stamp = stamp
         self._syncing = True
-        self.names = [None] + installed
+        names: list[str | None] = [None, *installed]
         if tab.state.commentary and tab.state.commentary not in installed:
             from ..module_lifecycle import ModuleLifecycle
 
             if not ModuleLifecycle(self.owner.library).was_removed(tab.state.commentary):
-                self.names.append(tab.state.commentary)
-        labels = [tr("Choose a commentary")]
-        for name in self.names[1:]:
-            if name in installed:
+                names.append(tab.state.commentary)
+        details = [(tr("Choose a commentary"), "", "")]
+        captions = [details[0][0]]
+        for name in (name for name in names if name is not None):
+            try:
                 resource = self.owner.library.resource(name)
-                labels.append(resource.public_code or resource.name)
-            else:
-                labels.append(tr("{name} (Missing commentary)").format(name=name))
-        self.names.append(self._download_choice)
-        labels.append(tr("Download more…"))
-        if labels != self._labels:
-            self.choices.set_model(Gtk.StringList.new(labels))
-            self._labels = labels
-        self.choices.set_selected(
-            self.names.index(tab.state.commentary) if tab.state.commentary in self.names else 0
-        )
+                title, provider, code = choice_details(resource)
+                details.append((title, provider, code))
+                captions.append(code or title)
+            except (OSError, ValueError):
+                title = tr("{name} (Missing commentary)").format(name=name)
+                details.append((title, "", ""))
+                captions.append(title)
+        if names != self.names or details != self._choice_details:
+            self.names = names
+            self._choice_details = details
+            self.choices.set_model(
+                Gtk.StringList.new([title for title, _, _ in details]),
+                details,
+                aliases=[name or "" for name in names],
+            )
+            self.fit_commentary_choices()
+        index = names.index(tab.state.commentary) if tab.state.commentary in names else 0
+        self.choices.set_selected(index)
+        self.choice_caption.set_text(captions[index])
+        full = details[index][0]
+        self.choice_button.set_tooltip_text(full)
+        self.choice_button.update_property([Gtk.AccessibleProperty.LABEL], [full])
         self._syncing = False
         self.render(tab, installed)
 
@@ -1058,10 +1109,10 @@ class StudyPanel(Gtk.Box):
             self._choice_name = None
 
     def selection_changed(self, *_: object) -> None:
-        """Defer source/model replacement until GtkDropDown selection notification has unwound.
+        """Apply a native row choice after activation and recheck its reading tab.
 
         Idle callbacks validate the original tab/context before applying a source
-        choice or opening Library; later choices cancel obsolete callbacks.
+        choice. Later choices cancel obsolete callbacks.
         """
         if self._syncing or self.owner.active_tab is None:
             return
@@ -1072,27 +1123,7 @@ class StudyPanel(Gtk.Box):
         name = self.names[index]
         self.cancel_choice()
         self._choice_name = name
-        # Gtk.DropDown is still emitting notify::selected. Replacing its model
-        # here can free the selected item before native notification unwinds.
-        if name is self._download_choice:
-            context = self.owner.library_context(tab, "commentary")
-
-            def open_downloads() -> bool:
-                self._choice_idle = 0
-                self._choice_name = None
-                if (
-                    not self.owner.closed
-                    and self.owner.active_tab is tab
-                    and tab in self.owner.tabs()
-                ):
-                    self._stamp = None
-                    self.refresh(force=True)
-                    self.owner.dismiss_popovers()
-                    self.owner.open_library("commentary", context=context)
-                return False
-
-            self._choice_idle = GLib.idle_add(open_downloads)
-            return
+        self.choice_popover.popdown()
         tab.state.commentary = name
         self.owner.schedule_save()
 

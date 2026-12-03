@@ -48,6 +48,24 @@ def plain(value: str) -> str:
     return re.sub(r"\\+(?:qc|b0?|i0?)\b\s*", "", value).strip()
 
 
+def download_size(size: int) -> str:
+    """Format the verified byte count using short units in the application locale."""
+    from babel.units import format_unit
+    from .i18n import LANGUAGE, formatting_locale
+
+    for divisor, unit in ((10**9, "gigabyte"), (10**6, "megabyte"), (1000, "kilobyte")):
+        if size >= divisor:
+            break
+    else:
+        divisor, unit = 1, "byte"
+    return format_unit(
+        round(size / divisor, 1),
+        "digital-" + unit,
+        length="short",
+        locale=formatting_locale(LANGUAGE),
+    )
+
+
 def linkable_url(value: object) -> str:
     """Expose only explicit, valid HTTP(S) provider URLs as clickable links."""
     if not isinstance(value, str) or len(value) > 2048:
