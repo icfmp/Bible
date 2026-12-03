@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import os
 import sys
 
@@ -20,6 +19,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
 from .catalogue.catalogue_window import CatalogueWindow
 from .providers import module_name
 from .i18n import tr
+from .profile_paths import profile_root
 from .library import Library
 from .reading.reading_tab import ReadingTab
 from .study.study_panel import StudyPanel
@@ -1979,7 +1979,7 @@ class Application(Adw.Application):
 
     def do_activate(self) -> None:
         if not self.get_active_window():
-            root = Path(GLib.get_user_data_dir()) / "bible" / "translations"
+            root = profile_root(GLib.get_user_data_dir()) / "translations"
             Window(self, Library(root)).present()
         else:
             self.get_active_window().present()

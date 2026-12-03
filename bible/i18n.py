@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import unicodedata
 from typing import TYPE_CHECKING
+from .profile_paths import profile_root
 
 if TYPE_CHECKING:
     from babel import Locale
@@ -18,9 +19,8 @@ if TYPE_CHECKING:
 
 def _application_language() -> str | None:
     """Read the existing UI choice at startup, independently of Library preferences."""
-    root = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
     try:
-        with (root / "bible/application-preferences.json").open("rb") as stream:
+        with (profile_root() / "application-preferences.json").open("rb") as stream:
             data = stream.read(8193)
         if len(data) <= 8192:
             value = json.loads(data)

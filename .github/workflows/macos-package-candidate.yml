@@ -1,0 +1,89 @@
+name: macOS package candidate
+on:
+  push:
+    branches: [codex/299-macos-bundle]
+    paths: ['packaging/macos/**', '.github/workflows/macos-package-candidate.yml', 'bible/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-package-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arm64:
+    runs-on: macos-26
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install native build tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_INSTALL_CLEANUP: '1'
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = arm64
+          brew install libadwaita libshumate pygobject3 swig gettext ninja meson cmake
+          init=$(find "$(brew --prefix pygobject3)/lib" -path '*/site-packages/gi/__init__.py' -print -quit)
+          site=${init%/gi/__init__.py}
+          python_name=$(basename "$(dirname "$site")")
+          echo "BIBLE_BUILD_PYTHON=$(brew --prefix)/bin/$python_name" >> "$GITHUB_ENV"
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Build signed-for-testing ARM64 app and DMG
+        run: |
+          set -euo pipefail
+          "$BIBLE_BUILD_PYTHON" packaging/macos/build.py out
+          mkdir "$RUNNER_TEMP/bible-disk-image"
+          ditto out/Bible.app "$RUNNER_TEMP/bible-disk-image/Bible.app"
+          ln -s /Applications "$RUNNER_TEMP/bible-disk-image/Applications"
+          hdiutil create -srcfolder "$RUNNER_TEMP/bible-disk-image" -volname 'Bible (test build)' \
+            -format UDZO out/Bible-arm64-test.dmg
+          brew info --json=v2 --installed > out/BUILD_TOOLS.json
+          python3 -m tools.project_sources "$(git rev-parse HEAD)" out/Bible-source.tar
+          gzip -n out/Bible-source.tar
+      - name: Install from the DMG and test outside Homebrew
+        run: |
+          set -euo pipefail
+          mount="$RUNNER_TEMP/bible-test-mount"
+          relocated="$RUNNER_TEMP/Relocated Bible/Bible.app"
+          mkdir -p "$mount" "$(dirname "$relocated")"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" out/Bible-arm64-test.dmg
+          trap 'hdiutil detach "$mount" || true' EXIT
+          ditto "$mount/Bible.app" "$relocated"
+          hdiutil detach "$mount"
+          trap - EXIT
+          codesign --verify --deep --strict "$relocated"
+          homebrew=$(brew --prefix)
+          sudo mv "$homebrew" "$homebrew.bible-test-disabled"
+          trap 'sudo mv "$homebrew.bible-test-disabled" "$homebrew"; launchctl unsetenv BIBLE_PROFILE_DIR' EXIT
+          export BIBLE_PROFILE_DIR="$RUNNER_TEMP/bible-test-profile"
+          export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH GI_TYPELIB_PATH PYTHONPATH SSL_CERT_FILE
+          probe="$GITHUB_WORKSPACE/packaging/macos/smoke.py"
+          code='import pathlib,sys; p=pathlib.Path(sys.argv[1]); exec(compile(p.read_bytes(), str(p), "exec"))'
+          "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" install
+          "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" reopen
+          launchctl setenv BIBLE_PROFILE_DIR "$BIBLE_PROFILE_DIR"
+          open -W -n "$relocated" --args -c "$code" "$probe" window
+          test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
+          echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
+          (cd out && shasum -a 256 Bible-arm64-test.dmg Bible-source.tar.gz SOURCE_COMMIT BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-macos-arm64-test
+          path: |
+            out/Bible-arm64-test.dmg
+            out/Bible-source.tar.gz
+            out/SOURCE_COMMIT
+            out/BREW_RUNTIME.tsv
+            out/BUILD_TOOLS.json
+            out/SHA256SUMS
+            out/upstream/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

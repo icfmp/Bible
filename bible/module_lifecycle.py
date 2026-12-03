@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import sys
 import time
 import uuid
 import weakref
@@ -122,20 +123,33 @@ def operation_lock(root):
 
 
 def exchange(left, right) -> None:
-    """Linux renameat2(RENAME_EXCHANGE): no missing or half-installed interval."""
+    """Exchange complete directories through the operating system's atomic API."""
     library = ctypes.CDLL(None, use_errno=True)
-    function = getattr(library, "renameat2", None)
+    if sys.platform == "darwin":
+        function = getattr(library, "renamex_np", None)
+        arguments = (os.fsencode(left), os.fsencode(right), 2)  # RENAME_SWAP
+        signature = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+    else:
+        function = getattr(library, "renameat2", None)
+        arguments = (
+            -100,
+            os.fsencode(left),
+            -100,
+            os.fsencode(right),
+            2,
+        )  # AT_FDCWD, RENAME_EXCHANGE
+        signature = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
     if function is None:
         raise OSError("Atomic module replacement is unavailable on this platform")
-    function.argtypes = [
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_uint,
-    ]
+    function.argtypes = signature
     function.restype = ctypes.c_int
-    if function(-100, os.fsencode(left), -100, os.fsencode(right), 2) != 0:
+    if function(*arguments) != 0:
         code = ctypes.get_errno()
         raise OSError(code, "Atomic module replacement failed; the installed module was retained")
     sync_directory(Path(left).parent)
