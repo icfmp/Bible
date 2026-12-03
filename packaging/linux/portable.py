@@ -100,8 +100,6 @@ def dynamic_libraries(path, private):
 
 def copy(path, target):
     """Copy a runtime file, resolving links that would point outside the AppDir."""
-    if path.is_dir():
-        return
     if path.is_symlink() and path.readlink().is_absolute():
         put(path, target, 0o755 if os.access(path, os.X_OK) else 0o644)
     elif path.is_symlink():

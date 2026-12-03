@@ -181,8 +181,9 @@ def install_shumate(module, cache, work, private, notices, jobs):
     prepare(module, cache, source)
     flags = f"{os.environ.get('CFLAGS', '')} -ffile-prefix-map={work}=/usr/src/bible-build"
     # Meson passes the link arguments as CFLAGS to g-ir-scanner. Its temporary
-    # executable needs a PIE object when the distro's linker specs require PIE.
-    links = f"{os.environ.get('LDFLAGS', '')} -fPIE"
+    # executable needs position-independent code when the distro requires PIE.
+    # -fPIC also preserves the shared library's LTO code generation.
+    links = f"{os.environ.get('LDFLAGS', '')} -fPIC"
     run(
         "meson",
         "setup",

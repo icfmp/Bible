@@ -12,7 +12,11 @@ trap cleanup EXIT
 
 "$@" >"$log" 2>&1 &
 pid=$!
-window=$(timeout 30 xdotool search --sync --onlyvisible --name '^Bible$' | head -n1)
+for (( attempt=0; attempt<150; attempt++ )); do
+    window=$(xdotool search --onlyvisible --limit 1 --name '^Bible$') && break
+    kill -0 "$pid" 2>/dev/null || exit 1
+    sleep .2
+done
 [[ -n "$window" ]]
 xdotool windowfocus "$window" key ctrl+q
 for (( attempt=0; attempt<50; attempt++ )); do
