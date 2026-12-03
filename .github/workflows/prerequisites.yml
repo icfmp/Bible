@@ -2,11 +2,12 @@ name: Vérifier le socle GNOME
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
     # Documentation/configuration and distribution maintenance do not rebuild the app.
     paths-ignore:
       - 'tools/*channel*.py'
       - 'tools/alpha_storage.py'
+      - 'packaging/macos/**'
       - 'tools/site_render.py'
       - 'tools/site_assets/index.html'
       - 'tests/test_channel_*.py'
@@ -29,6 +30,7 @@ on:
     paths-ignore:
       - 'tools/*channel*.py'
       - 'tools/alpha_storage.py'
+      - 'packaging/macos/**'
       - 'tools/site_render.py'
       - 'tools/site_assets/index.html'
       - 'tests/test_channel_*.py'

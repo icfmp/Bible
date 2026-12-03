@@ -29,6 +29,7 @@ class WorkflowPolicyTests(unittest.TestCase):
     def test_build_filters_only_exempt_reviewed_metadata_or_test_inputs(self) -> None:
         allowed = {
             "tools/*channel*.py",
+            "packaging/macos/**",
             "tools/alpha_storage.py",
             "tools/site_render.py",
             "tools/site_assets/index.html",
@@ -55,7 +56,9 @@ class WorkflowPolicyTests(unittest.TestCase):
             )
             self.assertLessEqual(filters, accepted)
             self.assertTrue({"AGENTS.md", "docs/**", ".github/workflows/**"} <= filters)
-            self.assertEqual(doc[event]["branches"], ["main"])
+            self.assertEqual(
+                doc[event]["branches"], ["main", "release/**"] if event == "push" else ["main"]
+            )
         self.assertIn("workflow_dispatch", doc)
 
     def test_test_maintenance_keeps_pr_regressions_without_repackaging_main(self) -> None:
@@ -135,3 +138,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         inputs = doc["on"]["workflow_dispatch"]["inputs"]
         self.assertEqual(inputs["verified_run"]["required"], "true")
         self.assertFalse(inputs["verified_run"].get("default"))
+        self.assertEqual(inputs["channel"]["options"], ["beta", "stable", "nightly"])
+        self.assertEqual(inputs["publish"]["default"], "false")
+        self.assertIn("needs.select.outputs.channel != 'nightly'", doc["jobs"]["macos"]["if"])
+        self.assertIn("inputs.publish", doc["jobs"]["publish"]["if"])
+        self.assertIn("inputs.publish", doc["jobs"]["macos"]["with"]["notarize"])
+        commands = "\n".join(step.get("run", "") for step in doc["jobs"]["publish"]["steps"])
+        self.assertLess(
+            commands.index("tools.validate_public_channel update"),
+            commands.index("tools.release_channel publish"),
+        )

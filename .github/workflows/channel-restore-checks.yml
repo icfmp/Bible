@@ -24,7 +24,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ostree flatpak gnupg xvfb xauth dbus-x11
       - name: Vérifier les gardes et deux publications OSTree via Git
-        run: python3 -m unittest tests.test_channel_gates tests.test_channel_storage tests.test_alpha_storage tests.test_site_render tests.test_channel_publication -v
+        run: python3 -m unittest tests.test_channel_gates tests.test_channel_storage tests.test_alpha_storage tests.test_site_render tests.test_channel_publication tests.test_channel_release -v
       - name: Installation signée et flatpak update après restauration Git
         # Main must pass the real signed lifecycle before delivery. Avoid downloading
         # the same complete runtime on both the PR and its merge for checker-only edits.

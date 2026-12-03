@@ -78,6 +78,7 @@ class ChannelGateTests(unittest.TestCase):
                     "status": "completed",
                     "conclusion": conclusion,
                     "head_branch": "main",
+                    "event": "push",
                     "head_repository": {"full_name": repository},
                     "path": ".github/workflows/prerequisites.yml",
                     "head_sha": channel_ci.BASELINE,
