@@ -112,7 +112,8 @@ jobs:
       - name: Install build tools
         run: |
           # The Fedora container defaults to installing en_US RPM catalogues.
-          printf '%%_install_langs all\n' > /etc/rpm/macros.bible-test-locales
+          printf '%%_install_langs all\n' > /etc/rpm/macros.zz-bible-test-locales
+          test "$(rpm --eval '%{_install_langs}')" = all
           dnf -y --setopt=install_weak_deps=False install rpm-build gcc-c++ cmake ninja-build swig gettext \
             python3-devel libicu-devel zlib-ng-compat-devel bzip2-devel xz-devel libzstd-devel ca-certificates \
             curl xz meson gtk4-devel libsoup3-devel gobject-introspection-devel git desktop-file-utils
@@ -160,7 +161,7 @@ jobs:
       - name: Run the same AppImage on Fedora without system GTK bindings
         run: |
           dnf -y --setopt=install_weak_deps=False install xorg-x11-server-Xvfb xauth xdotool dbus-daemon \
-            fontconfig dejavu-sans-fonts dejavu-serif-fonts ca-certificates
+            fontconfig dejavu-sans-fonts dejavu-serif-fonts ca-certificates vulkan-loader
           (cd out/appimage && sha256sum --check SHA256SUMS)
           image=$(realpath out/appimage/*.AppImage)
           chmod +x "$image"

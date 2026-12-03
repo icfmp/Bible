@@ -15,6 +15,8 @@ desktop acceptance and release status.
 
 These are test targets. Ubuntu DEB, other RPM distributions, older glibc and
 other architectures require their own verification. WebKit is unnecessary.
+The host provides the AppImage's Vulkan loader (`libvulkan1` on Debian,
+`vulkan-loader` on Fedora), including when GTK uses software rendering.
 All candidates carry Bible's privately installed SWORD with the Flatpak patches,
 including the source-versification registration API and matching `osis2mod`.
 The Shumate build and Roboto reader fonts use the same upstream sources as
