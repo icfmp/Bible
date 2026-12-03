@@ -163,6 +163,8 @@ class LibraryPolishTests(unittest.TestCase):
         self.assertEqual(w.main_pages.get_visible_child_name(), "notes")
 
     def test_global_menu_preferences_shortcuts_about_and_notes_share_routes(self) -> None:
+        from xml.etree import ElementTree
+
         w = self.window
         self.assertFalse(hasattr(w, "library_button"))
         self.assertEqual(
@@ -177,7 +179,12 @@ class LibraryPolishTests(unittest.TestCase):
         w.shortcuts_window.close()
         w.lookup_action("about").activate(None)
         self.assertEqual(w.about_window.get_application_name(), "Bible")
-        self.assertEqual(w.about_window.get_version(), "0.1.0-alpha")
+        metadata = (
+            Path(__file__).resolve().parents[1] / "packaging/io.github.icfmp.Bible.metainfo.xml"
+        )
+        release = ElementTree.parse(metadata).find("releases/release")
+        self.assertIsNotNone(release)
+        self.assertEqual(w.about_window.get_version(), release.get("version"))
         w.about_window.close()
         notes = w.open_notes()
         self.assertEqual(len(notes.main_menu.global_actions), 4)

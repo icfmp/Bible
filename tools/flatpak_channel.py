@@ -188,10 +188,10 @@ def prepare(
     encoded = base64.b64encode(public_key).decode("ascii")
     url = base_url + "/alpha/repo"
     (alpha / "bible-alpha.flatpakrepo").write_text(
-        f"[Flatpak Repo]\nTitle=Bible — canal alpha\nUrl={url}\nDefaultBranch={BRANCH}\nGPGKey={encoded}\n"
+        f"[Flatpak Repo]\nTitle=Bible\nUrl={url}\nDefaultBranch={BRANCH}\nGPGKey={encoded}\n"
     )
     (alpha / "Bible.flatpakref").write_text(
-        f"[Flatpak Ref]\nName={APP_ID}\nBranch={BRANCH}\nTitle=Bible — préversion alpha\n"
+        f"[Flatpak Ref]\nName={APP_ID}\nBranch={BRANCH}\nTitle=Bible\n"
         f"Url={url}\nIsRuntime=false\nSuggestRemoteName={REMOTE}\nRuntimeRepo={RUNTIME_REPO}\nGPGKey={encoded}\n"
     )
     source_name = f"Bible-{source}-sources.tar.gz"

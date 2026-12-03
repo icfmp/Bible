@@ -14,11 +14,11 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 - Open passages in separate tabs.
 - Write passage notes with labels and search your notes.
 - Customize typography, colors and fullscreen reading.
-- Available in English and French, with eight additional interface translations in alpha. [Translation status](po/README.md)
+- Available in ten interface languages. [Translation status](po/README.md)
 
-**Alpha software:** expect bugs and interface changes. Linux x86_64 is currently supported. No Bible translation is bundled; each resource has its own terms of use.
+**Beta software.** Linux x86_64 is currently supported. No Bible translation is bundled, and each resource has its own terms of use.
 
-## Install the alpha
+## Install the beta
 
 With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) in your software manager, or run:
 
@@ -27,7 +27,7 @@ flatpak install https://icfmp.github.io/Bible/alpha/Bible.flatpakref
 flatpak run io.github.icfmp.Bible//alpha
 ```
 
-The alpha comes from the project's signed repository hosted on GitHub Pages. Bible is not currently published on Flathub; its GNOME runtime is supplied through Flathub.
+The beta comes from the project's signed repository on GitHub Pages. The existing Flatpak branch remains `alpha` so installed copies receive the beta as a regular update. Bible's GNOME runtime comes from Flathub.
 
 ### Update
 
@@ -37,7 +37,7 @@ Use your software manager or:
 flatpak update io.github.icfmp.Bible//alpha
 ```
 
-Automatic updates depend on your software manager's settings. If you previously installed a standalone bundle, see the [alpha channel guide](docs/CANAL_ALPHA_FLATPAK.md#passage-depuis-un-ancien-bundle).
+Automatic updates depend on your software manager's settings. For older standalone bundles, see the [Flatpak migration guide](docs/CANAL_ALPHA_FLATPAK.md#passage-depuis-un-ancien-bundle).
 
 ## Try it
 

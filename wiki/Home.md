@@ -4,7 +4,7 @@
 
 Bible is a free and open-source GNOME desktop application for reading and studying the Bible. It is designed to keep Scripture at the center, with study tools available when you need them.
 
-> **Alpha software:** Bible is still under active development. Some features may change, and bugs are expected.
+> **Beta software:** Bible is still under active development. Some features may change, and bugs are expected.
 
 ## Start here
 
@@ -24,7 +24,7 @@ Bible is a free and open-source GNOME desktop application for reading and studyi
 
 ## Useful links
 
-- [Install the Linux alpha](https://icfmp.github.io/Bible/)
+- [Install the Linux beta](https://icfmp.github.io/Bible/)
 - [Source code](https://github.com/icfmp/Bible)
 - [Report a bug or suggest an improvement](https://github.com/icfmp/Bible/issues)
 - [Support development on Patreon](https://www.patreon.com/BibleStudyApp)

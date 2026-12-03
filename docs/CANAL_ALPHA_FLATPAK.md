@@ -1,8 +1,9 @@
-# Signed Flatpak alpha channel
+# Signed Flatpak channel
 
-Use the project's [signed alpha channel](https://icfmp.github.io/Bible/alpha/)
-for installation and updates. See the [public installation guide](https://github.com/icfmp/Bible/wiki/Installation)
-for user-facing help.
+Use the project's [signed Flatpak channel](https://icfmp.github.io/Bible/)
+for installation and updates. The beta uses the existing Flatpak `alpha` ref
+and remote, so installed alpha copies receive it through a regular update.
+See the [public installation guide](https://github.com/icfmp/Bible/wiki/Installation).
 
 | Identity | Value |
 | --- | --- |
@@ -42,7 +43,7 @@ the published contents against the independently built source archive.
 published application and its corresponding sources. The active OSTree repo keeps
 the current ref trees and nine parents per ref, checks integrity with `ostree fsck`
 and removes derived static deltas. Older clients can update directly to the
-current alpha. Downgrades depend on the retained commits.
+current prerelease. Downgrades depend on the retained commits.
 
 Changes are prepared on a copy under the 200,000,000-byte site guard. The
 `flatpak-alpha-data` branch retains the previous site in Git history. After a

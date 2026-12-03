@@ -1,13 +1,13 @@
 # Troubleshooting
 
-Bible is currently **alpha software**. Some features and installation details may change between releases. This guide covers common problems and how to report an issue when you need help.
+Bible is currently **beta software**. Some features and installation details may change between releases. This guide covers common problems and how to report an issue when you need help.
 
 ## Installation fails
 
-Bible's public alpha is distributed as a **Flatpak for Linux x86_64**. It is not yet available on Flathub as an application.
+Bible's public beta is distributed as a **Flatpak for Linux x86_64**. It is not yet available on Flathub as an application.
 
 1. Confirm that [Flatpak is installed and configured](https://flatpak.org/setup/) on your system.
-2. Use the [official Bible alpha installer](https://icfmp.github.io/Bible/alpha/Bible.flatpakref).
+2. Use the [official Bible installer](https://icfmp.github.io/Bible/alpha/Bible.flatpakref).
 3. If the graphical installation fails, try the terminal:
 
 ```sh
@@ -28,7 +28,7 @@ flatpak run io.github.icfmp.Bible//alpha
 
 If it fails, copy the relevant error messages. Avoid including personal notes, access tokens or other private information in a public report.
 
-Check that you are running the expected alpha build:
+Check that you are running the expected build:
 
 ```sh
 flatpak info io.github.icfmp.Bible//alpha
@@ -44,7 +44,7 @@ flatpak update io.github.icfmp.Bible//alpha
 
 If Flatpak reports a download, remote or signature error, do not delete the application's data or remove repositories at random. Save the exact message and report the problem.
 
-**Coming from an older standalone Flatpak bundle?** Read the [alpha migration guide](https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md) first. Older installations may use a different Flatpak branch, so the normal update command may not migrate them automatically.
+**Coming from an older standalone Flatpak bundle?** Read the [Flatpak migration guide](https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md) first. Older installations may use a different Flatpak branch, so the normal update command may not migrate them automatically.
 
 ## No Bible text appears
 
@@ -70,11 +70,11 @@ Try another passage or commentary. See [Study panel and commentaries](Study-Pane
 
 ## My notes or settings seem to have disappeared
 
-Before changing installation methods, check whether you are running an older standalone bundle or the current alpha channel. Avoid launching multiple versions of Bible at the same time.
+Before changing installation methods, check whether you are running an older standalone bundle or the current signed channel. Avoid launching multiple versions of Bible at the same time.
 
 **Do not run `flatpak uninstall --delete-data` or delete application directories** when attempting to fix an issue. Such actions can permanently remove personal notes, highlights, settings and downloaded resources.
 
-Use **Preferences → Data and backups** to export personal notes, labels and highlights before migrating. Exports are unencrypted and exclude resources, settings and credentials. Restore validates the file, confirms a merge and saves a safety backup. If interrupted recovery is reported, keep the application files and safety backup intact and reopen Bible before editing annotations. Follow the [alpha migration guide](https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md) for the rest of your application data.
+Use **Preferences → Data and backups** to export personal notes, labels and highlights before migrating. Exports are unencrypted and exclude resources, settings and credentials. Restore validates the file, confirms a merge and saves a safety backup. If interrupted recovery is reported, keep the application files and safety backup intact and reopen Bible before editing annotations. Follow the [Flatpak migration guide](https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md) for the rest of your application data.
 
 ## Report a bug or suggest an improvement
 

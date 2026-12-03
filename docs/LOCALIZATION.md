@@ -62,4 +62,4 @@ The direction of the rendered Bible or original-language word is determined
 separately. For a new language, a native reader should review terminology,
 install and error flows, keyboard interaction, input methods and fonts on
 the target desktop. The eight additional locales are available for feedback
-in alpha. Human language review remains part of stable v1 acceptance.
+in beta. Human language review remains part of stable v1 acceptance.
