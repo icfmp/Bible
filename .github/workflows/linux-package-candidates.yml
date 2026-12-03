@@ -28,7 +28,7 @@ jobs:
           apt-get update
           apt-get -y --no-install-recommends install build-essential debhelper cmake ninja-build swig gettext \
             python3-dev libicu-dev zlib1g-dev libbz2-dev liblzma-dev libzstd-dev ca-certificates curl xz-utils \
-            meson libgtk-4-dev libsoup-3.0-dev libgirepository-2.0-dev git desktop-file-utils
+            meson libgtk-4-dev libsoup-3.0-dev libgirepository-1.0-dev git desktop-file-utils
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -139,8 +139,9 @@ jobs:
           mv "$build/source.tar" out/
           printf '%s\n' "$GITHUB_SHA" > out/SOURCE_COMMIT
           cd "$build"
-          sudo snap run snapcraft --destructive-mode --output "$GITHUB_WORKSPACE/out/bible-study_amd64.snap"
+          sudo snap run snapcraft --destructive-mode --output bible-study_amd64.snap
           sudo chown -R "$(id -u):$(id -g)" "$build" "$GITHUB_WORKSPACE/out"
+          mv bible-study_amd64.snap "$GITHUB_WORKSPACE/out/"
           cp -a parts/bible/src/upstream "$GITHUB_WORKSPACE/out/"
           snap list > "$GITHUB_WORKSPACE/out/BUILD_SNAPS.txt"
           dpkg-query -W > "$GITHUB_WORKSPACE/out/BUILD_PACKAGES.tsv"
@@ -149,7 +150,7 @@ jobs:
           sudo snap install --dangerous out/bible-study_amd64.snap
           snap connections bible-study
           snap info --verbose bible-study
-          xvfb-run -a dbus-run-session -- packaging/linux/check-launch snap run bible-study
+          xvfb-run -a -f "$HOME/.Xauthority" dbus-run-session -- packaging/linux/check-launch snap run bible-study
           (cd out && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../snap-sha256 && mv ../snap-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
         with:

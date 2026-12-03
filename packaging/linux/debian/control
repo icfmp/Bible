@@ -3,7 +3,7 @@ Section: education
 Priority: optional
 Maintainer: Bible contributors <bible@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), cmake, ninja-build, swig, gettext,
- python3-dev, meson, libgtk-4-dev, libsoup-3.0-dev, libgirepository-2.0-dev,
+ python3-dev, meson, libgtk-4-dev, libsoup-3.0-dev, libgirepository-1.0-dev,
  libicu-dev, zlib1g-dev, libbz2-dev, liblzma-dev, libzstd-dev
 Standards-Version: 4.7.2
 Rules-Requires-Root: no

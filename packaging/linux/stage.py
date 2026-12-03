@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -107,8 +108,11 @@ def install_sword(module, cache, work, private, notices, jobs):
     """Build the reader's SWORD ABI, the Python binding and the OSIS compiler."""
     source = work / "sword"
     build = work / "sword-build"
-    install = work / "sword-install"
     prepare(module, cache, source)
+    map_path = f"-ffile-prefix-map={work}=/usr/src/bible-build"
+    env = dict(os.environ)
+    for key in ("CFLAGS", "CXXFLAGS"):
+        env[key] = f"{env.get(key, '')} {map_path}"
     run(
         "cmake",
         "-S",
@@ -119,11 +123,11 @@ def install_sword(module, cache, work, private, notices, jobs):
         "Ninja",
         *module["config-opts"],
         "-DCMAKE_BUILD_TYPE=Release",
-        f"-DCMAKE_INSTALL_PREFIX={install}",
+        "-DCMAKE_INSTALL_PREFIX=/usr",
         "-DCMAKE_INSTALL_LIBDIR=lib",
         "-DCMAKE_INSTALL_RPATH=$ORIGIN",
         "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON",
-        f"-DCMAKE_CXX_FLAGS=-ffile-prefix-map={work}=/usr/src/bible-build",
+        env=env,
     )
     run("cmake", "--build", build, "--parallel", jobs, "--target", "sword", "osis2mod")
     # Locate the versioned shared object in CMake's build tree. No system
@@ -151,16 +155,17 @@ def install_sword(module, cache, work, private, notices, jobs):
     run(
         "c++",
         "-std=c++17",
+        "-O2",
+        *shlex.split(env["CXXFLAGS"]),
         "-shared",
         "-fPIC",
-        "-O2",
-        f"-ffile-prefix-map={work}=/usr/src/bible-build",
         *includes,
         f"-I{source / 'include'}",
         f"-I{source / 'bindings/swig'}",
         wrapper,
         f"-L{library.parent}",
         "-lsword",
+        *shlex.split(env.get("LDFLAGS", "")),
         "-Wl,-rpath,$ORIGIN",
         "-o",
         private / "_Sword.so",
@@ -174,6 +179,7 @@ def install_shumate(module, cache, work, private, notices, jobs):
     build = work / "shumate-build"
     install = work / "shumate-install"
     prepare(module, cache, source)
+    flags = f"{os.environ.get('CFLAGS', '')} -ffile-prefix-map={work}=/usr/src/bible-build"
     run(
         "meson",
         "setup",
@@ -182,7 +188,7 @@ def install_shumate(module, cache, work, private, notices, jobs):
         f"--prefix={install}",
         "--buildtype=release",
         *module["config-opts"],
-        f"-Dc_args=-ffile-prefix-map={work}=/usr/src/bible-build",
+        f"-Dc_args={flags.strip()}",
     )
     run("meson", "compile", "-C", build, "-j", jobs)
     run("meson", "install", "-C", build, "--no-rebuild")

@@ -49,9 +49,9 @@ def main():
             assert reader.chapter("John.3.16").verses
             assert (
                 "John.3.16"
-                in search(
-                    library.root / "KJV", "KJV", "only begotten Son", scope="book", book="John"
-                )["references"]
+                in search(library.root, "KJV", "only begotten Son", scope="book", book="John")[
+                    "references"
+                ]
             )
             commentary = CommentaryReader(library.root / "MHC", "MHC")
             assert commentary.entry("Gen.1.1", "KJV")
