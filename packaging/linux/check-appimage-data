@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+probe=$(realpath "$(dirname "$0")/probe.py")
+cd "$HOME"
+"$1" --appimage-extract >/dev/null
+prefix="$HOME/squashfs-root/usr"
+export PYTHONHOME="$prefix"
+export PYTHONPATH="$prefix/lib/bible-study:$prefix/lib/python3/dist-packages"
+export LD_LIBRARY_PATH="$prefix/lib/bible-study:$prefix/lib/x86_64-linux-gnu"
+export BIBLE_LOCALEDIR="$prefix/share/locale"
+export PYTHONDONTWRITEBYTECODE=1
+if [ ! -r /etc/ssl/certs/ca-certificates.crt ] && [ -r /etc/pki/tls/certs/ca-bundle.crt ]; then
+    export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/pki/tls/certs/ca-bundle.crt}"
+fi
+for phase in install offline remove; do
+    "$prefix/bin/python3" "$probe" "$phase"
+done

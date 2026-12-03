@@ -8,6 +8,7 @@ import sys
 from unittest.mock import patch
 
 import Sword
+import bible
 from bible.highlights import HighlightStore
 from bible.i18n import tr
 from bible.library import Library, catalogue
@@ -25,6 +26,7 @@ def main():
     notes = NoteStore(data / "notes.sqlite3")
     references = ReferenceData(data / "study-data")
     mode = sys.argv[1]
+    assert Path(bible.__file__).resolve().is_relative_to(Path(Sword.__file__).resolve().parent)
     assert hasattr(ctypes.CDLL(Sword._Sword.__file__), "bible_register_source_index")
     assert tr("Library", language="fr") != "Library"
     assert tr("Library", language="en") == "Library"

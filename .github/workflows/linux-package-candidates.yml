@@ -65,7 +65,9 @@ jobs:
           runuser -u nobody -- env HOME=/tmp/bible-portable XDG_DATA_HOME=/tmp/bible-portable/share \
             GTK_A11Y=none GSK_RENDERER=cairo APPIMAGE_EXTRACT_AND_RUN=1 \
             xvfb-run -a dbus-run-session -- packaging/linux/check-launch "$image"
-          cp out/deb/SOURCE_COMMIT out/deb/bible-study-*.tar.gz out/appimage/
+          runuser -u nobody -- env HOME=/tmp/bible-portable XDG_DATA_HOME=/tmp/bible-portable/share \
+            bash packaging/linux/check-appimage-data "$image"
+          cp out/deb/SOURCE_COMMIT out/appimage/
           cp -a out/deb/upstream/. out/appimage/upstream/
           # Include exact distro source packages before distributing their bundled binaries.
           sed 's/^Types: deb$/Types: deb-src/' /etc/apt/sources.list.d/debian.sources \
@@ -78,11 +80,24 @@ jobs:
               apt-get source --download-only "$name=$version"
             done
           )
-          (cd out/appimage && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../appimage-sha256 && mv ../appimage-sha256 SHA256SUMS)
+          mkdir out/appimage-source
+          mv out/appimage/upstream out/appimage-source/
+          cp out/deb/bible-study-*.tar.gz out/appimage/SOURCE_COMMIT out/appimage/DEBIAN_SOURCES.tsv out/appimage-source/
+          for bundle in appimage appimage-source; do
+            (cd "out/$bundle" && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../appimage-sha256 && mv ../appimage-sha256 SHA256SUMS)
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-appimage-corresponding-source
+          path: out/appimage-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: bible-appimage-candidate
           path: out/appimage/
+          compression-level: 0
           retention-days: 30
           if-no-files-found: error
 
@@ -96,6 +111,8 @@ jobs:
     steps:
       - name: Install build tools
         run: |
+          # The Fedora container defaults to installing en_US RPM catalogues.
+          printf '%%_install_langs all\n' > /etc/rpm/macros.bible-test-locales
           dnf -y --setopt=install_weak_deps=False install rpm-build gcc-c++ cmake ninja-build swig gettext \
             python3-devel libicu-devel zlib-ng-compat-devel bzip2-devel xz-devel libzstd-devel ca-certificates \
             curl xz meson gtk4-devel libsoup3-devel gobject-introspection-devel git desktop-file-utils
@@ -123,6 +140,36 @@ jobs:
           path: out/rpm/
           retention-days: 30
           if-no-files-found: error
+
+  appimage-fedora:
+    needs: deb
+    runs-on: ubuntu-24.04
+    container: quay.io/fedora/fedora:44@sha256:d317f1db22b7782036867979e7333f58c81d46a3d9a5ca8e07812118b3373709
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-appimage-candidate
+          path: out/appimage/
+      - name: Run the same AppImage on Fedora without system GTK bindings
+        run: |
+          dnf -y --setopt=install_weak_deps=False install xorg-x11-server-Xvfb xauth xdotool dbus-daemon \
+            fontconfig dejavu-sans-fonts dejavu-serif-fonts ca-certificates
+          (cd out/appimage && sha256sum --check SHA256SUMS)
+          image=$(realpath out/appimage/*.AppImage)
+          chmod +x "$image"
+          install -d -o nobody -g nobody /tmp/bible-portable
+          runuser -u nobody -- env HOME=/tmp/bible-portable XDG_DATA_HOME=/tmp/bible-portable/share \
+            GTK_A11Y=none GSK_RENDERER=cairo APPIMAGE_EXTRACT_AND_RUN=1 \
+            xvfb-run -a dbus-run-session -- packaging/linux/check-launch "$image"
+          runuser -u nobody -- env HOME=/tmp/bible-portable XDG_DATA_HOME=/tmp/bible-portable/share \
+            bash packaging/linux/check-appimage-data "$image"
 
   snap:
     runs-on: ubuntu-24.04
@@ -161,6 +208,11 @@ jobs:
           systemd-run --user --wait --collect --pipe --working-directory="$GITHUB_WORKSPACE" \
             --setenv=GTK_A11Y=none --setenv=GSK_RENDERER=cairo \
             xvfb-run -a -f "$HOME/.Xauthority" packaging/linux/check-launch snap run bible-study
+          install -Dm644 packaging/linux/probe.py "$HOME/snap/bible-study/common/package-probe.py"
+          for phase in install offline remove; do
+            printf 'exec env XDG_DATA_HOME="$SNAP_USER_COMMON/share" BIBLE_LOCALEDIR="$SNAP/usr/share/locale" PYTHONPATH="$SNAP/usr/lib/bible-study:$SNAP/usr/lib/python3/dist-packages" LD_LIBRARY_PATH="$SNAP/usr/lib/bible-study:$LD_LIBRARY_PATH" PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 "$SNAP_USER_COMMON/package-probe.py" %s\n' "$phase" |
+              systemd-run --user --wait --collect --pipe snap run --shell bible-study
+          done
           (cd out && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../snap-sha256 && mv ../snap-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
         with:

@@ -59,9 +59,11 @@ the entry in the user's applications directory at the retained AppImage and
 its extracted icon.
 
 Artifacts contain checksums, exact source and build dependency records. DEB
-keeps its `.buildinfo`; RPM keeps its SRPM. AppImage bundling records the binary
-and corresponding Debian source versions and uses a checksum-pinned Type 2
-runtime. Distro package feeds can change after the recorded build. Repeating
+keeps its `.buildinfo`; RPM keeps its SRPM. The AppImage and its corresponding
+sources are separate artifacts from the same run, so testing does not require
+downloading the source bundle. AppImage bundling records the exact Debian
+source versions and uses a checksum-pinned Type 2 runtime. Distro package
+feeds can change after the recorded build. Repeating
 the recipe verifies buildability; bit-identical output across feed updates is
 outside that guarantee.
 
