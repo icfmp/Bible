@@ -1,0 +1,184 @@
+name: macOS feasibility 299
+on:
+  push:
+    branches: [codex/299-macos-feasibility]
+    paths: ['.github/workflows/macos-feasibility-299.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm ARM64 GTK, libadwaita, PyGObject and Shumate
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = arm64
+          export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+          brew install libadwaita pygobject3 libshumate swig gettext ninja
+          brew list --versions gtk4 libadwaita pygobject3 libshumate swig
+          prefix=$(brew --prefix)
+          init=$(find "$(brew --prefix pygobject3)/lib" -path '*/site-packages/gi/__init__.py' -print -quit)
+          site=${init%/gi/__init__.py}
+          test -d "$site"
+          python_name=$(basename "$(dirname "$site")")
+          py="$prefix/bin/$python_name"
+          test -x "$py"
+          {
+            printf 'BIBLE_PROBE_PYTHON=%s\n' "$py"
+            printf 'PYTHONPATH=%s:%s:%s\n' "$GITHUB_WORKSPACE" "$site" "$RUNNER_TEMP/probe-python"
+            printf 'GI_TYPELIB_PATH=%s\n' "$prefix/lib/girepository-1.0"
+            printf 'PATH=%s\n' "$prefix/opt/gettext/bin:$PATH"
+          } >> "$GITHUB_ENV"
+          GI_TYPELIB_PATH="$prefix/lib/girepository-1.0" PYTHONPATH="$site" "$py" - <<'PY'
+          import gi
+          gi.require_version("Gtk", "4.0")
+          gi.require_version("Adw", "1")
+          gi.require_version("Shumate", "1.0")
+          from gi.repository import Adw, Gdk, Gtk, Shumate
+          Gtk.init()
+          display = Gdk.Display.get_default()
+          assert display, "WindowServer display is unavailable"
+          assert "Macos" in type(display).__name__, type(display).__name__
+          window = Adw.Window()
+          window.set_content(Shumate.SimpleMap())
+          window.present()
+          print("PASS:", type(display).__name__, Gtk.get_major_version(), Gtk.get_minor_version(),
+                Shumate.MAJOR_VERSION, Shumate.MINOR_VERSION)
+          window.destroy()
+          PY
+      - name: Exercise APFS directory leases, durability and atomic exchange
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import ctypes, fcntl, os, platform, tempfile
+          from pathlib import Path
+          lib = ctypes.CDLL(None, use_errno=True)
+          print(platform.platform(), "Linux renameat2 available:", hasattr(lib, "renameat2"))
+          with tempfile.TemporaryDirectory() as work:
+              left, right = (Path(work) / name for name in ("left", "right"))
+              left.mkdir()
+              right.mkdir()
+              (left / "before").touch()
+              (right / "after").touch()
+              with open(left / "before", "rb") as stream:
+                  os.fsync(stream.fileno())
+              one = os.open(left, os.O_RDONLY | os.O_DIRECTORY)
+              two = os.open(left, os.O_RDONLY | os.O_DIRECTORY)
+              try:
+                  fcntl.flock(one, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                  try:
+                      fcntl.flock(two, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                  except BlockingIOError:
+                      print("PASS: directory shared lease excludes mutation")
+                  else:
+                      raise AssertionError("Directory lease was not enforced")
+                  try:
+                      os.fsync(one)
+                  except OSError as error:
+                      print("Directory fsync:", error.errno, error.strerror)
+                  else:
+                      print("PASS: directory fsync")
+                  swap = lib.renamex_np
+                  swap.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+                  swap.restype = ctypes.c_int
+                  assert swap(os.fsencode(left), os.fsencode(right), 2) == 0, ctypes.get_errno()
+                  assert (left / "after").exists() and (right / "before").exists()
+                  assert os.fstat(one).st_ino == right.stat().st_ino
+                  print("PASS: Darwin RENAME_SWAP preserves open directory inode")
+              finally:
+                  os.close(two)
+                  os.close(one)
+          PY
+      - name: Build the Flatpak-patched SWORD and verify the binding
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP"/{sword,probe-python}
+          "$BIBLE_PROBE_PYTHON" - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, urllib.request, zipfile
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          packaging = pathlib.Path("packaging").resolve()
+          modules = {m["name"]: m for m in json.loads((packaging / "io.github.icfmp.Bible.json").read_text())["modules"]}
+          source = root / "sword"
+          for item in modules["sword"]["sources"]:
+              if item["type"] == "archive":
+                  archive = root / "sword.tar.xz"
+                  with urllib.request.urlopen(item["url"], timeout=45) as response:
+                      payload = response.read()
+                  assert hashlib.sha256(payload).hexdigest() == item["sha256"]
+                  archive.write_bytes(payload)
+                  subprocess.run(["tar", "-xf", archive, "--strip-components=1", "-C", source], check=True)
+              elif item["type"] == "patch":
+                  subprocess.run(["patch", "-p1", "-i", packaging / item["path"]], cwd=source, check=True)
+              else:
+                  path = packaging / item["path"]
+                  (source / item["dest"] / path.name).write_bytes(path.read_bytes())
+          source = modules["babel"]["sources"][0]
+          with urllib.request.urlopen(source["url"], timeout=30) as response:
+              payload = response.read()
+          assert hashlib.sha256(payload).hexdigest() == source["sha256"]
+          wheel = root / "Babel.whl"
+          wheel.write_bytes(payload)
+          with zipfile.ZipFile(wheel) as archive:
+              archive.extractall(root / "probe-python")
+          PY
+          source="$RUNNER_TEMP/sword"
+          build="$RUNNER_TEMP/sword-build"
+          py_modules="$RUNNER_TEMP/probe-python"
+          cmake -S "$source" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_CXX_STANDARD=17 \
+            -DSWORD_BUILD_UTILS=Yes -DSWORD_BUILD_TESTS=OFF -DSWORD_NO_CURL=Yes \
+            -DSWORD_SWIG_BINDINGS=OFF -DLIBSWORD_LIBRARY_TYPE=Shared
+          cmake --build "$build" --parallel 3 --target sword osis2mod
+          swig -w451,402 -shadow -c++ -python -I"$source/bindings/swig" -I"$source/include" \
+            -outdir "$py_modules" -o "$build/Sword.cxx" "$source/bindings/swig/sword.i"
+          clang++ -std=c++17 -bundle -undefined dynamic_lookup -O2 $("$BIBLE_PROBE_PYTHON-config" --includes) \
+            -I"$source/include" -I"$source/bindings/swig" "$build/Sword.cxx" \
+            -L"$build" -lsword -Wl,-rpath,"$build" -o "$py_modules/_Sword.so"
+          file "$py_modules/_Sword.so" "$build/utilities/osis2mod"
+          otool -L "$py_modules/_Sword.so"
+          "$BIBLE_PROBE_PYTHON" - <<'PY'
+          import ctypes, Sword
+          assert Sword.VerseKey("Gen.1.1").getOSISRef() == "Gen.1.1"
+          assert hasattr(ctypes.CDLL(Sword._Sword.__file__), "bible_register_source_index")
+          print("PASS: patched SWORD Python binding and source-index symbol")
+          PY
+      - name: Run Bible with an isolated profile and existing CrossWire data
+        run: |
+          set -euo pipefail
+          "$BIBLE_PROBE_PYTHON" -m tools.localization build --share "$RUNNER_TEMP/share"
+          export BIBLE_LOCALEDIR="$RUNNER_TEMP/share/locale" XDG_DATA_HOME="$RUNNER_TEMP/data" LANGUAGE=fr
+          "$BIBLE_PROBE_PYTHON" - <<'PY'
+          from pathlib import Path
+          import os
+          from bible.library import Library, catalogue
+          from bible.sword_provider import CommentaryReader, Reader
+          from bible.text_search import search
+          from bible.i18n import tr
+          from bible.ui import Application
+          from gi.repository import GLib
+          library = Library(Path(os.environ["XDG_DATA_HOME"]) / "bible/translations")
+          items = {r.name: r for r in catalogue() if r.installable}
+          for name in ("KJV", "MHC"):
+              library.install(items[name])
+          assert Reader(library.root / "KJV", "KJV").chapter("John.3.16").verses
+          assert CommentaryReader(library.root / "MHC", "MHC").entry("Gen.1.1", "KJV")
+          assert "John.3.16" in search(library.root, "KJV", "only begotten Son", scope="book", book="John")["references"]
+          assert tr("Library") == "Bibliothèque"
+          app = Application()
+          checked = []
+          def verify_window():
+              window = app.get_active_window()
+              if window is not None and window.get_mapped():
+                  checked.append(window.get_title())
+              app.request_quit()
+              return False
+          GLib.timeout_add_seconds(3, verify_window)
+          assert app.run(["bible"]) == 0
+          assert checked == ["Bible"], checked
+          print("PASS: CrossWire install, native Bible and commentary, search subprocess, French messages and mapped Bible window")
+          PY
