@@ -1,4 +1,4 @@
-"""Shared native passage card for reference and theme results."""
+"""Shared native card surfaces and passage result actions."""
 
 from __future__ import annotations
 
@@ -23,6 +23,12 @@ if TYPE_CHECKING:
 type PassageCard = ButtonCard | CompoundCard
 
 
+def style_action_card(widget: Gtk.Widget) -> None:
+    """Use the shared card states while letting the native control own activation."""
+    widget.add_css_class("action-card")
+    widget.set_cursor_from_name("pointer")
+
+
 @overload
 def passage_card(*, compound: Literal[False] = False) -> ButtonCard: ...
 
@@ -44,9 +50,8 @@ def passage_card(*, compound: bool = False) -> PassageCard:
         if compound
         else cast("ButtonCard", Gtk.Button())
     )
-    for name in ("card", "annotation-card", "reference-card", "action-card"):
-        button.add_css_class(name)
-    button.set_cursor_from_name("pointer")
+    button.add_css_class("reference-card")
+    style_action_card(button)
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
     title = Gtk.Label(xalign=0, wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR, width_chars=1)
     title.add_css_class("passage-card-title")
@@ -112,16 +117,32 @@ def bind_card_actions(
         row.append(arrow)
     click = Gtk.GestureClick(button=1)
 
-    def clicked(_: object, count: int, x: float, y: float) -> None:
-        if count != 1:
-            return
+    def body_at(x: float, y: float) -> bool:
         target = card.pick(x, y, Gtk.PickFlags.DEFAULT)
         while target and target is not card:
             if isinstance(target, (Gtk.Button, Gtk.MenuButton, *ignore)):
-                return
+                return False
             target = target.get_parent()
-        activate()
+        return target is card
 
-    click.connect("released", clicked)
+    def stop(*_: object) -> None:
+        card.unset_state_flags(Gtk.StateFlags.ACTIVE)
+
+    def pressed(_: Gtk.GestureClick, count: int, x: float, y: float) -> None:
+        if count == 1 and body_at(x, y):
+            card.set_state_flags(Gtk.StateFlags.ACTIVE, False)
+
+    def released(gesture: Gtk.GestureClick, count: int, x: float, y: float) -> None:
+        stop()
+        if count == 1 and body_at(x, y):
+            # Claim on release so scrolling and independent nested controls
+            # keep their native gestures, but a list row cannot also activate.
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+            activate()
+
+    click.connect("pressed", pressed)
+    click.connect("released", released)
+    click.connect("stopped", stop)
+    click.connect("cancel", stop)
     card.add_controller(click)
     card.primary_action = action

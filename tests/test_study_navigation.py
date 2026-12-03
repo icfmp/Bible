@@ -137,7 +137,7 @@ class CommentaryRestoreTests(unittest.TestCase):
                 window.study.refresh(force=True)
                 self.assertEqual(window.active_tab.state.commentary, "OtherNotes")
                 self.assertIsNone(window.study.reader)
-                self.assertIn("OtherNotes", window.study.choices.get_selected_item().get_string())
+                self.assertIn("OtherNotes", window.study.choice_button.get_tooltip_text())
                 self.assertTrue(source.exists())
             finally:
                 window.close()
@@ -178,6 +178,31 @@ class CommentaryRemovalTests(unittest.TestCase):
         for w in self.windows:
             if not w.closed:
                 w.close()
+
+    def test_commentary_chooser_searches_full_title_and_identifier(self) -> None:
+        from bible.i18n import tr
+        from tests.test_ui import spin
+
+        path = self.library.root / "OtherNotes" / "mods.d" / "test.conf"
+        title = "A complete public title that should wrap at the width of the commentary chooser"
+        path.write_text(path.read_text() + "Description=" + title + "\nAbbreviation=Short\n")
+        panel = self.w.study
+        panel.refresh(force=True)
+        index = panel.names.index("OtherNotes")
+        row = panel.choices.list.get_row_at_index(index)
+        label = row.get_child().get_first_child().get_first_child()
+        self.assertEqual(label.get_text(), title)
+        self.assertTrue(label.get_wrap())
+        for search in ("public title", "OtherNotes", "Short"):
+            panel.choice_search.set_text(search)
+            self.assertTrue(row.get_child_visible())
+            self.assertFalse(panel.choices.list.get_row_at_index(0).get_child_visible())
+        panel.choice_search.emit("activate")
+        self.assertEqual(self.w.active_tab.state.commentary, "OtherNotes")
+        spin(lambda: not panel._choice_idle)
+        self.assertEqual(panel.choice_button.get_tooltip_text(), title)
+        self.assertEqual(panel.choice_caption.get_text(), "Short")
+        self.assertEqual(panel.download_more.get_tooltip_text(), tr("Download more…"))
 
     def choose(self, w, name) -> None:
         from tests.test_ui import spin
@@ -247,8 +272,14 @@ class CommentaryRemovalTests(unittest.TestCase):
         panel.refresh(force=True)
 
         def labels():
-            model = panel.choices.get_model()
-            return tuple(model.get_string(i) for i in range(model.get_n_items()))
+            return tuple(
+                panel.choices.list.get_row_at_index(i)
+                .get_child()
+                .get_first_child()
+                .get_first_child()
+                .get_text()
+                for i in range(len(panel.names))
+            )
 
         original = labels()
         seen = []
@@ -271,7 +302,7 @@ class CommentaryRemovalTests(unittest.TestCase):
         self.remove("Notes")
         self.remove("OtherNotes")
         self.assertIsNone(self.w.study.reader)
-        self.assertEqual(self.w.study.names, [None, self.w.study._download_choice])
+        self.assertEqual(self.w.study.names, [None])
         self.w.close()
         self.w = self.open_window()
         self.assertEqual(self.w.active_tab.state.commentary, "Notes")

@@ -1418,9 +1418,11 @@ msgstr "Pembaruan sumber"
 msgid "Previously checked catalogue"
 msgstr "Katalog yang sebelumnya diperiksa"
 
-#: bible/catalogue/update_discovery.py:328
-msgid "Verified resource updates"
-msgstr "Pembaruan sumber terverifikasi"
+#: bible/catalogue/update_discovery.py:334
+#, python-brace-format
+msgid "{count} update available"
+msgid_plural "{count} updates available"
+msgstr[0] "{count} pembaruan tersedia"
 
 #: bible/catalogue/version_chooser.py:100
 #: bible/catalogue/version_chooser.py:105

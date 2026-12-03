@@ -67,8 +67,10 @@ def bounded_choices(dropdown: Gtk.DropDown) -> None:
     dropdown.set_enable_search(False)
 
 
-def fit_translation_choices(popover: Gtk.Popover, choices: DirectChoices, owner: Window) -> None:
-    """Constrain a visible translation list to the current native window bounds."""
+def fit_resource_choices(
+    popover: Gtk.Popover, choices: DirectChoices, owner: Window, *, max_height: int | None = None
+) -> None:
+    """Constrain visible resource choices to the current native window bounds."""
     if not popover.get_visible():
         return
     width = max(120, min(520, owner.get_width() - 48))
@@ -79,11 +81,12 @@ def fit_translation_choices(popover: Gtk.Popover, choices: DirectChoices, owner:
         choices.set_min_content_width(width)
     # Ask GTK for the wrapped rows' height rather than the unconstrained one.
     # Long lists still scroll, and short windows retain room for the action.
-    height = min(
-        360,
-        max(80, owner.get_height() - 160),
-        choices.list.measure(Gtk.Orientation.VERTICAL, width)[1],
-    )
+    height_limit = min(max_height or 360, max(80, owner.get_height() - 160))
+    height = min(height_limit, choices.list.measure(Gtk.Orientation.VERTICAL, width)[1])
+    if max_height is not None and height_limit != choices.get_max_content_height():
+        if height_limit < choices.get_min_content_height():
+            choices.set_min_content_height(height)
+        choices.set_max_content_height(height_limit)
     choices.set_min_content_height(height)
     from ..popover_dismissal import fit_reader_popover
 
@@ -92,17 +95,24 @@ def fit_translation_choices(popover: Gtk.Popover, choices: DirectChoices, owner:
 
 def choice_details(resource: Resource) -> tuple[str, str, str]:
     """Return public source labels and abbreviation, without exposing module IDs."""
-    return resource.description, resource.source, resource.public_code
+    from ..resource_details import plain
+
+    return (
+        plain(resource.description) or resource.short_label,
+        resource.source,
+        resource.public_code,
+    )
 
 
-def download_translations_action() -> Gtk.Button:
+def download_resource_action(caption: str | None = None) -> Gtk.Button:
     """Build the shared secondary action opening the existing Library route."""
-    button = Gtk.Button(tooltip_text=tr("Download other translations…"))
+    caption = caption or tr("Download other translations…")
+    button = Gtk.Button(tooltip_text=caption)
     button.add_css_class("flat")
     row = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
     row.append(Gtk.Image(icon_name="folder-download-symbolic", pixel_size=14))
     label = Gtk.Label(
-        label=tr("Download other translations…"),
+        label=caption,
         wrap=True,
         wrap_mode=Pango.WrapMode.WORD_CHAR,
         width_chars=1,
@@ -111,7 +121,7 @@ def download_translations_action() -> Gtk.Button:
     label.add_css_class("caption")
     row.append(label)
     button.set_child(row)
-    button.update_property([Gtk.AccessibleProperty.LABEL], [tr("Download other translations…")])
+    button.update_property([Gtk.AccessibleProperty.LABEL], [caption])
     return button
 
 
@@ -135,6 +145,8 @@ class DirectChoices(Gtk.ScrolledWindow):
         self.list.add_css_class("boxed-list")
         self.set_child(self.list)
         self.rows: list[Gtk.Image] = []
+        self._search_text: list[str] = []
+        self._terms: tuple[str, ...] = ()
         self.list.connect("row-activated", self.row_activated)
         self.connect("map", self.focus_selection)
 
@@ -151,12 +163,19 @@ class DirectChoices(Gtk.ScrolledWindow):
             self.set_selected(row.get_index())
 
     def set_model(
-        self, model: Gtk.StringList, details: Sequence[tuple[str, str, str]] | None = None
+        self,
+        model: Gtk.StringList,
+        details: Sequence[tuple[str, str, str]] | None = None,
+        *,
+        aliases: Sequence[str] = (),
     ) -> None:
-        """Rebuild native translation rows with source identity, optional code and accessible labels."""
+        """Rebuild installed resource rows, retaining aliases for search without displaying them."""
+        from ..search_terms import normalized
+
         while child := self.list.get_first_child():
             self.list.remove(child)
         self.rows = []
+        self._search_text = []
         for i in range(model.get_n_items()):
             box = Gtk.Box(
                 spacing=12, margin_top=10, margin_bottom=10, margin_start=12, margin_end=12
@@ -208,8 +227,35 @@ class DirectChoices(Gtk.ScrolledWindow):
             row.update_property(
                 [Gtk.AccessibleProperty.LABEL], [", ".join(x for x in (title, code, source) if x)]
             )
+            self._search_text.append(
+                normalized(" ".join((title, source, code, aliases[i] if aliases else "")))
+            )
             self.list.append(row)
             self.rows.append(check)
+
+    def filter(self, text: str) -> None:
+        """Filter native rows without changing their stable indices or committed selection."""
+        from ..search_terms import normalized
+
+        self._terms = tuple(normalized(text).split())
+        self.list.set_filter_func(self._matches if self._terms else None)
+
+    def _matches(self, row: Gtk.ListBoxRow) -> bool:
+        text = self._search_text[row.get_index()]
+        return all(term in text for term in self._terms)
+
+    def activate_first_match(self) -> None:
+        """Use the same native activation as a click or Enter on a focused result."""
+        selected = self.get_selected()
+        if not self._terms and selected < len(self.rows):
+            self.list.emit("row-activated", self.list.get_row_at_index(selected))
+            return
+        row = self.list.get_first_child()
+        while isinstance(row, Gtk.ListBoxRow):
+            if row.get_child_visible():
+                self.list.emit("row-activated", row)
+                return
+            row = row.get_next_sibling()
 
     def get_selected(self) -> int:
         return cast("int", self.selected)
@@ -256,7 +302,7 @@ class VersionChooser(Gtk.MenuButton):
             margin_end=8,
         )
         box.append(self.choices)
-        self.download_more = download_translations_action()
+        self.download_more = download_resource_action()
         self.download_more.connect(
             "clicked",
             lambda *_: owner.contextual_library("bible", "comparison" if comparison else "bible"),
@@ -272,7 +318,7 @@ class VersionChooser(Gtk.MenuButton):
         self.connect("notify::active", lambda *_: self.sync())
 
     def fit_popup(self) -> None:
-        fit_translation_choices(self.popover, self.choices, self.owner)
+        fit_resource_choices(self.popover, self.choices, self.owner)
 
     def sync(self) -> bool | None:
         """Reflect current installed/missing pane resources without changing the selected translation."""

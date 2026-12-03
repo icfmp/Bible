@@ -203,9 +203,9 @@ class Window(Adw.ApplicationWindow):
         self.stop_comparison = Gtk.Button(label=tr("Stop comparison"))
         self.stop_comparison.connect("clicked", lambda *_: self.end_comparison())
         self.stop_comparison.set_visible(False)
-        from .catalogue.version_chooser import download_translations_action
+        from .catalogue.version_chooser import download_resource_action
 
-        self.download_comparison = download_translations_action()
+        self.download_comparison = download_resource_action()
         self.download_comparison.connect(
             "clicked", lambda *_: self.contextual_library("bible", "comparison")
         )
@@ -704,12 +704,13 @@ class Window(Adw.ApplicationWindow):
         self.primary_version.fit_popup()
         self.compared_version.fit_popup()
         self.fit_comparison_popup()
+        self.study.fit_commentary_choices()
         self.search_popover.adapt()
 
     def fit_comparison_popup(self) -> None:
-        from .catalogue.version_chooser import fit_translation_choices
+        from .catalogue.version_chooser import fit_resource_choices
 
-        fit_translation_choices(self.comparison_popover, self.comparison_choices, self)
+        fit_resource_choices(self.comparison_popover, self.comparison_choices, self)
 
     def position_primary_version(self, force: bool = False) -> None:
         """Reparent the shared primary selector between the header and parallel panel as required."""

@@ -62,7 +62,7 @@ class DiscoveryTests(unittest.TestCase):
         from bible.catalogue.catalogue_cache import CatalogueCache
         from bible.providers import BIBLE_RESOURCES
         from bible.library import CatalogueResult
-        from bible.catalogue.update_discovery import discovery
+        from bible.catalogue.update_discovery import discovery, update_summary
 
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         library = Library(root / "translations")
@@ -147,10 +147,31 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(calls, [("bible-resources",)])
         self.assertTrue(w.resource_updates_button.get_visible())
         self.assertTrue(second.resource_updates_button.get_visible())
+        from bible.i18n import tr
+        from bible.resource_details import download_size
+
+        references = dict(manager.eligible())[REFERENCE_RESOURCE_ID]
+        self.assertEqual(
+            update_summary(
+                references["installed"], references["available"], references["download_bytes"]
+            ),
+            "OpenBible.info · " + tr("Update available") + " · " + download_size(new_revision.size),
+        )
+        self.assertEqual(references["available"].revision, new_revision.sha256)
+        self.assertEqual(
+            update_summary(old_com, replace(new_com, release_notes="Technical build metadata")),
+            new_com.source + " · 1.0 → 1.1 · " + download_size(len(new_com_payload)),
+        )
+        self.assertEqual(
+            update_summary(old_com, replace(new_com, version="ce4a65de4425", acquisition="")),
+            new_com.source + " · " + tr("Update available"),
+        )
+        self.assertEqual(
+            update_summary(None, replace(new_com, version="", acquisition="")),
+            new_com.source + " · " + tr("Update available"),
+        )
         # Recycled Library rows expose separate Read and verified Update
         # targets. A row action cannot turn an old same-ID offer into an update.
-        from bible.i18n import tr
-
         with patch(
             "bible.catalogue.catalogue_window.CatalogueWindow.auto_load", return_value=False
         ):

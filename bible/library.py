@@ -83,6 +83,18 @@ class Resource:
         return self.public_code or self.description or self.source
 
     @property
+    def verified_download_bytes(self) -> int | None:
+        """Read an exact archive size only from a checked publisher receipt."""
+        if self.provider_id == "bible-resources" and self.acquisition:
+            from .curated_catalogue import package_record
+
+            try:
+                return package_record(self)["download"]["size_bytes"]
+            except ValueError:
+                pass
+        return None
+
+    @property
     def id(self) -> str:
         return identity(self.provider_id, self.name)
 

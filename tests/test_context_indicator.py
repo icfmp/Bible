@@ -58,7 +58,10 @@ class ContextIndicatorTests(unittest.TestCase):
                 w.study.tools.set_visible_child_name("references")
                 spin()
                 self.assertEqual(tab._study_coverage, ("KJV", "Gen.2.1", "Gen.2.1"))
-                self.assertFalse(w.study.context_heading.get_visible())
+                self.assertTrue(w.study.context_heading.get_visible())
+                self.assertEqual(
+                    w.study.context_heading.get_text(), w.study.references.heading.get_text()
+                )
                 w.set_default_size(560, 700)
                 spin(duration=0.3)
                 self.assertTrue(w.split.get_collapsed())

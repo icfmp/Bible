@@ -129,6 +129,7 @@ class StudySearch(Gtk.Box):
         self.topics = Gtk.ListView(
             model=Gtk.NoSelection(model=self.topic_model), factory=topic_factory
         )
+        self.topics.add_css_class("action-card-list")
         self.topic_scroll = Gtk.ScrolledWindow(
             min_content_height=80,
             max_content_height=160,
@@ -167,6 +168,7 @@ class StudySearch(Gtk.Box):
         factory.connect("setup", self.result_setup)
         factory.connect("bind", self.result_bind)
         self.results = Gtk.ListView(model=Gtk.NoSelection(model=self.model), factory=factory)
+        self.results.add_css_class("action-card-list")
         scroll = Gtk.ScrolledWindow(
             min_content_height=100,
             max_content_height=280,

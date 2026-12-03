@@ -314,7 +314,6 @@ class PassageLinks(Gtk.Box):
         for link in self.values:
             card = self.card(link, compound=True)
             card.set_hexpand(True)
-            card.add_css_class("study-action-card")
             label = (
                 tr("Unlink passage")
                 + ": "

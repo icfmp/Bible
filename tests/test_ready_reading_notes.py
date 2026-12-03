@@ -163,7 +163,10 @@ class ReadyReadingNotesTests(unittest.TestCase):
         for tool in ("notes", "references", "commentaries"):
             w.study.tools.set_visible_child_name(tool)
             spin()
-            self.assertEqual(w.study.context_heading.get_visible(), w.split.get_collapsed())
+            self.assertEqual(
+                w.study.context_heading.get_visible(),
+                tool == "references" or w.split.get_collapsed(),
+            )
         self.assertFalse(hasattr(w.study, "translation_notes_button"))
         self.assertFalse(hasattr(w.study, "content_pages"))
         self.assertEqual(w.study.tool, "commentaries")

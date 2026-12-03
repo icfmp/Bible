@@ -1175,7 +1175,7 @@ class NotesSpace(Gtk.Box):
         self.list = Gtk.ListView(model=self.selection, factory=factory, single_click_activate=True)
         self.list.connect("activate", self.row_activated)
         self.list.add_css_class("annotation-list")
-        self.list.add_css_class("study-card-list")
+        self.list.add_css_class("action-card-list")
         self.side.add_css_class("annotation-sidebar")
         keys = Gtk.EventControllerKey()
 
