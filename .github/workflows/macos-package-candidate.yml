@@ -1,8 +1,5 @@
 name: macOS package candidate
 on:
-  push:
-    branches: [codex/299-macos-bundle]
-    paths: ['packaging/macos/**', '.github/workflows/macos-package-candidate.yml', 'bible/**']
   workflow_dispatch:
 
 permissions:

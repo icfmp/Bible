@@ -10,8 +10,9 @@ Use the workflow's macOS version as the confirmed runtime.
 
 ## Try the candidate
 
-1. Extract the GitHub Actions artifact and verify it with
-   `shasum -a 256 -c SHA256SUMS`. Open the DMG and drag Bible into Applications.
+1. Download the DMG and its SHA-256 checksum from the GitHub beta release.
+   For an Actions build, extract the artifact ZIP to find the DMG and
+   `SHA256SUMS`. Open the DMG and drag Bible into Applications.
 2. Launch Bible from Finder. In Library, download a translation. Open a
    passage, search for a word and check the study panel. Create a note and
    highlight, then quit with Command-Q and reopen Bible.
@@ -19,9 +20,10 @@ Use the workflow's macOS version as the confirmed runtime.
    macOS version, interface language and exact failure if anything differs.
    Export a test backup using Preferences if you can test the native chooser.
 
-The bundle has an ad-hoc signature for controlled testing. Apple notarization
-is a public release gate. macOS may ask for explicit approval of the downloaded
-candidate. [Apple support for opening a trusted test app](https://support.apple.com/en-us/102445)
+The beta has an ad-hoc signature. macOS may ask for explicit approval of the
+downloaded app. Developer ID signing and Apple notarization are required for
+the stable macOS release.
+[Apple support for opening a trusted test app](https://support.apple.com/en-us/102445)
 
 The app's profile lives under
 `~/Library/Application Support/io.github.icfmp.Bible`. Move the app to
@@ -47,7 +49,8 @@ runner. The candidate gate covers actual CrossWire and OpenBible downloads,
 reading and search, reopening annotations, native module directory exchange
 and a GTK window activated by LaunchServices. Desktop acceptance still covers
 Finder and Gatekeeper behavior, file dialogs, visual assets, accessibility
-and upgrading across different builds.
+and upgrading across different builds. Dispatch the workflow on the exact
+release source and keep its corresponding-source archive with the DMG.
 
 For official distribution, pin a reviewed runtime set, verify the support
 floor on a clean Mac, sign the app and nested code with Developer ID and
