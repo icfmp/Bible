@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import os
 import sys
+import logging
 
 # GTK 4.20's Vulkan path retains growing native memory while scrolling live
 # text-view children. Use GSK's native OpenGL renderer; honor explicit overrides.
@@ -20,6 +20,8 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
 from .catalogue.catalogue_window import CatalogueWindow
 from .providers import module_name
 from .i18n import tr
+from .profile_paths import profile_root
+from .shortcuts import primary_accel
 from .library import Library
 from .reading.reading_tab import ReadingTab
 from .study.study_panel import StudyPanel
@@ -496,8 +498,8 @@ class Window(Adw.ApplicationWindow):
         self.add_action_callback("preferences", lambda *_: show_preferences(self))
         self.add_action_callback("shortcuts", lambda *_: show_shortcuts(self))
         self.add_action_callback("about", lambda *_: show_about(self))
-        app.set_accels_for_action("win.preferences", ["<Control>comma"])
-        app.set_accels_for_action("win.shortcuts", ["<Control>question"])
+        app.set_accels_for_action("win.preferences", [primary_accel("comma")])
+        app.set_accels_for_action("win.shortcuts", [primary_accel("question")])
         self.add_action_callback("choose-passage", lambda *_: self.choose_passage())
         self.add_action_callback("reference", lambda *_: self.choose_passage(direct=True))
         self.add_action_callback("search", lambda *_: self.show_search())
@@ -554,17 +556,17 @@ class Window(Adw.ApplicationWindow):
             "study", lambda *_: self.study_button.set_active(not self.study_button.get_active())
         )
         app.set_accels_for_action("win.immersive", ["F11"])
-        app.set_accels_for_action("win.new-tab", ["<Control>t"])
-        app.set_accels_for_action("win.close-tab", ["<Control>w"])
-        app.set_accels_for_action("win.translations", ["<Control>l"])
+        app.set_accels_for_action("win.new-tab", [primary_accel("t")])
+        app.set_accels_for_action("win.close-tab", [primary_accel("w")])
+        app.set_accels_for_action("win.translations", [primary_accel("l")])
         app.set_accels_for_action("win.study", ["F9"])
-        app.set_accels_for_action("win.note", ["<Control>n"])
-        app.set_accels_for_action("win.notes", ["<Control><Shift>n"])
+        app.set_accels_for_action("win.note", [primary_accel("n")])
+        app.set_accels_for_action("win.notes", [primary_accel("<Shift>n")])
         app.set_accels_for_action("win.previous-verse", ["<Alt>Up"])
         app.set_accels_for_action("win.next-verse", ["<Alt>Down"])
-        app.set_accels_for_action("win.choose-passage", ["<Control>g"])
-        app.set_accels_for_action("win.reference", ["<Control>k"])
-        app.set_accels_for_action("win.search", ["<Control>f"])
+        app.set_accels_for_action("win.choose-passage", [primary_accel("g")])
+        app.set_accels_for_action("win.reference", [primary_accel("k")])
+        app.set_accels_for_action("win.search", [primary_accel("f")])
         app.set_accels_for_action("win.previous-chapter", ["<Alt>Page_Up"])
         app.set_accels_for_action("win.history-back", ["<Alt>Left"])
         app.set_accels_for_action("win.next-chapter", ["<Alt>Page_Down"])
@@ -1967,7 +1969,32 @@ class Application(Adw.Application):
         action = Gio.SimpleAction.new("quit", None)
         action.connect("activate", lambda *_: self.request_quit())
         self.add_action(action)
-        self.set_accels_for_action("app.quit", ["<Control>q"])
+        self.set_accels_for_action("app.quit", [primary_accel("q")])
+        if sys.platform == "darwin":
+            # Use the same trust roots for GTK map tiles and Python downloads.
+            if os.environ.get("BIBLE_SHAREDIR") and (
+                certificate := os.environ.get("SSL_CERT_FILE")
+            ):
+                try:
+                    Gio.TlsBackend.get_default().set_default_database(
+                        Gio.TlsFileDatabase.new(certificate)
+                    )
+                except GLib.Error as error:
+                    logging.getLogger(__name__).warning(
+                        "Could not load bundle TLS roots: %s", error
+                    )
+            # GTK's native application menu invokes the app-scoped actions.
+            for name in ("about", "preferences"):
+                action = Gio.SimpleAction.new(name, None)
+                action.connect("activate", self._activate_window_menu, name)
+                self.add_action(action)
+
+    def _activate_window_menu(self, _action, _parameter, name: str) -> None:
+        """Forward a native application menu item to the focused Bible window."""
+        self.activate()
+        window = self.get_active_window()
+        if isinstance(window, Window):
+            window.lookup_action(name).activate(None)
 
     def request_quit(self) -> None:
         # Application.quit() bypasses close-request and pending note writes.
@@ -1979,7 +2006,7 @@ class Application(Adw.Application):
 
     def do_activate(self) -> None:
         if not self.get_active_window():
-            root = Path(GLib.get_user_data_dir()) / "bible" / "translations"
+            root = profile_root(GLib.get_user_data_dir()) / "translations"
             Window(self, Library(root)).present()
         else:
             self.get_active_window().present()

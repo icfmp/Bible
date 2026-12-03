@@ -7,6 +7,7 @@ from typing import NotRequired, TypedDict
 from functools import lru_cache
 import gettext
 import json
+import os
 from pathlib import Path
 import re
 from babel import Locale, UnknownLocaleError
@@ -60,7 +61,7 @@ class _IsoLanguage(TypedDict):
 @lru_cache(maxsize=1)
 def iso_languages() -> dict[str, _IsoLanguage]:
     """Cache installed ISO 639-3 metadata from the application or system share directory."""
-    for root in [Path("/app/share"), Path("/usr/share")]:
+    for root in _share_directories():
         path = root / "iso-codes/json/iso_639-3.json"
         if path.is_file():
             values = json.loads(path.read_text())["639-3"]
@@ -76,12 +77,21 @@ def iso_languages() -> dict[str, _IsoLanguage]:
 @lru_cache(maxsize=8)
 def iso_translation(interface: str) -> gettext.NullTranslations:
     """Load installed language-name translations, falling back to source labels."""
-    for root in ["/app/share/locale", "/usr/share/locale"]:
+    for root in _share_directories():
         try:
-            return gettext.translation("iso_639-3", localedir=root, languages=[interface])
+            return gettext.translation(
+                "iso_639-3", localedir=str(root / "locale"), languages=[interface]
+            )
         except OSError:
             pass
     return gettext.NullTranslations()
+
+
+def _share_directories() -> tuple[Path, ...]:
+    """Search packaged ISO language data before system paths."""
+    packaged = os.environ.get("BIBLE_SHAREDIR")
+    system = (Path("/app/share"), Path("/usr/share"))
+    return (Path(packaged), *system) if packaged else system
 
 
 @lru_cache(maxsize=4096)

@@ -1,0 +1,16 @@
+--- a/include/ftplib.h
++++ b/include/ftplib.h
+@@ -31 +31 @@
+-#if defined(__unix__) || defined(VMS)
++#if (defined(__unix__) || defined(__APPLE__)) || defined(VMS)
+--- a/src/utilfuns/ftplib.c
++++ b/src/utilfuns/ftplib.c
+@@ -24 +24 @@
+-#if defined(__unix__) || defined(__VMS)
++#if (defined(__unix__) || defined(__APPLE__)) || defined(__VMS)
+@@ -37 +37 @@
+-#if defined(__unix__)
++#if (defined(__unix__) || defined(__APPLE__))
+@@ -150 +150 @@
+-#if defined(__unix__) || defined(VMS)
++#if (defined(__unix__) || defined(__APPLE__)) || defined(VMS)

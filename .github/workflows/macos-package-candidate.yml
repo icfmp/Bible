@@ -1,0 +1,124 @@
+name: macOS package candidate
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-package-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arm64:
+    runs-on: macos-15
+    timeout-minutes: 22
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install native build tools
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = arm64
+          brew install libadwaita libshumate pygobject3 glib-networking swig gettext ninja meson cmake
+          init=$(find "$(brew --prefix pygobject3)/lib" -path '*/site-packages/gi/__init__.py' -print -quit)
+          site=${init%/gi/__init__.py}
+          python_name=$(basename "$(dirname "$site")")
+          echo "BIBLE_BUILD_PYTHON=$(brew --prefix)/bin/$python_name" >> "$GITHUB_ENV"
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Build signed-for-testing ARM64 app and DMG
+        run: |
+          set -euo pipefail
+          "$BIBLE_BUILD_PYTHON" packaging/macos/build.py out
+          printf 'Bundled minimum macOS: '
+          cat out/MINIMUM_MACOS
+          mkdir "$RUNNER_TEMP/bible-disk-image"
+          ditto out/Bible.app "$RUNNER_TEMP/bible-disk-image/Bible.app"
+          ln -s /Applications "$RUNNER_TEMP/bible-disk-image/Applications"
+          hdiutil create -srcfolder "$RUNNER_TEMP/bible-disk-image" -volname 'Bible (test build)' \
+            -format UDZO out/Bible-arm64-test.dmg
+          brew info --json=v2 --installed > out/BUILD_TOOLS.json
+          python3 -m tools.project_sources "$(git rev-parse HEAD)" out/Bible-source.tar
+          gzip -n out/Bible-source.tar
+      - name: Install from the DMG and test outside Homebrew
+        run: |
+          set -euo pipefail
+          mount="$RUNNER_TEMP/bible-test-mount"
+          relocated="$RUNNER_TEMP/Relocated Bible/Bible.app"
+          mkdir -p "$mount" "$(dirname "$relocated")"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" out/Bible-arm64-test.dmg
+          trap 'hdiutil detach "$mount" || true' EXIT
+          ditto "$mount/Bible.app" "$relocated"
+          hdiutil detach "$mount"
+          trap - EXIT
+          codesign --verify --deep --strict "$relocated"
+          homebrew=$(brew --prefix)
+          sudo mv "$homebrew" "$homebrew.bible-test-disabled"
+          trap 'sudo mv "$homebrew.bible-test-disabled" "$homebrew"' EXIT
+          export BIBLE_PROFILE_DIR="$RUNNER_TEMP/bible-test-profile"
+          export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH GI_TYPELIB_PATH PYTHONPATH SSL_CERT_FILE
+          probe="$GITHUB_WORKSPACE/packaging/macos/smoke.py"
+          code='import pathlib,sys; p=pathlib.Path(sys.argv[1]); exec(compile(p.read_bytes(), str(p), "exec"))'
+          "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" install
+          "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" reopen
+          launch_code='import os,sys; os.environ["BIBLE_PROFILE_DIR"]=sys.argv.pop(); '"$code"
+          /usr/bin/perl -e 'alarm shift; exec @ARGV' 45 open -W -n \
+            --stdout "$RUNNER_TEMP/bible-window.log" --stderr "$RUNNER_TEMP/bible-window.log" \
+            "$relocated" --args -c "$launch_code" "$probe" window "$BIBLE_PROFILE_DIR"
+          cat "$RUNNER_TEMP/bible-window.log"
+          test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
+          echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
+          (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
+      - name: Collect corresponding source and recipes for the bundled runtime
+        run: |
+          set -euo pipefail
+          export HOMEBREW_CACHE="$RUNNER_TEMP/bible-source-cache"
+          # Fetch by qualified name from a temporary tap. Homebrew no longer
+          # resolves arbitrary installed .brew/ paths as trusted formulae.
+          tap=icfmp/bible-bundle-sources
+          formula_dir="$(brew --repository)/Library/Taps/icfmp/homebrew-bible-bundle-sources/Formula"
+          mkdir -p "$formula_dir" out/corresponding-source/recipes
+          recipes=()
+          while IFS=$'\t' read -r name version; do
+            keg=$(realpath "$(brew --prefix "$name")")
+            test "$(basename "$keg")" = "$version"
+            recipe="$keg/.brew/$name.rb"
+            cp "$recipe" "out/corresponding-source/recipes/$name.rb"
+            # Homebrew reserves this version-bump metadata for official taps.
+            sed '/^[[:space:]]*no_autobump! /d' "$recipe" > "$formula_dir/$name.rb"
+            recipes+=("$tap/$name")
+          done < out/BREW_RUNTIME.tsv
+          if brew command trust > /dev/null 2>&1; then
+            brew trust --tap "$tap"
+          fi
+          brew fetch --build-from-source --retry --formula "${recipes[@]}"
+          mv "$HOMEBREW_CACHE/downloads" out/corresponding-source/homebrew
+          mv out/upstream out/corresponding-source/upstream
+          cp out/Bible-source.tar.gz out/SOURCE_COMMIT out/BREW_RUNTIME.tsv out/BUILD_TOOLS.json out/corresponding-source/
+          (cd out/corresponding-source && find . -type f -print0 | xargs -0 shasum -a 256 > ../source-digests && mv ../source-digests SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-macos-corresponding-source
+          path: out/corresponding-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-macos-arm64-test
+          path: |
+            out/Bible-arm64-test.dmg
+            out/SOURCE_COMMIT
+            out/MINIMUM_MACOS
+            out/BREW_RUNTIME.tsv
+            out/BUILD_TOOLS.json
+            out/SHA256SUMS
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

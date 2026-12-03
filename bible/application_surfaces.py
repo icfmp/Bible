@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from gi.repository import Adw, Gtk, Pango
 from .i18n import N_, tr
+from .shortcuts import primary_accel
 
 
 def secondary_dialog(dialog, owner) -> None:
@@ -12,7 +13,7 @@ def secondary_dialog(dialog, owner) -> None:
     shortcut = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
     shortcut.add_shortcut(
         Gtk.Shortcut.new(
-            Gtk.ShortcutTrigger.parse_string("<Control>q"),
+            Gtk.ShortcutTrigger.parse_string(primary_accel("q")),
             Gtk.CallbackAction.new(
                 lambda *_: (owner.get_application().activate_action("quit", None), True)[1]
             ),
@@ -37,13 +38,13 @@ def application_menu():
     )
     menu.global_actions = []
     for label, action, icon, shortcut in [
-        ("Library", "translations", "ephy-library-symbolic", "<Control>l"),
-        ("Preferences", "preferences", "emblem-system-symbolic", "<Control>comma"),
+        ("Library", "translations", "ephy-library-symbolic", primary_accel("l")),
+        ("Preferences", "preferences", "emblem-system-symbolic", primary_accel("comma")),
         (
             "Keyboard Shortcuts",
             "shortcuts",
             "preferences-desktop-keyboard-shortcuts-symbolic",
-            "<Control>question",
+            primary_accel("question"),
         ),
         (N_("About Bible"), "about", "help-about-symbolic", ""),
     ]:
@@ -233,7 +234,7 @@ def show_shortcuts(owner):
     window.present()
     owner.shortcuts_window = window
     quit_group = Gtk.ShortcutsGroup(title=tr("Application"))
-    quit_group.add_shortcut(Gtk.ShortcutsShortcut(title=tr("Quit"), accelerator="<Control>q"))
+    quit_group.add_shortcut(Gtk.ShortcutsShortcut(title=tr("Quit"), accelerator=primary_accel("q")))
     section.add_group(quit_group)
     return window
 
@@ -245,7 +246,7 @@ def show_about(owner):
         modal=True,
         application_name="Bible",
         application_icon="io.github.icfmp.Bible",
-        version="0.1.0-beta.1",
+        version="0.1.0-beta.2",
         developer_name="Bible contributors",
         developers=["icfmp"],
         website="https://github.com/icfmp/Bible",
