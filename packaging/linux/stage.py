@@ -180,6 +180,9 @@ def install_shumate(module, cache, work, private, notices, jobs):
     install = work / "shumate-install"
     prepare(module, cache, source)
     flags = f"{os.environ.get('CFLAGS', '')} -ffile-prefix-map={work}=/usr/src/bible-build"
+    # Meson passes the link arguments as CFLAGS to g-ir-scanner. Its temporary
+    # executable needs a PIE object when the distro's linker specs require PIE.
+    links = f"{os.environ.get('LDFLAGS', '')} -fPIE"
     run(
         "meson",
         "setup",
@@ -189,6 +192,7 @@ def install_shumate(module, cache, work, private, notices, jobs):
         "--buildtype=release",
         *module["config-opts"],
         f"-Dc_args={flags.strip()}",
+        f"-Dc_link_args={links.strip()}",
     )
     run("meson", "compile", "-C", build, "-j", jobs)
     run("meson", "install", "-C", build, "--no-rebuild")
@@ -220,8 +224,10 @@ def stage(destination, cache, jobs):
     shutil.copytree(
         ROOT / "bible", private / "bible", ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
     )
-    put(PACKAGING / "linux/bible", prefix / "bin/bible", 0o755)
+    put(PACKAGING / "linux/bible", prefix / "bin/bible-study", 0o755)
     run("python3", "-m", "tools.localization", "build", "--share", share, cwd=ROOT)
+    desktop = share / "applications" / f"{APP_ID}.desktop"
+    desktop.write_text(desktop.read_text().replace("\nExec=bible\n", "\nExec=bible-study\n", 1))
     for path in sorted((PACKAGING / "icons").rglob("*")):
         if path.suffix not in {".svg", ".png"} or not path.name.startswith(APP_ID):
             continue

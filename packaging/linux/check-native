@@ -12,10 +12,10 @@ env_run=(runuser -u nobody -- env "HOME=$profile" "XDG_DATA_HOME=$profile/share"
 
 if [[ "$phase" == install ]]; then
     "${env_run[@]}" /usr/bin/python3 "$here/probe.py" install
-    "${env_run[@]}" LANGUAGE=en xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible
+    "${env_run[@]}" LANGUAGE=en xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible-study
 elif [[ "$phase" == reopen ]]; then
     "${env_run[@]}" /usr/bin/python3 "$here/probe.py" offline
-    "${env_run[@]}" LANGUAGE=fr xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible
+    "${env_run[@]}" LANGUAGE=fr xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible-study
     "${env_run[@]}" /usr/bin/python3 "$here/probe.py" remove
 else
     exit 2

@@ -35,7 +35,7 @@ python3 packaging/linux/stage.py stage "$BIBLE_SOURCE_CACHE" "%{buildroot}"
 %find_lang bible
 
 %files -f bible.lang
-%{_bindir}/bible
+%{_bindir}/bible-study
 %{_prefix}/lib/bible-study/
 %{_datadir}/applications/io.github.icfmp.Bible.desktop
 %{_datadir}/metainfo/io.github.icfmp.Bible.metainfo.xml

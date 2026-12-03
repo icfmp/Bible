@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Install build tools
         run: |
+          # The slim container normally strips all installed message catalogs.
+          printf 'path-include /usr/share/locale/*/LC_MESSAGES/bible.mo\n' > /etc/dpkg/dpkg.cfg.d/zz-bible-locales
           apt-get update
           apt-get -y --no-install-recommends install build-essential debhelper cmake ninja-build swig gettext \
             python3-dev libicu-dev zlib1g-dev libbz2-dev liblzma-dev libzstd-dev ca-certificates curl xz-utils \
@@ -147,6 +149,7 @@ jobs:
           dpkg-query -W > "$GITHUB_WORKSPACE/out/BUILD_PACKAGES.tsv"
       - name: Install without relaxing Snap confinement
         run: |
+          sudo apt-get -y install xdotool
           sudo snap install --dangerous out/bible-study_amd64.snap
           snap connections bible-study
           snap info --verbose bible-study

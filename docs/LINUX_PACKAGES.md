@@ -21,6 +21,9 @@ The Shumate build and Roboto reader fonts use the same upstream sources as
 Flatpak. Versions and hashes are taken from the Flatpak manifest. Compilation
 never substitutes the distro SWORD ABI, which lacks the application patches.
 The DEB and RPM declare the libraries that remain system dependencies.
+The native launcher is `bible-study` so it can coexist with Debian's
+`bible-kjv` command. The graphical application ID remains
+`io.github.icfmp.Bible`.
 
 ## Build from a clean source commit
 

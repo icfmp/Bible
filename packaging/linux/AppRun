@@ -17,4 +17,4 @@ if [ ! -r /etc/ssl/certs/ca-certificates.crt ] && [ -r /etc/pki/tls/certs/ca-bun
     export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/pki/tls/certs/ca-bundle.crt}"
 fi
 
-exec "$prefix/bin/bible" "$@"
+exec "$prefix/bin/bible-study" "$@"
