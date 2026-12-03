@@ -286,7 +286,7 @@ def cached_download(url, cache, progress, cancelled, *, opener=None, downloaded=
 
 
 def run_conversion(
-    archive, metadata, target, phase, cancelled, *, compiler="/app/bin/osis2mod", edition=21
+    archive, metadata, target, phase, cancelled, *, compiler: str | None = None, edition=21
 ) -> None:
     """A separate process owns all temporary Python/native conversion heaps."""
     module_id(edition)
@@ -297,7 +297,7 @@ def run_conversion(
         str(archive),
         str(metadata),
         str(target),
-        compiler,
+        compiler if compiler is not None else os.environ.get("BIBLE_OSIS2MOD", "/app/bin/osis2mod"),
         str(edition),
     ]
     with tempfile.TemporaryFile() as errors:

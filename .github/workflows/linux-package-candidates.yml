@@ -1,0 +1,153 @@
+name: Linux package candidates
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/linux-package-candidates.yml'
+      - 'packaging/linux/**'
+      - 'snap/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-package-candidates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get -y --no-install-recommends install build-essential debhelper cmake ninja-build swig gettext \
+            python3-dev libicu-dev zlib1g-dev libbz2-dev liblzma-dev libzstd-dev ca-certificates curl xz-utils \
+            meson libgtk-4-dev libsoup-3.0-dev libgirepository-2.0-dev git desktop-file-utils
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build DEB and capture build provenance
+        run: |
+          packaging/linux/build-native deb out/deb
+          package=$(find out/deb -maxdepth 1 -name 'bible-study_*_amd64.deb')
+          dpkg-deb --info "$package"
+          apt-get -y --no-install-recommends install "./$package" xvfb xauth xdotool dbus-x11
+          desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
+          install -d -o nobody -g nogroup /tmp/bible-profile
+          runuser -u nobody -- env HOME=/tmp/bible-profile XDG_DATA_HOME=/tmp/bible-profile/share \
+            GSK_RENDERER=cairo xvfb-run -a dbus-run-session -- packaging/linux/check-launch /usr/bin/bible
+          dpkg-query -W > out/deb/BUILD_PACKAGES.tsv
+          (cd out/deb && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../deb-sha256 && mv ../deb-sha256 SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-debian-13-candidate
+          path: out/deb/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Build and execute the Type 2 AppImage
+        run: |
+          apt-get -y --no-install-recommends install squashfs-tools gsettings-desktop-schemas librsvg2-2
+          package=$(find out/deb -maxdepth 1 -name 'bible-study_*_amd64.deb')
+          packaging/linux/build-appimage out/appimage "$package"
+          image=$(realpath out/appimage/*.AppImage)
+          install -d -o nobody -g nogroup /tmp/bible-portable
+          runuser -u nobody -- env HOME=/tmp/bible-portable XDG_DATA_HOME=/tmp/bible-portable/share \
+            GSK_RENDERER=cairo APPIMAGE_EXTRACT_AND_RUN=1 \
+            xvfb-run -a dbus-run-session -- packaging/linux/check-launch "$image"
+          cp out/deb/SOURCE_COMMIT out/deb/bible-study-*.tar.gz out/appimage/
+          cp -a out/deb/upstream/. out/appimage/upstream/
+          # Include exact distro source packages before distributing their bundled binaries.
+          sed 's/^Types: deb$/Types: deb-src/' /etc/apt/sources.list.d/debian.sources \
+            > /etc/apt/sources.list.d/debian-sources.sources
+          apt-get update
+          (
+            mkdir -p out/appimage/upstream/debian
+            cd out/appimage/upstream/debian
+            cut -f3,4 ../../DEBIAN_SOURCES.tsv | sort -u | while IFS=$'\t' read -r name version; do
+              apt-get source --download-only "$name=$version"
+            done
+          )
+          (cd out/appimage && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../appimage-sha256 && mv ../appimage-sha256 SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-appimage-candidate
+          path: out/appimage/
+          retention-days: 30
+          if-no-files-found: error
+
+  rpm:
+    runs-on: ubuntu-24.04
+    container: quay.io/fedora/fedora:44@sha256:d317f1db22b7782036867979e7333f58c81d46a3d9a5ca8e07812118b3373709
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build tools
+        run: |
+          dnf -y --setopt=install_weak_deps=False install rpm-build gcc-c++ cmake ninja-build swig gettext \
+            python3-devel libicu-devel zlib-ng-compat-devel bzip2-devel xz-devel libzstd-devel ca-certificates \
+            curl xz meson gtk4-devel libsoup3-devel gobject-introspection-devel git desktop-file-utils
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and install RPM
+        run: |
+          packaging/linux/build-native rpm out/rpm
+          package=$(find out/rpm -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
+          rpm -qip "$package"
+          dnf -y --setopt=install_weak_deps=False install "./$package" xorg-x11-server-Xvfb xauth xdotool dbus-daemon
+          desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
+          install -d -o nobody -g nobody /tmp/bible-profile
+          runuser -u nobody -- env HOME=/tmp/bible-profile XDG_DATA_HOME=/tmp/bible-profile/share \
+            GSK_RENDERER=cairo xvfb-run -a dbus-run-session -- packaging/linux/check-launch /usr/bin/bible
+          rpm -qa | LC_ALL=C sort > out/rpm/BUILD_PACKAGES.tsv
+          (cd out/rpm && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../rpm-sha256 && mv ../rpm-sha256 SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-fedora-44-candidate
+          path: out/rpm/
+          retention-days: 30
+          if-no-files-found: error
+
+  snap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build a strictly confined Snap candidate
+        run: |
+          sudo snap install snapcraft --classic
+          build=$(mktemp -d)
+          mkdir out
+          python3 -m tools.project_sources "$GITHUB_SHA" "$build/source.tar"
+          tar -xf "$build/source.tar" -C "$build"
+          mv "$build/source.tar" out/
+          printf '%s\n' "$GITHUB_SHA" > out/SOURCE_COMMIT
+          cd "$build"
+          sudo snap run snapcraft --destructive-mode --output "$GITHUB_WORKSPACE/out/bible-study_amd64.snap"
+          sudo chown -R "$(id -u):$(id -g)" "$build" "$GITHUB_WORKSPACE/out"
+          cp -a parts/bible/src/upstream "$GITHUB_WORKSPACE/out/"
+          snap list > "$GITHUB_WORKSPACE/out/BUILD_SNAPS.txt"
+          dpkg-query -W > "$GITHUB_WORKSPACE/out/BUILD_PACKAGES.tsv"
+      - name: Install without relaxing Snap confinement
+        run: |
+          sudo snap install --dangerous out/bible-study_amd64.snap
+          snap connections bible-study
+          snap info --verbose bible-study
+          xvfb-run -a dbus-run-session -- packaging/linux/check-launch snap run bible-study
+          (cd out && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../snap-sha256 && mv ../snap-sha256 SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-core24-snap-candidate
+          path: out/
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+Source: bible-study
+Section: education
+Priority: optional
+Maintainer: Bible contributors <bible@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, swig, gettext,
+ python3-dev, meson, libgtk-4-dev, libsoup-3.0-dev, libgirepository-2.0-dev,
+ libicu-dev, zlib1g-dev, libbz2-dev, liblzma-dev, libzstd-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/icfmp/Bible
+
+Package: bible-study
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3 (>= 3.13~), python3 (<< 3.14),
+ python3-gi, python3-gi-cairo, python3-babel,
+ gir1.2-gtk-4.0 (>= 4.18), gir1.2-adw-1 (>= 1.7), gir1.2-soup-3.0,
+ adwaita-icon-theme, fonts-dejavu-core, fonts-dejavu-extra, iso-codes, ca-certificates
+Recommends: xdg-desktop-portal
+Description: desktop Bible reader and study application
+ Read installed translations, compare passages, search, and keep personal
+ notes and highlights in a native GTK application. Translations and study
+ resources are downloaded separately from the Library.

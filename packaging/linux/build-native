@@ -1,0 +1,55 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+format=$1
+output=$(realpath -m "$2")
+mkdir -p "$output"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("packaging/io.github.icfmp.Bible.metainfo.xml").find("releases/release").attrib["version"])')
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]]
+base=${version%%-*}
+prerelease=${version#"$base"}
+prerelease=${prerelease#-}
+# Native tools understand '~' as earlier than the associated final release.
+package_version="$base${prerelease:+~$prerelease}"
+revision=${BIBLE_PACKAGE_REVISION:-1}
+[[ "$revision" =~ ^[1-9][0-9]*$ ]]
+export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct HEAD)
+export BIBLE_SOURCE_CACHE="$output/upstream"
+python3 packaging/linux/stage.py fetch "$BIBLE_SOURCE_CACHE"
+tree=bible-study-$package_version
+# Always build tracked source at the recorded commit, never an ambient dirty tree.
+source_commit=$(git rev-parse HEAD)
+python3 -m tools.project_sources "$source_commit" "$work/source.tar" --prefix "$tree/"
+gzip -n -c "$work/source.tar" > "$output/$tree.tar.gz"
+printf '%s\n' "$source_commit" > "$output/SOURCE_COMMIT"
+
+case "$format" in
+    deb)
+        tar -xf "$output/$tree.tar.gz" -C "$work"
+        cd "$work/$tree"
+        cp -r packaging/linux/debian debian
+        chmod +x debian/rules
+        date=$(LC_ALL=C date -Ru --date="@$SOURCE_DATE_EPOCH")
+        printf 'bible-study (%s) unstable; urgency=medium\n\n  * Package Bible %s.\n\n -- Bible contributors <bible@users.noreply.github.com>  %s\n' \
+            "$package_version+pkg$revision" "$version" "$date" > debian/changelog
+        dpkg-buildpackage --build=binary --no-sign
+        cp "$work"/bible-study_*.{deb,buildinfo,changes} "$output/"
+        ;;
+    rpm)
+        mkdir -p "$work"/{SOURCES,RPMS,SRPMS}
+        cp "$output/$tree.tar.gz" "$work/SOURCES/"
+        rpmbuild -ba --define "_topdir $work" --define "bible_version $package_version" \
+            --define "bible_release $revision" --define "_buildhost reproducible" \
+            --define 'use_source_date_epoch_as_buildtime 1' \
+            --define 'clamp_mtime_to_source_date_epoch 1' packaging/linux/bible-study.spec
+        cp "$work"/RPMS/*/*.rpm "$work"/SRPMS/*.rpm "$output/"
+        ;;
+    *)
+        printf 'Unknown native package format: %s\n' "$format" >&2
+        exit 2
+        ;;
+esac

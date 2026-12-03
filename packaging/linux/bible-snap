@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+# Revision-independent state survives snap refresh/revert. Keep the desktop
+# extension's integration settings, particularly XDG_RUNTIME_DIR and portals.
+export XDG_DATA_HOME="$SNAP_USER_COMMON/share"
+export XDG_CONFIG_HOME="$SNAP_USER_COMMON/config"
+export XDG_CACHE_HOME="$SNAP_USER_COMMON/cache"
+export XDG_STATE_HOME="$SNAP_USER_COMMON/state"
+export XDG_DATA_DIRS="$SNAP/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
+export PYTHONPATH="$SNAP/usr/lib/python3/dist-packages${PYTHONPATH:+:$PYTHONPATH}"
+exec "$SNAP/usr/bin/bible" "$@"

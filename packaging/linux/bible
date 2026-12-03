@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+prefix=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+private=$prefix/lib/bible-study
+export PYTHONPATH="$private${PYTHONPATH:+:$PYTHONPATH}"
+export LD_LIBRARY_PATH="$private${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GI_TYPELIB_PATH="$private/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+export BIBLE_LOCALEDIR="$prefix/share/locale"
+export BIBLE_OSIS2MOD="$private/osis2mod"
+export PYTHONDONTWRITEBYTECODE=1
+exec "${BIBLE_PYTHON:-/usr/bin/python3}" -m bible "$@"

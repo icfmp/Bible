@@ -7,6 +7,7 @@ from typing import NotRequired, TypedDict
 from functools import lru_cache
 import gettext
 import json
+import os
 from pathlib import Path
 import re
 from babel import Locale, UnknownLocaleError
@@ -60,8 +61,11 @@ class _IsoLanguage(TypedDict):
 @lru_cache(maxsize=1)
 def iso_languages() -> dict[str, _IsoLanguage]:
     """Cache installed ISO 639-3 metadata from the application or system share directory."""
-    for root in [Path("/app/share"), Path("/usr/share")]:
-        path = root / "iso-codes/json/iso_639-3.json"
+    data_dirs = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    for root in ("/app/share", *data_dirs.split(os.pathsep), "/usr/share"):
+        if not Path(root).is_absolute():
+            continue
+        path = Path(root) / "iso-codes/json/iso_639-3.json"
         if path.is_file():
             values = json.loads(path.read_text())["639-3"]
             return {
