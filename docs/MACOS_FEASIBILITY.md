@@ -7,7 +7,8 @@ The diagnostic branch contains an isolated native CI probe and this review.
 
 ## Initial target
 
-Target Apple Silicon and macOS 15 first. The runner is macOS 15.8.2 ARM64.
+Target Apple Silicon and macOS 15 first. The diagnostic runners were
+macOS 15.8.2 and 26.7.2 ARM64.
 Homebrew supplies GTK4, libadwaita, PyGObject and Shumate bottles for
 ARM64 Sequoia. GTK uses the native Quartz backend. Homebrew is suitable
 for this feasibility probe. For distribution, record and pin all build inputs
@@ -27,11 +28,17 @@ Mach-O deployment targets. Intel requires separate builds and acceptance.
   `fsync`, and Darwin's atomic exchange with inode preservation.
 - The first SWORD build reached Apple Clang and failed on the legacy FTP
   declarations. The follow-up probe adjusts only the FTP files in its
-  temporary upstream source tree. Its results are tracked in the second run.
-  The full Bible window and SWORD-dependent paths still need this result.
+  temporary upstream source tree. On macOS 26.7.2 it built the patched
+  SWORD binding and `osis2mod` as ARM64 Mach-O files, read an OSIS verse key
+  and resolved Bible's native source-index symbol from the binding.
+- On the same macOS 26.7.2 runner, Bible downloaded and installed the KJV
+  and MHC from CrossWire, read a chapter and a commentary entry through
+  SWORD, and found John 3:16 through its search subprocess. The application
+  presented its GTK window and loaded its French catalog. These are native
+  integration and window-launch checks from a developer environment.
 
 [Initial run](https://github.com/icfmp/Bible/actions/runs/47133275555) ·
-[Follow-up run](https://github.com/icfmp/Bible/actions/runs/47134502085)
+[Successful ARM64 follow-up](https://github.com/icfmp/Bible/actions/runs/47136708191)
 
 ## Findings and proposed changes
 
@@ -76,10 +83,11 @@ Mach-O deployment targets. Intel requires separate builds and acceptance.
 
 ## Review decision
 
-The measured native GTK and filesystem behavior supports a focused Apple
-Silicon prototype using the shared application and Bible engine. Confirm
-the patched SWORD build and live application probe before committing to the
-bundle work. Finder installation, the minimum deployment floor, Retina,
+Recommend proceeding to an Apple Silicon bundle prototype using the shared
+application and Bible engine. The probes support targeted Darwin adaptations.
+The full SWORD and Bible run was completed on macOS 26.7.2. The macOS 15
+follow-up was canceled while queued once the alternate runner became
+available. Finder installation, the minimum deployment floor, Retina,
 VoiceOver, notarization and upgrade acceptance remain release gates. This
-review provides a decision point for #299. It changes no application code
-and supplies no installer.
+review provides a decision point for #299. Application implementation and
+installer distribution are subsequent phases.
