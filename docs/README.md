@@ -10,7 +10,7 @@ The [public wiki](https://github.com/icfmp/Bible/wiki) is the user manual.
 | Check approved requirements or the roadmap | [Product requirements (French)](CAHIER_DES_CHARGES.md) and [roadmap (French)](FEUILLE_DE_ROUTE.md) |
 | Contribute Python or interface translations | [Python style](PYTHON_STYLE.md) and [localization](LOCALIZATION.md) |
 | Validate and deliver a change | [Validation and delivery](VALIDATION.md) |
-| Understand Flatpak distribution and source availability | [Signed alpha channel](CANAL_ALPHA_FLATPAK.md) |
+| Understand Flatpak distribution and source availability | [Signed Flatpak channel](CANAL_ALPHA_FLATPAK.md) |
 | Edit or maintain user help | [Wiki publishing](WIKI_PUBLISHING.md) |
 
 The requirements and roadmap retain their approved wording. GitHub issues track

@@ -1,9 +1,9 @@
 # Interface translations
 
 English is the source language. French and the eight additional catalogues
-are enabled in the alpha configuration. The additional translations each
+are enabled in the public prerelease. The additional translations each
 cover the 665 messages extracted when introduced. They remain open to human
-review and corrections from alpha users.
+review and corrections from beta users.
 
 | Interface locale | Human language review for the new catalogue |
 | --- | --- |

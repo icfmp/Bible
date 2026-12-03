@@ -245,7 +245,7 @@ def show_about(owner):
         modal=True,
         application_name="Bible",
         application_icon="io.github.icfmp.Bible",
-        version="0.1.0-alpha",
+        version="0.1.0-beta.1",
         developer_name="Bible contributors",
         developers=["icfmp"],
         website="https://github.com/icfmp/Bible",

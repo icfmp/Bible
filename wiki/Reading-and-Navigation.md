@@ -44,13 +44,13 @@ Tabs let you keep different passages available while you study. For example, you
 - `Ctrl+T` — open a new tab.
 - `Ctrl+W` — close the current tab.
 
-The application saves its reading session so it can restore your tabs and selected passages when you return, subject to the usual limitations of alpha software.
+The application saves its reading session so it can restore your tabs and selected passages when you return, subject to the usual limitations of beta software.
 
 ## Read another translation
 
 Bible can use different downloaded translations. Open **Library** (`Ctrl+L`) to obtain additional versions.
 
-A **Compare translations** control is available in the reader. It helps you view an additional translation alongside the current passage. Its presentation and behavior may continue to evolve during alpha.
+A **Compare translations** control is available in the reader. It helps you view an additional translation alongside the current passage. Its presentation and behavior may continue to evolve during beta.
 
 ![Parallel Bible reading with two translations side by side](https://raw.githubusercontent.com/icfmp/Bible/main/wiki/images/reading-parallel.png)
 
