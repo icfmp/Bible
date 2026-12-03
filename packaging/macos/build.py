@@ -173,7 +173,8 @@ def write_typelibs(resources: Path, libdirs: Libraries, gir_dirs: list[Path], wo
     gir_stage.mkdir()
     typelib = resources / "girepository-1.0"
     typelib.mkdir()
-    pending = ["Adw-1", "Gtk-4.0", "Shumate-1.0"]
+    # GIO loads its Unix typelibs at runtime outside the static GIR includes.
+    pending = ["Adw-1", "Gtk-4.0", "Shumate-1.0", "GLibUnix-2.0", "GioUnix-2.0"]
     patched: set[str] = set()
     while pending:
         name = pending.pop()
