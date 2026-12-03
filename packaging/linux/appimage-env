@@ -1,0 +1,21 @@
+# Common AppImage runtime environment, sourced with prefix set to AppDir/usr.
+export BIBLE_PYTHON="$prefix/bin/python3"
+export PYTHONHOME="$prefix"
+export PYTHONPATH="$prefix/lib/python3/dist-packages${PYTHONPATH:+:$PYTHONPATH}"
+export LD_LIBRARY_PATH="$prefix/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GI_TYPELIB_PATH="$prefix/lib/x86_64-linux-gnu/girepository-1.0"
+export GSETTINGS_SCHEMA_DIR="$prefix/share/glib-2.0/schemas"
+export GIO_EXTRA_MODULES="$prefix/lib/x86_64-linux-gnu/gio/modules"
+export XDG_DATA_DIRS="$prefix/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export FONTCONFIG_FILE="${FONTCONFIG_FILE:-$prefix/etc/bible-fonts.conf}"
+
+# The bundled Debian OpenSSL otherwise looks for /usr/lib/ssl/cert.pem.
+# Use the host trust bundle even when the path exists as a Fedora symlink.
+if [ -z "${SSL_CERT_FILE:-}" ]; then
+    for ca_bundle in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/cert.pem; do
+        if [ -r "$ca_bundle" ]; then
+            export SSL_CERT_FILE="$ca_bundle"
+            break
+        fi
+    done
+fi

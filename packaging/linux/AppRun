@@ -2,20 +2,5 @@
 set -eu
 
 prefix="$APPDIR/usr"
-export BIBLE_PYTHON="$prefix/bin/python3"
-export PYTHONHOME="$prefix"
-export PYTHONPATH="$prefix/lib/python3/dist-packages${PYTHONPATH:+:$PYTHONPATH}"
-export LD_LIBRARY_PATH="$prefix/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export GI_TYPELIB_PATH="$prefix/lib/x86_64-linux-gnu/girepository-1.0"
-export GSETTINGS_SCHEMA_DIR="$prefix/share/glib-2.0/schemas"
-export GIO_EXTRA_MODULES="$prefix/lib/x86_64-linux-gnu/gio/modules"
-export XDG_DATA_DIRS="$prefix/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-export FONTCONFIG_FILE="${FONTCONFIG_FILE:-$prefix/etc/bible-fonts.conf}"
-
-# These are host trust stores. Both locations are useful on the candidate
-# desktop baselines. Do not copy trust settings into the portable image.
-if [ ! -r /etc/ssl/certs/ca-certificates.crt ] && [ -r /etc/pki/tls/certs/ca-bundle.crt ]; then
-    export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/pki/tls/certs/ca-bundle.crt}"
-fi
-
+. "$prefix/lib/bible-study/appimage-env"
 exec "$prefix/bin/bible-study" "$@"
