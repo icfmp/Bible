@@ -151,6 +151,7 @@ def build_shumate(module: dict, downloads: Path, work: Path, jobs: str) -> Path:
     build = work / "shumate-build"
     stage = work / "shumate-install"
     upstream(module, downloads, source)
+    cairo = Path(output("brew", "--prefix", "cairo").strip())
     run(
         "meson",
         "setup",
@@ -158,6 +159,7 @@ def build_shumate(module: dict, downloads: Path, work: Path, jobs: str) -> Path:
         source,
         f"--prefix={stage}",
         "--buildtype=release",
+        f"-Dc_args=-I{cairo / 'include'}",
         *module["config-opts"],
     )
     run("meson", "compile", "-C", build, "-j", jobs)
@@ -219,6 +221,12 @@ def build_resources(
     for source in (brew_prefix / "share/glib-2.0/schemas").glob("*.xml"):
         install(source, share / "glib-2.0/schemas" / source.name)
     run("glib-compile-schemas", share / "glib-2.0/schemas")
+    gio = resources / "gio-modules"
+    for source in (brew_prefix / "opt/glib-networking/lib/gio/modules").glob("libgio*.so"):
+        install(source, gio / source.name)
+    if not any(gio.glob("libgiognutls.*")):
+        raise FileNotFoundError("The GTK HTTPS backend is missing")
+    run("gio-querymodules", gio)
     iso = work / "iso-codes"
     upstream(modules["iso-codes"], downloads, iso)
     install(iso / "data/iso_639-3.json", share / "iso-codes/json/iso_639-3.json")
@@ -260,7 +268,7 @@ def build_resources(
                 install(candidate, resources / "licenses" / folder / candidate.name)
 
 
-def metadata(contents: Path) -> None:
+def metadata(contents: Path, minimum_macos: str) -> None:
     """Keep the bundle identifier and version aligned with the application."""
     version = ET.parse(PACKAGING / f"{APP_ID}.metainfo.xml").find("releases/release")
     value = version.attrib["version"]
@@ -272,11 +280,11 @@ def metadata(contents: Path) -> None:
         "CFBundleIconFile": "Bible.icns",
         "CFBundlePackageType": "APPL",
         "CFBundleShortVersionString": value.split("-", 1)[0],
-        "CFBundleVersion": "1",
+        "CFBundleVersion": os.environ.get("GITHUB_RUN_NUMBER", "1"),
         "CFBundleDevelopmentRegion": "en",
         "CFBundleLocalizations": ["en", "fr"],
         "CFBundleInfoDictionaryVersion": "6.0",
-        "LSMinimumSystemVersion": MAC_TARGET,
+        "LSMinimumSystemVersion": minimum_macos,
         "NSHighResolutionCapable": True,
     }
     (contents / "Info.plist").write_bytes(plistlib.dumps(data))
@@ -323,7 +331,6 @@ def main() -> None:
             modules["libshumate"], downloads, work, os.environ.get("BIBLE_BUILD_JOBS", "3")
         )
         build_resources(modules, downloads, work, resources, homebrew, site)
-        metadata(contents)
         config = Path(sys.executable).with_name(f"{prefix}-config")
         flags = shlex.split(output(config, "--embed", "--ldflags"))
         run(
@@ -351,7 +358,10 @@ def main() -> None:
             if path.is_file() and is_macho(path):
                 libraries.binary(path, path)
         libraries.close()
+        minimum = libraries.minimum_macos(MAC_TARGET)
+        metadata(contents, minimum)
         libraries.audit_and_sign()
+        (destination / "MINIMUM_MACOS").write_text(minimum + "\n")
         receipt = destination / "BREW_RUNTIME.tsv"
         cellar = (homebrew / "Cellar").resolve()
         formulae = {
@@ -359,6 +369,8 @@ def main() -> None:
             for p in libraries.sources.values()
             if p.is_relative_to(cellar)
         }
+        for name in ("pygobject3", "py3cairo", "ca-certificates", "glib-networking"):
+            formulae.add((homebrew / "opt" / name).resolve().relative_to(cellar).parts[:2])
         receipt.write_text("".join(f"{name}\t{version}\n" for name, version in sorted(formulae)))
     (destination / "SOURCE_COMMIT").write_text(output("git", "rev-parse", "HEAD"))
 

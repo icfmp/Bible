@@ -131,3 +131,14 @@ class Libraries:
             run("codesign", "--force", "--sign", "-", path)
         run("codesign", "--force", "--sign", "-", self.bundle)
         run("codesign", "--verify", "--deep", "--strict", self.bundle)
+
+    def minimum_macos(self, floor: str) -> str:
+        """Use the highest deployment version required by the assembled code."""
+        versions = [floor]
+        for path in self.sources:
+            commands = output("otool", "-l", path)
+            versions.extend(re.findall(r"^\s*minos\s+([0-9.]+)$", commands, re.MULTILINE))
+            versions.extend(
+                re.findall(r"cmd LC_VERSION_MIN_MACOSX\s+cmdsize \d+\s+version ([0-9.]+)", commands)
+            )
+        return max(versions, key=lambda version: tuple(int(part) for part in version.split(".")))

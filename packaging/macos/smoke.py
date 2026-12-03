@@ -62,7 +62,7 @@ def main() -> None:
         assert notes.passage("KJV", "John.3.16")[0].body == "Bundle retention check"
     elif mode == "window":
         from bible.ui import Application
-        from gi.repository import Gdk, GLib
+        from gi.repository import Gdk, Gio, GLib
 
         app = Application()
         checked = []
@@ -71,13 +71,16 @@ def main() -> None:
             window = app.get_active_window()
             if window is not None and window.get_mapped():
                 checked.append(window.get_title())
+                names = {family.get_name() for family in window.get_pango_context().list_families()}
+                checked.extend(sorted(names & {"Roboto", "Roboto Serif"}))
             app.request_quit()
             return False
 
         GLib.timeout_add_seconds(3, verify)
         assert app.run(["Bible"]) == 0
-        assert checked == ["Bible"], checked
+        assert checked == ["Bible", "Roboto", "Roboto Serif"], checked
         assert "Macos" in type(Gdk.Display.get_default()).__name__
+        assert Gio.TlsBackend.get_default().supports_tls()
         (profile / "window-verified").write_text("PASS\n")
     else:
         raise ValueError(f"Unknown packaging smoke mode: {mode}")

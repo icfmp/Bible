@@ -16,19 +16,19 @@ jobs:
   arm64:
     runs-on: macos-26
     timeout-minutes: 22
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install native build tools
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
-          HOMEBREW_NO_INSTALL_CLEANUP: '1'
         run: |
           set -euo pipefail
           sw_vers
           test "$(uname -m)" = arm64
-          brew install libadwaita libshumate pygobject3 swig gettext ninja meson cmake
+          brew install libadwaita libshumate pygobject3 glib-networking swig gettext ninja meson cmake
           init=$(find "$(brew --prefix pygobject3)/lib" -path '*/site-packages/gi/__init__.py' -print -quit)
           site=${init%/gi/__init__.py}
           python_name=$(basename "$(dirname "$site")")
@@ -72,18 +72,40 @@ jobs:
           open -W -n "$relocated" --args -c "$code" "$probe" window
           test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
           echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
-          (cd out && shasum -a 256 Bible-arm64-test.dmg Bible-source.tar.gz SOURCE_COMMIT BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
+          (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
+      - name: Collect corresponding source and recipes for the bundled runtime
+        run: |
+          set -euo pipefail
+          export HOMEBREW_CACHE="$RUNNER_TEMP/bible-source-cache"
+          mkdir -p out/corresponding-source/recipes
+          formulae=()
+          while IFS=$'\t' read -r name version; do
+            test "$(basename "$(realpath "$(brew --prefix "$name")")")" = "$version"
+            formulae+=("$name")
+            brew cat --formula "$name" > "out/corresponding-source/recipes/$name.rb"
+          done < out/BREW_RUNTIME.tsv
+          brew fetch --build-from-source --retry --formula "${formulae[@]}"
+          mv "$HOMEBREW_CACHE/downloads" out/corresponding-source/homebrew
+          mv out/upstream out/corresponding-source/upstream
+          cp out/Bible-source.tar.gz out/SOURCE_COMMIT out/BREW_RUNTIME.tsv out/BUILD_TOOLS.json out/corresponding-source/
+          (cd out/corresponding-source && find . -type f -print0 | xargs -0 shasum -a 256 > ../source-digests && mv ../source-digests SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-macos-corresponding-source
+          path: out/corresponding-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: bible-macos-arm64-test
           path: |
             out/Bible-arm64-test.dmg
-            out/Bible-source.tar.gz
             out/SOURCE_COMMIT
+            out/MINIMUM_MACOS
             out/BREW_RUNTIME.tsv
             out/BUILD_TOOLS.json
             out/SHA256SUMS
-            out/upstream/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error

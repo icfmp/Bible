@@ -51,8 +51,10 @@ int main(int argc, char **argv)
     *strrchr(contents, '/') = '\0'; /* Contents */
     set_bundle_path("PYTHONHOME", contents, "Resources/python", 1);
     set_bundle_path("GI_TYPELIB_PATH", contents, "Resources/girepository-1.0", 1);
+    set_bundle_path("GIO_EXTRA_MODULES", contents, "Resources/gio-modules", 1);
     set_bundle_path("GSETTINGS_SCHEMA_DIR", contents, "Resources/share/glib-2.0/schemas", 1);
     set_bundle_path("XDG_DATA_DIRS", contents, "Resources/share", 1);
+    set_bundle_path("BIBLE_SHAREDIR", contents, "Resources/share", 1);
     set_bundle_path("BIBLE_LOCALEDIR", contents, "Resources/share/locale", 1);
     set_bundle_path("BIBLE_OSIS2MOD", contents, "MacOS/osis2mod", 1);
     set_bundle_path("SSL_CERT_FILE", contents, "Resources/cert.pem", 0);
@@ -64,10 +66,13 @@ int main(int argc, char **argv)
     unsetenv("__PYVENV_LAUNCHER__");
 
     // Keep sys.executable usable by the existing isolated Python workers.
-    if (argc > 1 && (!strcmp(argv[1], "-m") || !strcmp(argv[1], "-c"))) {
+    if (argc > 1 && !strcmp(argv[1], "-m")) {
         return Py_BytesMain(argc, argv);
     }
     register_reading_fonts(contents);
+    if (argc > 1 && !strcmp(argv[1], "-c")) {
+        return Py_BytesMain(argc, argv);
+    }
     char **arguments = calloc(argc + 3, sizeof(*arguments));
     if (!arguments) {
         return 1;
