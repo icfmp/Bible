@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+
+profile=$1
+phase=$2
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+env_run=(runuser -u nobody -- env "HOME=$profile" "XDG_DATA_HOME=$profile/share"
+    "XDG_CONFIG_HOME=$profile/config" "XDG_CACHE_HOME=$profile/cache" GTK_A11Y=none
+    BIBLE_LOCALEDIR=/usr/share/locale PYTHONPATH=/usr/lib/bible-study
+    LD_LIBRARY_PATH=/usr/lib/bible-study GI_TYPELIB_PATH=/usr/lib/bible-study/girepository-1.0
+    PYTHONDONTWRITEBYTECODE=1 GSK_RENDERER=cairo)
+
+if [[ "$phase" == install ]]; then
+    "${env_run[@]}" /usr/bin/python3 "$here/probe.py" install
+    "${env_run[@]}" LANGUAGE=en xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible
+elif [[ "$phase" == reopen ]]; then
+    "${env_run[@]}" /usr/bin/python3 "$here/probe.py" offline
+    "${env_run[@]}" LANGUAGE=fr xvfb-run -a dbus-run-session -- "$here/check-launch" /usr/bin/bible
+    "${env_run[@]}" /usr/bin/python3 "$here/probe.py" remove
+else
+    exit 2
+fi

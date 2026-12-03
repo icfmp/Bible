@@ -31,3 +31,8 @@ The local archive contains tracked files from the selected commit. For changes
 still in the working tree, use the source launch or make a local commit before
 creating the archive. For public packages, follow the [signed alpha channel
 procedure](CANAL_ALPHA_FLATPAK.md).
+
+## Additional Linux package candidates
+
+The [Linux package guide](LINUX_PACKAGES.md) covers the DEB, RPM, Snap and
+AppImage candidate baselines, build commands and release checks.

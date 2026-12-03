@@ -46,8 +46,22 @@ def checked_file(cache, source, fetch=False):
         cache.mkdir(parents=True, exist_ok=True)
         download = path.with_suffix(path.suffix + ".part")
         try:
-            run("curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2",
-                "--proto", "=https", "--proto-redir", "=https", "-o", download, source["url"])
+            run(
+                "curl",
+                "--fail",
+                "--silent",
+                "--show-error",
+                "--location",
+                "--retry",
+                "2",
+                "--proto",
+                "=https",
+                "--proto-redir",
+                "=https",
+                "-o",
+                download,
+                source["url"],
+            )
             verify_digest(download, source)
             download.replace(path)
         finally:
@@ -70,11 +84,19 @@ def prepare(module, cache, source_dir):
     for source in module["sources"]:
         match source["type"]:
             case "archive":
-                run("tar", "-xf", checked_file(cache, source), "--strip-components=1",
-                    "-C", source_dir)
+                run(
+                    "tar",
+                    "-xf",
+                    checked_file(cache, source),
+                    "--strip-components=1",
+                    "-C",
+                    source_dir,
+                )
             case "file":
-                put(PACKAGING / source["path"], source_dir / source.get("dest", ".")
-                    / Path(source["path"]).name)
+                put(
+                    PACKAGING / source["path"],
+                    source_dir / source.get("dest", ".") / Path(source["path"]).name,
+                )
             case "patch":
                 run("patch", "--batch", "-p1", "-i", PACKAGING / source["path"], cwd=source_dir)
             case _:
@@ -87,11 +109,22 @@ def install_sword(module, cache, work, private, notices, jobs):
     build = work / "sword-build"
     install = work / "sword-install"
     prepare(module, cache, source)
-    run("cmake", "-S", source, "-B", build, "-G", "Ninja", *module["config-opts"],
-        "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_INSTALL_PREFIX={install}",
-        "-DCMAKE_INSTALL_LIBDIR=lib", "-DCMAKE_INSTALL_RPATH=$ORIGIN",
+    run(
+        "cmake",
+        "-S",
+        source,
+        "-B",
+        build,
+        "-G",
+        "Ninja",
+        *module["config-opts"],
+        "-DCMAKE_BUILD_TYPE=Release",
+        f"-DCMAKE_INSTALL_PREFIX={install}",
+        "-DCMAKE_INSTALL_LIBDIR=lib",
+        "-DCMAKE_INSTALL_RPATH=$ORIGIN",
         "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON",
-        f"-DCMAKE_CXX_FLAGS=-ffile-prefix-map={work}=/usr/src/bible-build")
+        f"-DCMAKE_CXX_FLAGS=-ffile-prefix-map={work}=/usr/src/bible-build",
+    )
     run("cmake", "--build", build, "--parallel", jobs, "--target", "sword", "osis2mod")
     # Locate the versioned shared object in CMake's build tree. No system
     # libsword or unversioned development link is installed on the host.
@@ -100,14 +133,38 @@ def install_sword(module, cache, work, private, notices, jobs):
         shutil.copy2(path, private / path.name, follow_symlinks=False)
     put(next(build.rglob("osis2mod")), private / "osis2mod", 0o755)
     wrapper = build / "Sword.cxx"
-    run("swig", "-w451,402", "-shadow", "-c++", "-python",
-        f"-I{source / 'bindings/swig'}", f"-I{source / 'include'}",
-        "-outdir", private, "-o", wrapper, source / "bindings/swig/sword.i")
+    run(
+        "swig",
+        "-w451,402",
+        "-shadow",
+        "-c++",
+        "-python",
+        f"-I{source / 'bindings/swig'}",
+        f"-I{source / 'include'}",
+        "-outdir",
+        private,
+        "-o",
+        wrapper,
+        source / "bindings/swig/sword.i",
+    )
     includes = subprocess.check_output(["python3-config", "--includes"], text=True).split()
-    run("c++", "-std=c++17", "-shared", "-fPIC", "-O2",
+    run(
+        "c++",
+        "-std=c++17",
+        "-shared",
+        "-fPIC",
+        "-O2",
         f"-ffile-prefix-map={work}=/usr/src/bible-build",
-        *includes, f"-I{source / 'include'}", f"-I{source / 'bindings/swig'}", wrapper,
-        f"-L{library.parent}", "-lsword", "-Wl,-rpath,$ORIGIN", "-o", private / "_Sword.so")
+        *includes,
+        f"-I{source / 'include'}",
+        f"-I{source / 'bindings/swig'}",
+        wrapper,
+        f"-L{library.parent}",
+        "-lsword",
+        "-Wl,-rpath,$ORIGIN",
+        "-o",
+        private / "_Sword.so",
+    )
     put(source / "LICENSE", notices / "sword/LICENSE")
 
 
@@ -117,14 +174,24 @@ def install_shumate(module, cache, work, private, notices, jobs):
     build = work / "shumate-build"
     install = work / "shumate-install"
     prepare(module, cache, source)
-    run("meson", "setup", build, source, f"--prefix={install}", "--buildtype=release",
-        *module["config-opts"], f"-Dc_args=-ffile-prefix-map={work}=/usr/src/bible-build")
+    run(
+        "meson",
+        "setup",
+        build,
+        source,
+        f"--prefix={install}",
+        "--buildtype=release",
+        *module["config-opts"],
+        f"-Dc_args=-ffile-prefix-map={work}=/usr/src/bible-build",
+    )
     run("meson", "compile", "-C", build, "-j", jobs)
     run("meson", "install", "-C", build, "--no-rebuild")
     for path in (install / "lib").glob("libshumate-1.0.so.*"):
         shutil.copy2(path, private / path.name, follow_symlinks=False)
-    put(install / "lib/girepository-1.0/Shumate-1.0.typelib",
-        private / "girepository-1.0/Shumate-1.0.typelib")
+    put(
+        install / "lib/girepository-1.0/Shumate-1.0.typelib",
+        private / "girepository-1.0/Shumate-1.0.typelib",
+    )
     put(source / "COPYING", notices / "libshumate/COPYING")
 
 
@@ -144,8 +211,9 @@ def stage(destination, cache, jobs):
     private = prefix / "lib/bible-study"
     share = prefix / "share"
     notices = share / "doc/bible-study"
-    shutil.copytree(ROOT / "bible", private / "bible",
-                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    shutil.copytree(
+        ROOT / "bible", private / "bible", ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
+    )
     put(PACKAGING / "linux/bible", prefix / "bin/bible", 0o755)
     run("python3", "-m", "tools.localization", "build", "--share", share, cwd=ROOT)
     for path in sorted((PACKAGING / "icons").rglob("*")):
@@ -157,8 +225,11 @@ def stage(destination, cache, jobs):
         put(path, share / "icons/hicolor" / relative)
     put(ROOT / "LICENSE", notices / "LICENSE")
     put(ROOT / "THIRD_PARTY_NOTICES.md", notices / "THIRD_PARTY_NOTICES.md")
-    for directory, license_name in (("jsword", "COPYING.LESSER"), ("libpalaso", "LICENSE"),
-                                    ("icon-development-kit", "COPYING.md")):
+    for directory, license_name in (
+        ("jsword", "COPYING.LESSER"),
+        ("libpalaso", "LICENSE"),
+        ("icon-development-kit", "COPYING.md"),
+    ):
         for name in (license_name, "provenance.json"):
             put(ROOT / "third_party" / directory / name, notices / directory / name)
     modules = manifest()
@@ -168,8 +239,13 @@ def stage(destination, cache, jobs):
         install_shumate(modules["libshumate"], cache, work, private, notices, jobs)
     install_fonts(modules["reader-fonts"], cache, share, notices)
     env = dict(os.environ, PYTHONPATH=str(private), PYTHONDONTWRITEBYTECODE="1")
-    run("python3", "-c", 'import Sword; assert Sword.VerseKey("Gen.1.1").getOSISRef() == "Gen.1.1"; '
-        'assert hasattr(Sword.SWMgr, "getModule")', env=env)
+    run(
+        "python3",
+        "-c",
+        'import Sword; assert Sword.VerseKey("Gen.1.1").getOSISRef() == "Gen.1.1"; '
+        'assert hasattr(Sword.SWMgr, "getModule")',
+        env=env,
+    )
 
 
 def main():

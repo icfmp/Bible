@@ -34,14 +34,17 @@ jobs:
           persist-credentials: false
       - name: Build DEB and capture build provenance
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           packaging/linux/build-native deb out/deb
           package=$(find out/deb -maxdepth 1 -name 'bible-study_*_amd64.deb')
           dpkg-deb --info "$package"
           apt-get -y --no-install-recommends install "./$package" xvfb xauth xdotool dbus-x11
           desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
           install -d -o nobody -g nogroup /tmp/bible-profile
-          runuser -u nobody -- env HOME=/tmp/bible-profile XDG_DATA_HOME=/tmp/bible-profile/share \
-            GSK_RENDERER=cairo xvfb-run -a dbus-run-session -- packaging/linux/check-launch /usr/bin/bible
+          packaging/linux/check-native /tmp/bible-profile install
+          apt-get -y remove bible-study
+          apt-get -y --no-install-recommends install "./$package"
+          packaging/linux/check-native /tmp/bible-profile reopen
           dpkg-query -W > out/deb/BUILD_PACKAGES.tsv
           (cd out/deb && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../deb-sha256 && mv ../deb-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
@@ -99,14 +102,17 @@ jobs:
           persist-credentials: false
       - name: Build and install RPM
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           packaging/linux/build-native rpm out/rpm
           package=$(find out/rpm -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
           rpm -qip "$package"
           dnf -y --setopt=install_weak_deps=False install "./$package" xorg-x11-server-Xvfb xauth xdotool dbus-daemon
           desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
           install -d -o nobody -g nobody /tmp/bible-profile
-          runuser -u nobody -- env HOME=/tmp/bible-profile XDG_DATA_HOME=/tmp/bible-profile/share \
-            GSK_RENDERER=cairo xvfb-run -a dbus-run-session -- packaging/linux/check-launch /usr/bin/bible
+          packaging/linux/check-native /tmp/bible-profile install
+          rpm -e bible-study
+          dnf -y --setopt=install_weak_deps=False install "./$package"
+          packaging/linux/check-native /tmp/bible-profile reopen
           rpm -qa | LC_ALL=C sort > out/rpm/BUILD_PACKAGES.tsv
           (cd out/rpm && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../rpm-sha256 && mv ../rpm-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7

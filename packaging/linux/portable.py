@@ -4,7 +4,6 @@
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 
@@ -15,19 +14,45 @@ PYTHON = f"{sys.version_info.major}.{sys.version_info.minor}"
 # Application-facing data, Python code, and modules that GTK/GI load by name.
 # Shared-library dependencies of these files are picked up by ldd.
 RUNTIME_PACKAGES = (
-    "python3-minimal", f"python{PYTHON}-minimal", f"libpython{PYTHON}-minimal",
-    f"libpython{PYTHON}-stdlib", "python3-gi", "python3-gi-cairo", "python3-cairo",
-    "python3-babel", "python-babel-localedata", "iso-codes", "adwaita-icon-theme",
-    "hicolor-icon-theme", "libgtk-4-1", "libgtk-4-common", "libadwaita-1-0",
-    "gir1.2-adw-1", "gir1.2-gtk-4.0", "gir1.2-harfbuzz-0.0", "gir1.2-pango-1.0",
-    "gir1.2-glib-2.0", "gir1.2-girepository-2.0", "gir1.2-freedesktop",
-    "gir1.2-gdkpixbuf-2.0", "gir1.2-graphene-1.0", "gir1.2-soup-3.0",
-    "gsettings-desktop-schemas", "glib-networking", "librsvg2-2", "dconf-gsettings-backend",
+    "python3-minimal",
+    f"python{PYTHON}-minimal",
+    f"libpython{PYTHON}-minimal",
+    f"libpython{PYTHON}-stdlib",
+    "python3-gi",
+    "python3-gi-cairo",
+    "python3-cairo",
+    "python3-babel",
+    "python-babel-localedata",
+    "iso-codes",
+    "adwaita-icon-theme",
+    "hicolor-icon-theme",
+    "libgtk-4-1",
+    "libgtk-4-common",
+    "libadwaita-1-0",
+    "gir1.2-adw-1",
+    "gir1.2-gtk-4.0",
+    "gir1.2-harfbuzz-0.0",
+    "gir1.2-pango-1.0",
+    "gir1.2-glib-2.0",
+    "gir1.2-girepository-2.0",
+    "gir1.2-freedesktop",
+    "gir1.2-gdkpixbuf-2.0",
+    "gir1.2-graphene-1.0",
+    "gir1.2-soup-3.0",
+    "gsettings-desktop-schemas",
+    "glib-networking",
+    "librsvg2-2",
+    "dconf-gsettings-backend",
 )
 PATH_PREFIXES = (
-    "/usr/bin/python3", "/usr/lib/python3", f"/usr/{MULTIARCH}/",
-    "/usr/share/glib-2.0/schemas/", "/usr/share/icons/", "/usr/share/iso-codes/",
-    "/usr/share/python-babel-localedata/", "/usr/share/gtk-4.0/",
+    "/usr/bin/python3",
+    "/usr/lib/python3",
+    f"/usr/{MULTIARCH}/",
+    "/usr/share/glib-2.0/schemas/",
+    "/usr/share/icons/",
+    "/usr/share/iso-codes/",
+    "/usr/share/python-babel-localedata/",
+    "/usr/share/gtk-4.0/",
 )
 # glibc, GL drivers, and user session services must agree with the host.
 HOST_LIBRARY = re.compile(
@@ -59,8 +84,12 @@ def dynamic_libraries(path, private):
     with path.open("rb") as stream:
         if stream.read(4) != b"\x7fELF":
             return
-    result = subprocess.run(["ldd", path], capture_output=True, text=True,
-                            env=dict(os.environ, LD_LIBRARY_PATH=str(private)))
+    result = subprocess.run(
+        ["ldd", path],
+        capture_output=True,
+        text=True,
+        env=dict(os.environ, LD_LIBRARY_PATH=str(private)),
+    )
     if "not found" in result.stdout:
         raise SystemExit(f"Unresolved dependency of {path}:\n{result.stdout}")
     for line in result.stdout.splitlines():
@@ -94,8 +123,9 @@ def bundle(appdir, package_list):
                 (".pyc", ".pyo", "/icon-theme.cache", "/gschemas.compiled", "/giomodule.cache")
             ):
                 copy(path, appdir / name.lstrip("/"))
-    elf_files = sorted(path for path in (appdir / "usr").rglob("*")
-                       if path.is_file() and not path.is_symlink())
+    elf_files = sorted(
+        path for path in (appdir / "usr").rglob("*") if path.is_file() and not path.is_symlink()
+    )
     for path in elf_files:
         for name, source in dynamic_libraries(path, private):
             if HOST_LIBRARY.match(name) or source.is_relative_to(private):
@@ -113,9 +143,14 @@ def bundle(appdir, package_list):
             name = package.partition(":")[0]
             location = Path("/usr/share/doc") / name / "copyright"
             put(location, notices / name / "copyright")
-            run("dpkg-query", "-W", "-f",
+            run(
+                "dpkg-query",
+                "-W",
+                "-f",
                 "${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n",
-                package, stdout=stream)
+                package,
+                stdout=stream,
+            )
             stream.flush()
     put(package_list, notices / "bible-study/appimage-debian-sources.tsv")
 

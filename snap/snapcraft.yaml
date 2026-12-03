@@ -12,12 +12,19 @@ license: GPL-2.0-only
 platforms:
   amd64:
 
+slots:
+  bible-dbus:
+    interface: dbus
+    bus: session
+    name: io.github.icfmp.Bible
+
 apps:
   bible-study:
     command: usr/bin/bible-snap
     desktop: usr/share/applications/io.github.icfmp.Bible.desktop
     extensions: [gnome]
     plugs: [network]
+    slots: [bible-dbus]
 
 parts:
   bible:
