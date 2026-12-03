@@ -117,13 +117,14 @@ jobs:
               else:
                   path = packaging / item["path"]
                   (source / item["dest"] / path.name).write_bytes(path.read_bytes())
-          # The bundled FTP header's POSIX declarations only recognized
-          # __unix__ and VMS. Apple Clang defines __APPLE__ on the runner.
-          ftp = source / "include/ftplib.h"
-          data = ftp.read_bytes()
-          condition = b"#if defined(__unix__) || defined(VMS)"
-          assert data.count(condition) == 1
-          ftp.write_bytes(data.replace(condition, condition + b" || defined(__APPLE__)"))
+          # Apple Clang defines __APPLE__ on the runner. Include Darwin
+          # in the legacy FTP code's existing POSIX declaration and I/O paths.
+          condition = b"defined(__unix__)"
+          for name in ("include/ftplib.h", "src/utilfuns/ftplib.c"):
+              ftp = source / name
+              data = ftp.read_bytes()
+              assert condition in data
+              ftp.write_bytes(data.replace(condition, b"(" + condition + b" || defined(__APPLE__))"))
           source = modules["babel"]["sources"][0]
           with urllib.request.urlopen(source["url"], timeout=30) as response:
               payload = response.read()
