@@ -93,7 +93,8 @@ jobs:
             test "$(basename "$keg")" = "$version"
             recipe="$keg/.brew/$name.rb"
             cp "$recipe" "out/corresponding-source/recipes/$name.rb"
-            cp "$recipe" "$formula_dir/$name.rb"
+            # Homebrew reserves this version-bump metadata for official taps.
+            sed '/^[[:space:]]*no_autobump! /d' "$recipe" > "$formula_dir/$name.rb"
             recipes+=("$tap/$name")
           done < out/BREW_RUNTIME.tsv
           if brew command trust > /dev/null 2>&1; then
