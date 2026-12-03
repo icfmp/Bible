@@ -68,12 +68,16 @@ def main() -> None:
         checked = []
 
         def verify() -> bool:
-            window = app.get_active_window()
-            if window is not None and window.get_mapped():
-                checked.append(window.get_title())
-                names = {family.get_name() for family in window.get_pango_context().list_families()}
-                checked.extend(sorted(names & {"Roboto", "Roboto Serif"}))
-            app.request_quit()
+            try:
+                window = app.get_active_window()
+                if window is not None and window.get_mapped():
+                    checked.append(window.get_title())
+                    names = {
+                        family.get_name() for family in window.get_pango_context().list_families()
+                    }
+                    checked.extend(sorted(names & {"Roboto", "Roboto Serif"}))
+            finally:
+                app.request_quit()
             return False
 
         GLib.timeout_add_seconds(3, verify)

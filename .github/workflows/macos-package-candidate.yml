@@ -69,7 +69,8 @@ jobs:
           "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" install
           "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" reopen
           launchctl setenv BIBLE_PROFILE_DIR "$BIBLE_PROFILE_DIR"
-          open -W -n "$relocated" --args -c "$code" "$probe" window
+          /usr/bin/perl -e 'alarm shift; exec @ARGV' 45 \
+            open -W -n "$relocated" --args -c "$code" "$probe" window
           test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
           echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
           (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)

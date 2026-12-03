@@ -354,9 +354,10 @@ def main() -> None:
         write_typelibs(
             resources, libraries, [shumate / "share/gir-1.0", homebrew / "share/gir-1.0"], work
         )
-        for path in contents.rglob("*"):
-            if path.is_file() and is_macho(path):
-                libraries.binary(path, path)
+        for directory in (macos, resources):
+            for path in directory.rglob("*"):
+                if path.is_file() and is_macho(path):
+                    libraries.binary(path, path)
         libraries.close()
         minimum = libraries.minimum_macos(MAC_TARGET)
         metadata(contents, minimum)

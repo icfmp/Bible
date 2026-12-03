@@ -87,7 +87,7 @@ class Libraries:
         """Read dependent load commands, excluding the dylib's own identity."""
         lines = output("otool", "-L", path).splitlines()[1:]
         names = [line.strip().split(" (compatibility version ", 1)[0] for line in lines]
-        identity = output("otool", "-D", path).splitlines()[1:]
+        identity = {line.strip() for line in output("otool", "-D", path).splitlines()[1:]}
         return [name for name in names if name and name not in identity]
 
     def close(self) -> None:
