@@ -38,6 +38,8 @@ jobs:
         run: |
           set -euo pipefail
           "$BIBLE_BUILD_PYTHON" packaging/macos/build.py out
+          printf 'Bundled minimum macOS: '
+          cat out/MINIMUM_MACOS
           mkdir "$RUNNER_TEMP/bible-disk-image"
           ditto out/Bible.app "$RUNNER_TEMP/bible-disk-image/Bible.app"
           ln -s /Applications "$RUNNER_TEMP/bible-disk-image/Applications"
@@ -60,7 +62,7 @@ jobs:
           codesign --verify --deep --strict "$relocated"
           homebrew=$(brew --prefix)
           sudo mv "$homebrew" "$homebrew.bible-test-disabled"
-          trap 'sudo mv "$homebrew.bible-test-disabled" "$homebrew"; launchctl unsetenv BIBLE_PROFILE_DIR' EXIT
+          trap 'sudo mv "$homebrew.bible-test-disabled" "$homebrew"' EXIT
           export BIBLE_PROFILE_DIR="$RUNNER_TEMP/bible-test-profile"
           export PATH=/usr/bin:/bin:/usr/sbin:/sbin
           unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH GI_TYPELIB_PATH PYTHONPATH SSL_CERT_FILE
@@ -68,9 +70,11 @@ jobs:
           code='import pathlib,sys; p=pathlib.Path(sys.argv[1]); exec(compile(p.read_bytes(), str(p), "exec"))'
           "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" install
           "$relocated/Contents/MacOS/Bible" -c "$code" "$probe" reopen
-          launchctl setenv BIBLE_PROFILE_DIR "$BIBLE_PROFILE_DIR"
-          /usr/bin/perl -e 'alarm shift; exec @ARGV' 45 \
-            open -W -n "$relocated" --args -c "$code" "$probe" window
+          launch_code='import os,sys; os.environ["BIBLE_PROFILE_DIR"]=sys.argv.pop(); '"$code"
+          /usr/bin/perl -e 'alarm shift; exec @ARGV' 45 open -W -n \
+            --stdout "$RUNNER_TEMP/bible-window.log" --stderr "$RUNNER_TEMP/bible-window.log" \
+            "$relocated" --args -c "$launch_code" "$probe" window "$BIBLE_PROFILE_DIR"
+          cat "$RUNNER_TEMP/bible-window.log"
           test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
           echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
           (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
@@ -79,13 +83,15 @@ jobs:
           set -euo pipefail
           export HOMEBREW_CACHE="$RUNNER_TEMP/bible-source-cache"
           mkdir -p out/corresponding-source/recipes
-          formulae=()
+          recipes=()
           while IFS=$'\t' read -r name version; do
-            test "$(basename "$(realpath "$(brew --prefix "$name")")")" = "$version"
-            formulae+=("$name")
-            brew cat --formula "$name" > "out/corresponding-source/recipes/$name.rb"
+            keg=$(realpath "$(brew --prefix "$name")")
+            test "$(basename "$keg")" = "$version"
+            recipe="$keg/.brew/$name.rb"
+            cp "$recipe" "out/corresponding-source/recipes/$name.rb"
+            recipes+=("$recipe")
           done < out/BREW_RUNTIME.tsv
-          brew fetch --build-from-source --retry --formula "${formulae[@]}"
+          brew fetch --build-from-source --retry --formula "${recipes[@]}"
           mv "$HOMEBREW_CACHE/downloads" out/corresponding-source/homebrew
           mv out/upstream out/corresponding-source/upstream
           cp out/Bible-source.tar.gz out/SOURCE_COMMIT out/BREW_RUNTIME.tsv out/BUILD_TOOLS.json out/corresponding-source/

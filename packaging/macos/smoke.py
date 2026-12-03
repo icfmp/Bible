@@ -63,6 +63,9 @@ def main() -> None:
     elif mode == "window":
         from bible.ui import Application
         from gi.repository import Gdk, Gio, GLib
+        from bible.study.place_map import Shumate
+
+        assert hasattr(Shumate, "set_user_agent")
 
         app = Application()
         checked = []

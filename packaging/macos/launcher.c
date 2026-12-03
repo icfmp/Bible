@@ -39,6 +39,27 @@ static void register_reading_fonts(const char *contents)
     }
 }
 
+static void use_preferred_languages(void)
+{
+    if (getenv("LANGUAGE")) {
+        return;
+    }
+    CFArrayRef preferred = CFLocaleCopyPreferredLanguages();
+    if (!preferred) {
+        return;
+    }
+    CFStringRef joined = CFStringCreateByCombiningStrings(
+        kCFAllocatorDefault, preferred, CFSTR(":"));
+    CFRelease(preferred);
+    if (joined) {
+        char value[1024];
+        if (CFStringGetCString(joined, value, sizeof(value), kCFStringEncodingUTF8)) {
+            setenv("LANGUAGE", value, 0);
+        }
+        CFRelease(joined);
+    }
+}
+
 int main(int argc, char **argv)
 {
     char launcher[PATH_MAX], contents[PATH_MAX];
@@ -64,6 +85,7 @@ int main(int argc, char **argv)
     unsetenv("PYTHONPATH");
     unsetenv("PYTHONEXECUTABLE");
     unsetenv("__PYVENV_LAUNCHER__");
+    use_preferred_languages();
 
     // Keep sys.executable usable by the existing isolated Python workers.
     if (argc > 1 && !strcmp(argv[1], "-m")) {
