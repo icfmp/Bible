@@ -210,6 +210,13 @@
       "source_commit": "583b734a3f65385e7aedc469729753bbd5676e19",
       "url": "https://github.com/icfmp/Bible/releases/download/alpha-source-archives/Bible-583b734a3f65385e7aedc469729753bbd5676e19-sources.tar.gz"
     },
+    "Bible-58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7-sources.tar.gz": {
+      "asset_id": 826561525,
+      "bytes": 23705958,
+      "sha256": "5683fb63e0c56e7340ea16abeffe752b2b114af007119207123362f7e0ca05c8",
+      "source_commit": "58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7",
+      "url": "https://github.com/icfmp/Bible/releases/download/alpha-source-archives/Bible-58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7-sources.tar.gz"
+    },
     "Bible-611894cbf0d99b3f0e612f80248d198f0a06398c-sources.tar.gz": {
       "asset_id": 801600737,
       "bytes": 23446730,

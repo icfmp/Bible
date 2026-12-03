@@ -1,13 +1,13 @@
 {
-  "source_commit": "41c4cd4ac6712ca754558871841173bebcb2f3a0",
-  "ci_run": "47046094550",
-  "packaging_revision": "47050805484-1",
-  "flatpak_commit": "33f85a49945307a706ca799393de39955418ee160446844a33e7a72d4ece239a",
+  "source_commit": "58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7",
+  "ci_run": "47074663048",
+  "packaging_revision": "47079984467-1",
+  "flatpak_commit": "0c4863d5f790792f3b70d1ef8f10ac57414115c850f0806f69e01934a27ec31c",
   "ref": "app/io.github.icfmp.Bible/x86_64/alpha",
   "remote": "bible-alpha",
   "signing_fingerprint": "47A17230403EA4953745E6E020EB9FFCCECAFD8F",
-  "source_archive": "Bible-41c4cd4ac6712ca754558871841173bebcb2f3a0-sources.tar.gz",
-  "source_sha256": "cee9cd0719f16bc7a14f485521008dca4919d47f94d2a795ceb99674b43a3f02",
-  "bundle_sha256": "50005ca4913c9d3590313980f8c8ca9221c965ac76d49c9cb6264a2f06c883fa",
-  "source_url": "https://github.com/icfmp/Bible/releases/download/alpha-source-archives/Bible-41c4cd4ac6712ca754558871841173bebcb2f3a0-sources.tar.gz"
+  "source_archive": "Bible-58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7-sources.tar.gz",
+  "source_sha256": "5683fb63e0c56e7340ea16abeffe752b2b114af007119207123362f7e0ca05c8",
+  "bundle_sha256": "59b6b333924442e8f2b461a4592ebcf9722903ac0c84e9a5475243faf5bf2301",
+  "source_url": "https://github.com/icfmp/Bible/releases/download/alpha-source-archives/Bible-58752e57ebb1e9e91bb3f6a5fb48fefc492d9af7-sources.tar.gz"
 }

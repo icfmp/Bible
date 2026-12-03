@@ -1,7 +1,7 @@
 [Flatpak Ref]
 Name=io.github.icfmp.Bible
 Branch=alpha
-Title=Bible — préversion alpha
+Title=Bible
 Url=https://icfmp.github.io/Bible/alpha/repo
 IsRuntime=false
 SuggestRemoteName=bible-alpha
