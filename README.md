@@ -16,9 +16,19 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 - Customize typography, colors and fullscreen reading.
 - Available in ten interface languages. [Translation status](po/README.md)
 
-**Beta software.** Linux x86_64 is currently supported. No Bible translation is bundled, and each resource has its own terms of use.
+**Beta software.** No Bible translation is bundled, and each resource has its own terms of use.
 
-## Install the beta
+## Downloads
+
+| Platform | Packages |
+| --- | --- |
+| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) and [DEB, RPM, Snap and AppImage test builds](https://icfmp.github.io/Bible/#downloads) |
+| macOS 15 or later, Apple Silicon | [Beta DMG, sources and checksums](https://github.com/icfmp/Bible/releases/tag/0.1.0-beta.2) |
+| Windows 11 x86-64 | [Unsigned test installer and checksums](https://icfmp.github.io/Bible/#downloads) |
+
+Test builds hosted on GitHub Actions require a GitHub sign-in. See the [download page](https://icfmp.github.io/Bible/#downloads) for details.
+
+### Install the beta
 
 With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) in your software manager, or run:
 
