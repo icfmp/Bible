@@ -25,10 +25,16 @@ nsis_version=$(pacman -Q mingw-w64-ucrt-x86_64-nsis | cut -d' ' -f2)
   printf '%s\t%s\n' mingw-w64-nsis "$nsis_version"
 } | sort -u > "$sources/MSYS2_SOURCES.tsv"
 
-# Reuse the runner keyring that verified the installed MSYS2 binary packages.
-# Read it directly because pacman-key's permission probe fails on the runner.
-keyring=$(pacman-conf GPGDir)
-gpg --homedir "$keyring" --batch --list-keys > /dev/null
+# Import the installed MSYS2 public keyring into a job-local verifier.
+# The packaged master-key file supplies the trust anchors and revocations.
+keyring=$(mktemp -d)
+trap 'rm -rf -- "$keyring"' EXIT
+msys_keys=/usr/share/pacman/keyrings
+test -r "$msys_keys/msys2-revoked"
+gpg_verify=(timeout --kill-after=5s 30s gpg --no-options --homedir "$keyring" --batch --no-auto-key-retrieve)
+"${gpg_verify[@]}" --import "$msys_keys/msys2.gpg"
+awk -F: 'length($1) == 40 && $1 ~ /^[0-9A-Fa-f]+$/ { print $1 ":6:" }' \
+  "$msys_keys/msys2-trusted" | "${gpg_verify[@]}" --import-ownertrust
 failed=0
 while IFS=$'\t' read -r base version; do
   version=${version%$'\r'}
@@ -42,15 +48,17 @@ while IFS=$'\t' read -r base version; do
   printf 'Verifying %s\n' "$filename"
   for suffix in "" ".sig"; do
     if ! curl --fail --silent --show-error --location --retry 2 \
+      --connect-timeout 12 --max-time 120 \
       --proto '=https' --proto-redir '=https' -o "$destination$suffix" "$endpoint$suffix"; then
       printf 'Missing MSYS2 source input: %s%s\n' "$filename" "$suffix" >&2
       failed=1
       continue 2
     fi
   done
-  if ! signature=$(gpg --homedir "$keyring" --batch --no-auto-key-retrieve --status-fd 1 \
-      --verify "$destination.sig" "$destination") ||
-      ! grep -Eq '^\[GNUPG:\] TRUST_(FULLY|ULTIMATE)( |$)' <<< "$signature"; then
+  if ! signature=$("${gpg_verify[@]}" --status-fd 1 --verify "$destination.sig" "$destination") ||
+      ! grep -Eq '^\[GNUPG:\] TRUST_(FULLY|ULTIMATE)( |$)' <<< "$signature" ||
+      awk '/^\[GNUPG:\] VALIDSIG / { print $3; print $NF }' <<< "$signature" |
+        grep -Fxq -f "$msys_keys/msys2-revoked"; then
     printf 'MSYS2 source signature could not be verified against the trusted runner keys: %s\n' \
       "$filename" >&2
     failed=1
