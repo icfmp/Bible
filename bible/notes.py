@@ -333,11 +333,12 @@ class NoteStore:
             with temporary.open("rb") as stream:
                 os.fsync(stream.fileno())
             os.replace(temporary, destination)
-            descriptor = os.open(directory, os.O_RDONLY)
-            try:
-                os.fsync(descriptor)
-            finally:
-                os.close(descriptor)
+            if os.name != "nt":
+                descriptor = os.open(directory, os.O_RDONLY)
+                try:
+                    os.fsync(descriptor)
+                finally:
+                    os.close(descriptor)
         finally:
             temporary.unlink(missing_ok=True)
 

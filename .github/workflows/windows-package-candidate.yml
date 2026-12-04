@@ -31,6 +31,7 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
+            git
             patch
             curl
             mingw-w64-ucrt-x86_64-gcc
@@ -43,6 +44,11 @@ jobs:
             mingw-w64-ucrt-x86_64-zlib
             mingw-w64-ucrt-x86_64-gtk4
             mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-libshumate
+            mingw-w64-ucrt-x86_64-meson
+            mingw-w64-ucrt-x86_64-gettext-tools
+            mingw-w64-ucrt-x86_64-iso-codes
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
             mingw-w64-ucrt-x86_64-glib-networking
             mingw-w64-ucrt-x86_64-python-gobject
             mingw-w64-ucrt-x86_64-python-cairo
@@ -58,6 +64,22 @@ jobs:
         run: |
           export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
           python packaging/windows/probe.py
+      - name: Build the patched maps library and compile interface catalogues
+        run: |
+          python packaging/windows/build_shumate.py out/shumate
+          python -m tools.localization build --share out/share
+      - name: Exercise the actual Bible window and profile on Windows
+        run: |
+          export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
+          export BIBLE_PROFILE_DIR="$(cygpath -am "$RUNNER_TEMP/Bible profile")"
+          export BIBLE_LOCALEDIR="$(cygpath -am out/share/locale)"
+          export BIBLE_OSIS2MOD="$(cygpath -am out/osis2mod.exe)"
+          export GI_TYPELIB_PATH="$(cygpath -am out/shumate/lib/girepository-1.0)"
+          export BIBLE_SHUMATE_DLL="$(cygpath -am out/shumate/bin/libshumate-1.0-1.dll)"
+          python packaging/windows/smoke.py install
+          python packaging/windows/smoke.py window
+          python packaging/windows/smoke.py reopen
+          python -m unittest tests.test_windows_files -v
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -7,7 +7,7 @@ tree replaces it. Unsupported filesystems/platforms refuse replacement safely.
 
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import ctypes
 import errno
 from datetime import datetime, timezone
@@ -28,6 +28,24 @@ LEASE_TIMEOUT = 5
 _changing = set()
 
 
+def open_lease(root: Path, *, exclusive: bool) -> int:
+    """Lock a directory inode on POSIX or the stable module path on Windows."""
+    if os.name == "nt":
+        from .windows_files import acquire, module_lock_path
+
+        return acquire(module_lock_path(root), exclusive=exclusive)
+    import fcntl
+
+    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+    mode = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
+    try:
+        fcntl.flock(fd, mode | fcntl.LOCK_NB)
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
 def changing(root, value) -> None:
     root = Path(root).resolve()
     if value:
@@ -40,20 +58,16 @@ def reader_lease(reader, root) -> None:
     """One lifetime lease, with no per-verse/scroll work or permanent timer."""
     if Path(root).resolve() in _changing:
         raise ValueError("This resource is being changed. Try again shortly.")
-    try:
-        import fcntl
-    except ImportError:
+    if os.name == "nt" and not (Path(root) / ".complete").is_file():
+        # Staged and external roots cannot be mutated by the ownership gate.
         return
     try:
-        fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+        fd = open_lease(Path(root), exclusive=False)
     except OSError as error:
-        raise ValueError("SWORD resource directory is unavailable") from error
-    try:
-        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-    except OSError as error:
-        os.close(fd)
         if error.errno in (errno.ENOSYS, errno.EOPNOTSUPP):
             return
+        if isinstance(error, FileNotFoundError):
+            raise ValueError("SWORD resource directory is unavailable") from error
         raise ValueError("This resource is being changed. Try again shortly.") from error
     weakref.finalize(reader, os.close, fd)
 
@@ -61,23 +75,20 @@ def reader_lease(reader, root) -> None:
 @contextmanager
 def mutation_lease(root, cancelled=lambda: False, *, timeout=None):
     """A still-running native consumer prevents replacement instead of racing it."""
-    import fcntl
-
-    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
     deadline = time.monotonic() + (LEASE_TIMEOUT if timeout is None else timeout)
+    while True:
+        if cancelled():
+            raise InterruptedError("Module operation cancelled")
+        try:
+            fd = open_lease(Path(root), exclusive=True)
+            break
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                raise ValueError(
+                    "The resource is still in use. Its installed files were preserved; try again after the current operation finishes."
+                ) from None
+            time.sleep(0.025)
     try:
-        while True:
-            if cancelled():
-                raise InterruptedError("Module operation cancelled")
-            try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
-                if time.monotonic() >= deadline:
-                    raise ValueError(
-                        "The resource is still in use. Its installed files were preserved; try again after the current operation finishes."
-                    ) from None
-                time.sleep(0.025)
         yield
     finally:
         os.close(fd)
@@ -92,6 +103,8 @@ def collect_readers(*_: object) -> None:
 
 
 def sync_directory(path) -> None:
+    if os.name == "nt":
+        return
     fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
@@ -101,12 +114,24 @@ def sync_directory(path) -> None:
 
 @contextmanager
 def operation_lock(root):
-    """Take a nonblocking POSIX lock on an owned Library directory, releasing it on exit."""
+    """Take a nonblocking operation lock on an owned Library, releasing it on exit."""
+    root = Path(root)
+    if os.name == "nt":
+        from .windows_files import acquire
+
+        try:
+            descriptor = acquire(root / ".operation.lock", exclusive=True)
+        except BlockingIOError:
+            raise ValueError("Another module operation is already running") from None
+        try:
+            yield
+        finally:
+            os.close(descriptor)
+        return
     try:
         import fcntl
     except ImportError:
         raise OSError("Native module-operation locking is unavailable on this platform") from None
-    root = Path(root)
     if root.stat().st_uid != os.getuid():
         raise ValueError("Shared or externally managed libraries cannot be changed safely")
     # Lock the existing directory inode: no stale lock file, unsafe unlink
@@ -161,15 +186,17 @@ def tree_manifest(root):
     from .library import file_sha256
 
     result = {}
-    if root.is_symlink() or not root.is_dir():
+    if root.is_symlink() or root.is_junction() or not root.is_dir():
         raise ValueError("Invalid module directory")
     for path in root.rglob("*"):
         mode = path.lstat().st_mode
+        if path.is_junction():
+            raise ValueError("Module contains directory junctions")
         if stat.S_ISDIR(mode):
             continue
         if not stat.S_ISREG(mode):
             raise ValueError("Module contains links or special files")
-        result[str(path.relative_to(root))] = file_sha256(path)
+        result[path.relative_to(root).as_posix()] = file_sha256(path)
     return result
 
 
@@ -190,10 +217,10 @@ class ModuleLifecycle:
         from .library import config, safe_path, source_fingerprints
 
         module_name(identifier)
-        if self.root.is_symlink():
+        if self.root.is_symlink() or self.root.is_junction():
             raise ValueError("An aliased/shared library cannot be changed safely")
         root = self.root / identifier
-        if root.is_symlink() or not root.is_dir():
+        if root.is_symlink() or root.is_junction() or not root.is_dir():
             raise ValueError("External or missing module cannot be changed safely")
         marker = root / ".complete"
         receipt = root / ".source.json"
@@ -209,7 +236,7 @@ class ModuleLifecycle:
         data = safe_path(section.get("DataPath", ""))
         if not data.parts or data.parts[0] != "modules":
             raise ValueError("Unsafe module data path")
-        relative_conf = str(files[0].relative_to(root))
+        relative_conf = files[0].relative_to(root).as_posix()
         prefix = str(data)
         directory = (root.joinpath(*data.parts)).is_dir()
         manifest = tree_manifest(root)
@@ -304,29 +331,47 @@ class ModuleLifecycle:
         """
         original = record["after"] if rollback else record["before"]
         target = record["before"] if rollback else record["after"]
+        windows = os.name == "nt"
+        backup_lease = nullcontext() if windows else mutation_lease(backup, cancelled)
+        scratch = folder / "exchange-original"
         # Lease both directory inodes. A fresh reader cannot enter the new
         # path between exchange and journal commit/recovery either.
-        with mutation_lease(active, cancelled), mutation_lease(backup, cancelled):
+        with mutation_lease(active, cancelled), backup_lease:
             if tree_manifest(active) != original or tree_manifest(backup) != target:
                 raise ValueError(
                     "Module files changed before the atomic switch; both copies were preserved"
                 )
             try:
-                exchange(active, backup)
+                if windows:
+                    from .windows_files import move
+
+                    move(active, scratch)
+                    move(backup, active)
+                    move(scratch, backup)
+                else:
+                    exchange(active, backup)
                 record["state"] = "rolled-back" if rollback else "committed"
                 self.journal(folder, record)
             except BaseException:
-                actual = tree_manifest(active)
-                saved = tree_manifest(backup)
-                if actual == target and saved == original:
-                    exchange(active, backup)
-                elif not (actual == original and saved == target):
-                    raise ValueError(
-                        "Module recovery found local changes; both copies were preserved"
-                    )
+                self.restore_prepared(active, backup, scratch, original, target)
                 record["state"] = "committed" if rollback else "recovered"
                 self.journal(folder, record)
                 raise
+
+    @staticmethod
+    def restore_prepared(active, backup, scratch, original, target) -> None:
+        """Restore a prepared POSIX exchange or interrupted Windows move sequence."""
+        if os.name == "nt":
+            from .windows_files import restore_layout
+
+            restore_layout(active, backup, scratch, original, target, tree_manifest)
+            return
+        actual = tree_manifest(active)
+        saved = tree_manifest(backup)
+        if actual == target and saved == original:
+            exchange(active, backup)
+        elif not (actual == original and saved == target):
+            raise ValueError("Module recovery found local changes; both copies were preserved")
 
     def records(self):
         """Yield validated operation directories/journals; refuse unfamiliar files instead of deleting them."""
@@ -417,6 +462,10 @@ class ModuleLifecycle:
                 stage.install(resource, progress, installing=installing, cancelled=cancelled)
                 self.verify_references(old, resource, stage.root / resource.id)
                 os.rename(stage.root / resource.id, backup)
+                if os.name == "nt":
+                    # The verified candidate has moved. Its private lock files
+                    # belong only to this completed staging operation.
+                    shutil.rmtree(stage.root)
                 record.update(state="prepared", after=tree_manifest(backup))
                 self.journal(folder, record)
                 if cancelled():
@@ -651,17 +700,23 @@ class ModuleLifecycle:
             return
         if state not in ("prepared", "rollback-prepared"):
             return
-        if not active.is_dir() or not backup.is_dir():
-            raise ValueError("Module recovery requires both complete copies; files were preserved")
-        actual = tree_manifest(active)
-        saved = tree_manifest(backup)
         original = record["after"] if state == "rollback-prepared" else record["before"]
         target = record["before"] if state == "rollback-prepared" else record["after"]
-        if actual == target and saved == original:
-            with mutation_lease(active, timeout=0), mutation_lease(backup, timeout=0):
-                exchange(active, backup)
-        elif not (actual == original and saved == target):
-            raise ValueError("Module recovery found local changes; both copies were preserved")
+        if os.name == "nt":
+            with mutation_lease(active, timeout=0):
+                self.restore_prepared(
+                    active, backup, folder / "exchange-original", original, target
+                )
+        else:
+            if not active.is_dir() or not backup.is_dir():
+                raise ValueError(
+                    "Module recovery requires both complete copies; files were preserved"
+                )
+            if tree_manifest(active) != original or tree_manifest(backup) != target:
+                with mutation_lease(active, timeout=0), mutation_lease(backup, timeout=0):
+                    self.restore_prepared(
+                        active, backup, folder / "exchange-original", original, target
+                    )
         record["state"] = "committed" if state == "rollback-prepared" else "recovered"
         self.journal(folder, record)
 

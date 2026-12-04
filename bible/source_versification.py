@@ -15,6 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 # Declared Paratext source conventions. These are not guesses from a title,
 # language or the shape of a canon. A verified source index must independently
@@ -134,6 +135,9 @@ def native_loader() -> tuple[ctypes.PyDLL, Callable[[bytes], int]]:
         "libsword.so",
         "libsword.so.1.9.0",
     ]
+    if sys.platform == "win32":
+        binding = getattr(Sword, "_Sword", None)
+        candidates = [binding.__file__] if binding is not None else []
     for candidate in candidates:
         try:
             # Retain the Python GIL while mutating the shared SWORD registry.
