@@ -330,7 +330,7 @@ class NoteStore:
                     or list(backup.iterdump()) != list(self.db.iterdump())
                 ):
                     raise NotesError("Unable to verify the notes migration backup")
-            with temporary.open("rb") as stream:
+            with temporary.open("r+b") as stream:
                 os.fsync(stream.fileno())
             os.replace(temporary, destination)
             if os.name != "nt":
