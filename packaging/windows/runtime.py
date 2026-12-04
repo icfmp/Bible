@@ -165,6 +165,7 @@ def stage_launcher(runtime: Runtime) -> None:
                 "-L",
                 str(PREFIX / "lib"),
                 f"-lpython{sysconfig.get_python_version()}",
+                "-lgdi32",
                 "-lshell32",
                 "-o",
                 executable,

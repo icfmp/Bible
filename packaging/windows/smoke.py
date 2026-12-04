@@ -130,6 +130,17 @@ def window(profile: Path) -> None:
             if os.environ.get("BIBLE_WINDOWS_BUNDLED"):
                 font_map = active.get_pango_context().get_font_map()
                 names = {font.get_name() for font in font_map.list_families()}
+                private = sorted(name for name in names if "roboto" in name.lower())
+                assets = sorted(
+                    p.name
+                    for p in (Path(os.environ["BIBLE_SHAREDIR"]) / "fonts/bible-study").glob(
+                        "*.ttf"
+                    )
+                )
+                print(
+                    f"Windows font map {type(font_map).__name__}, assets={assets}, families={private}",
+                    flush=True,
+                )
                 assert {"Roboto", "Roboto Serif"} <= names, "Missing private reading fonts"
                 assert app.get_dbus_connection() is not None
             checked.append(active.get_title())

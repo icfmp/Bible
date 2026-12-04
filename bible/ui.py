@@ -2006,7 +2006,8 @@ class Application(Adw.Application):
             "RobotoSerif-Italic.ttf",
         ):
             try:
-                font_map.add_font_file(str(fonts / name))
+                if not font_map.add_font_file(str(fonts / name)):
+                    logging.getLogger(__name__).warning("Pango could not register %s", name)
             except GLib.Error as error:
                 logging.getLogger(__name__).warning("Could not load %s: %s", name, error)
 

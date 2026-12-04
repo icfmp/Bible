@@ -32,6 +32,18 @@ static void environment(const wchar_t *variable, const wchar_t *relative)
     }
 }
 
+static void register_reading_fonts(void)
+{
+    const wchar_t *names[] = {L"Roboto.ttf", L"Roboto-Italic.ttf",
+                              L"RobotoSerif.ttf", L"RobotoSerif-Italic.ttf"};
+    for (size_t i = 0; i < sizeof(names) / sizeof(*names); i++) {
+        wchar_t relative[256], path[PATH_SIZE];
+        swprintf(relative, 256, L"share\\fonts\\bible-study\\%ls", names[i]);
+        bundle_path(path, relative);
+        AddFontResourceExW(path, FR_PRIVATE, NULL);
+    }
+}
+
 static int run(int argc, wchar_t **argv)
 {
     if (!SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS)) {
@@ -65,6 +77,9 @@ static int run(int argc, wchar_t **argv)
         environment(L"SSL_CERT_FILE", L"etc\\ssl\\certs\\ca-bundle.crt");
     }
 
+    if (argc == 1 || !wcscmp(argv[1], L"-c")) {
+        register_reading_fonts();
+    }
     PyConfig configuration;
     PyConfig_InitIsolatedConfig(&configuration);
     // The isolated defaults leave argv unparsed. Bible's workers use -m.
