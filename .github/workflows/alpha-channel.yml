@@ -79,8 +79,16 @@ jobs:
       contents: read
     with:
       source: ${{ needs.select.outputs.source }}
+  windows:
+    needs: select
+    if: needs.select.outputs.channel != 'nightly'
+    uses: ./.github/workflows/windows-package-candidate.yml
+    permissions:
+      contents: read
+    with:
+      source: ${{ needs.select.outputs.source }}
   prepare:
-    needs: [select, macos, linux]
+    needs: [select, macos, linux, windows]
     if: github.event_name == 'workflow_dispatch' && !inputs.publish
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -112,6 +120,14 @@ jobs:
         with:
           pattern: bible-linux-*
           path: incoming/linux
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-windows-x86-64
+          path: incoming/windows
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-windows-corresponding-source
+          path: incoming/windows-sources
       - name: Prepare the release attachments
         run: python3 -m tools.release_channel prepare
       - uses: actions/upload-artifact@v4
@@ -125,14 +141,15 @@ jobs:
           compression-level: 0
           retention-days: 30
   publish:
-    needs: [select, macos, linux]
+    needs: [select, macos, linux, windows]
     if: >-
       always() && github.ref == 'refs/heads/main' && needs.select.result == 'success' &&
       vars.BIBLE_ALPHA_PAGES_MANAGED == '1' &&
       ((github.event_name == 'workflow_run' && needs.select.outputs.channel == 'nightly') ||
        (github.event_name == 'workflow_dispatch' && inputs.publish &&
         (needs.select.outputs.channel == 'nightly' ||
-         (needs.macos.result == 'success' && needs.linux.result == 'success'))))
+         (needs.macos.result == 'success' && needs.linux.result == 'success' &&
+          needs.windows.result == 'success'))))
     concurrency:
       group: bible-alpha-publication
       cancel-in-progress: false
@@ -192,6 +209,16 @@ jobs:
         with:
           pattern: bible-linux-*
           path: incoming/linux
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          name: bible-windows-x86-64
+          path: incoming/windows
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          name: bible-windows-corresponding-source
+          path: incoming/windows-sources
       - name: Verify and attach the packages and sources to a release draft
         if: env.VERSION != ''
         env:

@@ -23,13 +23,36 @@ testing GI typelibs, GIO and image loader modules, SWORD, native fonts and
 icons, and their shared libraries. Maintaining an independent toolchain would
 also add build and security maintenance for GTK and its dependencies.
 
+## Installer and release channels
+
+The x86-64 candidate uses a per-user NSIS installer. It creates a Start menu
+shortcut and an entry in Windows Installed Apps. The default destination is
+`%LOCALAPPDATA%\Programs\Bible`. Close Bible before installing a newer
+version. Downloads, notes, highlights, preferences and the current reading
+session live in the separate profile directory and survive reinstall and
+uninstall. Updates use the newer installer from the chosen release.
+
+The channel workflow builds the Windows installer and source archive from the
+same verified source as the Flatpak, macOS DMG and Linux packages for beta,
+release candidate and stable versions. The installer and the corresponding
+sources are published with `SHA256SUMS-Windows.txt`. Nightly runs keep the
+Flatpak-only flow. The Windows build records the exact MSYS2 packages and
+collects their signed source archives, plus the pinned inputs and project source.
+
+The current candidate is unsigned. Use the repository's release or workflow
+artifacts and verify the checksum before running setup. Authenticode signing
+requires a trusted project certificate and a separately verified signing and
+timestamping process.
+
 ## Verification
 
 The native feasibility workflow compiles the patched SWORD binding and converter,
 probes the ABI and a mapped GTK/libadwaita window, and checks Bible with a separate
 Windows profile. Its evidence is scoped to the runner and source commit shown in
 GitHub Actions. Windows Server 2025 runner evidence is distinct from Windows 11
-desktop acceptance.
+desktop acceptance. The [native feasibility run](https://github.com/icfmp/Bible/actions/runs/47282929438)
+verified the patched runtime, Bible's mapped window, downloads, search, a backup
+round trip, offline reads and annotation retention on module removal.
 
 A public Windows package requires a working installed build on Windows, the
 exact source and dependency notices for the bundled runtime, and checksums for

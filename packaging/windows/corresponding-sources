@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Collect the exact project inputs and MSYS2 sources for the distributed packages.
+set -euo pipefail
+
+inputs=$1
+binary=$2
+sources=$3
+mkdir -p "$sources/upstream/msys2"
+cp "$inputs/SOURCE_COMMIT" "$binary/"
+cp "$inputs/runtime/BUILD_PACKAGES.tsv" "$binary/"
+cp "$inputs/SOURCE_COMMIT" "$sources/"
+cp "$inputs/runtime/BUILD_PACKAGES.tsv" "$sources/"
+cp -r "$inputs/upstream/." "$sources/upstream/"
+
+{
+  python -VV
+  gcc --version
+  pacman -Q mingw-w64-ucrt-x86_64-nsis mingw-w64-ucrt-x86_64-swig
+} > "$sources/BUILD_TOOLS.txt"
+
+# NSIS contributes its compiled installer and uninstaller stub to the binary.
+nsis_version=$(pacman -Q mingw-w64-ucrt-x86_64-nsis | cut -d' ' -f2)
+{
+  cut -f2,3 "$sources/BUILD_PACKAGES.tsv"
+  printf '%s\t%s\n' mingw-w64-nsis "$nsis_version"
+} | sort -u > "$sources/MSYS2_SOURCES.tsv"
+
+while IFS=$'\t' read -r base version; do
+  [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+-]+$ ]]
+  filename="$base-${version#*:}.src.tar.zst"
+  endpoint="https://mirror.msys2.org/mingw/sources/$filename"
+  destination="$sources/upstream/msys2/$filename"
+  for suffix in "" ".sig"; do
+    curl --fail --silent --show-error --location --retry 2 \
+      --proto '=https' --proto-redir '=https' -o "$destination$suffix" "$endpoint$suffix"
+  done
+  pacman-key --verify "$destination.sig" "$destination"
+done < "$sources/MSYS2_SOURCES.tsv"
+
+python -m tools.project_sources "$(tr -d '\r\n' < "$inputs/SOURCE_COMMIT")" "$sources/Bible-source.tar"
+gzip -n "$sources/Bible-source.tar"
+printf '%s\n' unsigned > "$binary/SIGNING_MODE"
+for directory in "$binary" "$sources"; do
+  (
+    cd "$directory"
+    find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+    sha256sum --strict --check SHA256SUMS
+  )
+done

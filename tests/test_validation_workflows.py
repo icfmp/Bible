@@ -148,7 +148,12 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertEqual(
             doc["jobs"]["linux"]["with"]["source"], doc["jobs"]["macos"]["with"]["source"]
         )
+        windows = doc["jobs"]["windows"]
+        self.assertIn("needs.select.outputs.channel != 'nightly'", windows["if"])
+        self.assertEqual(windows["with"]["source"], doc["jobs"]["linux"]["with"]["source"])
+        self.assertIn("windows", doc["jobs"]["prepare"]["needs"])
         self.assertIn("needs.linux.result == 'success'", doc["jobs"]["publish"]["if"])
+        self.assertIn("needs.windows.result == 'success'", doc["jobs"]["publish"]["if"])
         self.assertIn("inputs.publish", doc["jobs"]["publish"]["if"])
         self.assertIn("inputs.publish", doc["jobs"]["macos"]["with"]["notarize"])
         commands = "\n".join(step.get("run", "") for step in doc["jobs"]["publish"]["steps"])

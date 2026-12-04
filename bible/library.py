@@ -221,8 +221,11 @@ def safe_path(name: str) -> PurePosixPath:
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or "\\" in name or "\x00" in name:
         raise ValueError("Unsafe archive path")
-    if os.name == "nt" and any(os.path.isreserved(part) for part in path.parts):
-        raise ValueError("Unsafe Windows archive path")
+    if os.name == "nt":
+        from .windows_files import reserved_component
+
+        if any(reserved_component(part) for part in path.parts):
+            raise ValueError("Unsafe Windows archive path")
     return path
 
 

@@ -13,7 +13,7 @@ import time
 SMOKE = Path(__file__).with_name("smoke.py").resolve()
 
 
-def run(command: list[str], env: dict[str, str], *, cwd: Path, timeout: int = 120) -> None:
+def run(command: str | list[str], env: dict[str, str], *, cwd: Path, timeout: int = 120) -> None:
     """Keep subprocess diagnostics available when a native check fails."""
     result = subprocess.run(
         command, cwd=cwd, env=env, capture_output=True, timeout=timeout, text=True, encoding="utf-8"
@@ -47,10 +47,16 @@ def main() -> None:
         root = Path(directory)
         install = root / "Bible – application"
         profile = root / "Bible – profil étude"
-        env.update(BIBLE_PROFILE_DIR=str(profile), BIBLE_WINDOWS_SMOKE=str(SMOKE))
+        env.update(
+            BIBLE_PROFILE_DIR=str(profile),
+            BIBLE_WINDOWS_SMOKE=str(SMOKE),
+            BIBLE_WINDOWS_BUNDLED="1",
+        )
 
         def setup() -> None:
-            run([str(installer), "/S", "/D=" + str(install)], env, cwd=root)
+            # NSIS consumes the rest of the unquoted command line after /D=.
+            command = subprocess.list2cmdline([str(installer), "/S"]) + " /D=" + str(install)
+            run(command, env, cwd=root)
 
         def smoke(mode: str) -> None:
             assert executable.is_file()

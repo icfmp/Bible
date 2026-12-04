@@ -19,6 +19,8 @@ INCOMING = Path("incoming")
 BINARY = INCOMING / "macos"
 SOURCES = INCOMING / "macos-sources"
 LINUX = INCOMING / "linux"
+WINDOWS = INCOMING / "windows"
+WINDOWS_SOURCES = INCOMING / "windows-sources"
 NATIVE_PACKAGES = {
     "deb": ("bible-study_*_amd64.deb", "deb"),
     "rpm": ("bible-study-[0-9]*.x86_64.rpm", "rpm"),
@@ -119,12 +121,41 @@ def collect_linux(tag: str, source: str) -> None:
     )
 
 
+def collect_windows(tag: str, source: str) -> None:
+    """Require the verified Windows install and its exact corresponding sources."""
+    for directory in (WINDOWS, WINDOWS_SOURCES):
+        verify_artifact(directory, source)
+    assert (WINDOWS / "SIGNING_MODE").read_text().strip() == "unsigned"
+    assert (WINDOWS / "BUILD_PACKAGES.tsv").read_bytes() == (
+        WINDOWS_SOURCES / "BUILD_PACKAGES.tsv"
+    ).read_bytes(), "Windows runtime and corresponding sources have different package receipts"
+    assert (WINDOWS_SOURCES / "Bible-source.tar.gz").is_file()
+    assert any((WINDOWS_SOURCES / "upstream/msys2").glob("*.src.tar.zst"))
+    installer = ASSETS / f"Bible-{tag}-Windows-x86_64.exe"
+    source_archive = ASSETS / f"Bible-{tag}-Windows-x86_64-sources.zip"
+    shutil.copyfile(WINDOWS / "Bible-Windows-x86_64.exe", installer)
+    write_sources(
+        source_archive,
+        {
+            path.relative_to(WINDOWS_SOURCES).as_posix(): path
+            for path in WINDOWS_SOURCES.rglob("*")
+            if path.is_file()
+        },
+    )
+    (ASSETS / "SHA256SUMS-Windows.txt").write_text(
+        "".join(f"{checksum(path)}  {path.name}\n" for path in (installer, source_archive))
+    )
+
+
 def asset_names(tag: str) -> set[str]:
     """List the packages, sources and checksums required for a numbered release."""
     return {
         f"Bible-{tag}-macOS-arm64.dmg",
         f"Bible-{tag}-macOS-arm64-sources.zip",
         f"Bible-{tag}-linux-x86_64-sources.zip",
+        f"Bible-{tag}-Windows-x86_64.exe",
+        f"Bible-{tag}-Windows-x86_64-sources.zip",
+        "SHA256SUMS-Windows.txt",
         "SHA256SUMS-macOS.txt",
         "SHA256SUMS-Linux.txt",
         *(f"Bible-{tag}-linux-x86_64.{extension}" for _, extension in NATIVE_PACKAGES.values()),
@@ -159,6 +190,7 @@ def draft(tag: str, source: str, channel: str, notes: str | None = None) -> dict
             f"- [Signed Flatpak ({channel})]({base_url}/{channel}/Bible.flatpakref)\n"
             f"- Linux x86_64 downloads include DEB, RPM, AppImage and a locally installed, strictly confined Snap. See the [package guide](https://github.com/{REPO}/blob/{source}/docs/LINUX_PACKAGES.md).\n"
             f"- {mac_label}\n"
+            f"- Windows x86-64 per-user installer without Authenticode. Verify the SHA-256 checksum before running it. See the [Windows guide](https://github.com/{REPO}/blob/{source}/docs/WINDOWS.md).\n"
             f"- [Verified source](https://github.com/{REPO}/commit/{source})\n"
             f"- [Package and publication checks](https://github.com/{REPO}/actions/runs/{run_id})\n"
         )
@@ -245,6 +277,7 @@ def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     collect_macos(tag, source, notarized=action == "stage" and channel == "stable")
     collect_linux(tag, source)
+    collect_windows(tag, source)
     if action == "stage":
         release = draft(tag, source, channel, os.environ.get("RELEASE_NOTES"))
         missing = check_assets(release, tag, allow_missing=True)

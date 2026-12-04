@@ -6,7 +6,8 @@ import ctypes
 from ctypes import wintypes
 import errno
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import sys
 import time
 from typing import TYPE_CHECKING
 
@@ -52,6 +53,19 @@ def acquire(path: Path, *, exclusive: bool) -> int:
     if code == 33:  # ERROR_LOCK_VIOLATION
         raise BlockingIOError(errno.EAGAIN, "The module is in use", path)
     raise ctypes.WinError(code)
+
+
+def reserved_component(part: str) -> bool:
+    """Reject Windows device names and paths interpreted as alternate data streams."""
+    if sys.version_info >= (3, 13):
+        from ntpath import isreserved
+
+        return isreserved(part)
+    return (
+        part.endswith((" ", "."))
+        or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
+        or PureWindowsPath(part).is_reserved()
+    )
 
 
 def module_lock_path(root: Path) -> Path:

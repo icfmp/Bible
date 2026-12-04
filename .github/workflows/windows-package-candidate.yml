@@ -1,4 +1,4 @@
-name: Validate the Windows native runtime
+name: Windows package candidate
 on:
   push:
     branches: [codex/298-windows]
@@ -7,24 +7,30 @@ on:
       - 'packaging/windows/**'
       - 'bible/**'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: windows-package-candidate-${{ github.ref }}
+  group: windows-package-candidate-${{ inputs.source || github.sha }}
   cancel-in-progress: true
 
 jobs:
   win64:
     runs-on: windows-2025
-    timeout-minutes: 18
+    timeout-minutes: 25
     defaults:
       run:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
       - uses: msys2/setup-msys2@v2
         with:
@@ -89,6 +95,20 @@ jobs:
           python packaging/windows/package.py out/runtime out/installer
       - name: Run the installed application without MSYS2 in PATH
         run: python packaging/windows/check_installed.py out/installer/Bible-Windows-x86_64.exe
+      - name: Verify the exact corresponding sources and checksum the installer
+        run: bash packaging/windows/corresponding-sources out out/installer out/sources
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-windows-x86-64
+          path: out/installer
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-windows-corresponding-source
+          path: out/sources
+          compression-level: 0
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: always()
         with:

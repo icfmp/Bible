@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ctypes
+from ctypes import wintypes
 import gc
 import os
 from pathlib import Path
@@ -50,7 +51,14 @@ def contents(profile: Path) -> None:
     assert "John.3.16" in results["references"]
     notes = NoteStore(profile / "notes.sqlite3")
     highlights = HighlightStore(profile / "highlights.json")
-    notes.save("Windows profile retention", (), versification="KJV", start="John.3.16", origin_translation="KJV", origin_language="en")
+    notes.save(
+        "Windows profile retention",
+        (),
+        versification="KJV",
+        start="John.3.16",
+        origin_translation="KJV",
+        origin_language="en",
+    )
     highlights.set("KJV", ["John.3.16"], "yellow", kjv)
     backup = profile / "annotation-export.json"
     export(notes, highlights, backup)
@@ -92,19 +100,32 @@ def window(profile: Path) -> None:
     if dll := os.environ.get("BIBLE_SHUMATE_DLL"):
         ctypes.WinDLL(dll)
     from bible.ui import Application
-    from gi.repository import Gdk, Gio, GLib
+    from gi.repository import Gdk, Gio, GLib, Gtk
 
     assert Gio.TlsBackend.get_default().supports_tls()
     assert tr("Library", language="fr") == "Bibliothèque"
     assert tr("Library", language="en") == "Library"
     app = Application()
     checked = []
+    kjv = (profile / "SMOKE_KJV").read_text(encoding="ascii")
 
     def verify() -> bool:
-        active = app.get_active_window()
-        if active is not None and active.get_mapped():
+        try:
+            active = app.get_active_window()
+            assert active is not None and active.get_mapped()
+            assert active.navigate_selection(kjv, "John.3.16")
+            assert active.active_tab.current.verses
+            assert active.active_tab.state.reference.startswith("John.3")
+            active.toggle_study()
+            assert active.active_tab.state.study_visible
+            assert app.get_accels_for_action("app.quit") == ["<Control>q"]
+            assert Gtk.IconTheme.get_for_display(active.get_display()).has_icon(
+                "edit-find-symbolic"
+            )
+            check_dependency_paths()
             checked.append(active.get_title())
-        app.request_quit()
+        finally:
+            app.request_quit()
         return False
 
     GLib.timeout_add_seconds(3, verify)
@@ -113,6 +134,29 @@ def window(profile: Path) -> None:
     assert "Win32" in type(Gdk.Display.get_default()).__name__
     (profile / "SMOKE_WINDOW").write_text("PASS", encoding="ascii")
     print("PASS: Windows Bible window mapped through GTK/GDK Win32", flush=True)
+
+
+def check_dependency_paths() -> None:
+    """Check installed native modules and imports resolve under the relocated runtime."""
+    if not os.environ.get("BIBLE_WINDOWS_BUNDLED"):
+        return
+    root = Path(sys.executable).resolve().parent.parent
+    assert Path(sys.base_prefix).resolve() == root
+    assert Path(Sword.__file__).resolve().is_relative_to(root)
+    assert Path(__import__("gi").__file__).resolve().is_relative_to(root)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    get_handle = kernel.GetModuleHandleW
+    get_handle.argtypes = [wintypes.LPCWSTR]
+    get_handle.restype = wintypes.HMODULE
+    get_filename = kernel.GetModuleFileNameW
+    get_filename.argtypes = [wintypes.HMODULE, wintypes.LPWSTR, wintypes.DWORD]
+    get_filename.restype = wintypes.DWORD
+    for name in ("libgtk-4-1.dll", "libadwaita-1-0.dll", "libshumate-1.0-1.dll"):
+        handle = get_handle(name)
+        assert handle, name
+        path = ctypes.create_unicode_buffer(32768)
+        assert get_filename(handle, path, len(path)), name
+        assert Path(path.value).resolve().is_relative_to(root), path.value
 
 
 def main() -> None:

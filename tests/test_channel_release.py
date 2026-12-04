@@ -229,3 +229,46 @@ class ReleaseReceiptTests(unittest.TestCase):
                 (root / "bible-linux-snap-source/SOURCE_COMMIT").write_text("b" * 40)
                 with self.assertRaises(AssertionError):
                     release_channel.collect_linux(tag, source)
+
+    def test_windows_attachments_require_matching_binary_and_source_receipts(self) -> None:
+        source = "a" * 40
+        tag = "1.0.0-rc.1"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            binary, sources, assets = (root / name for name in ("windows", "sources", "assets"))
+            assets.mkdir()
+            packages = "mingw-w64-ucrt-x86_64-gtk4\tmingw-w64-gtk4\t4.24.2-1\n"
+
+            def fixture(directory: Path, files: dict[str, str]) -> None:
+                files.update(SOURCE_COMMIT=source, **{"BUILD_PACKAGES.tsv": packages})
+                for name, value in files.items():
+                    path = directory / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(value)
+                (directory / "SHA256SUMS").write_text(
+                    "".join(
+                        f"{release_channel.checksum(directory / name)}  {name}\n" for name in files
+                    )
+                )
+
+            fixture(
+                binary, {"Bible-Windows-x86_64.exe": "test fixture", "SIGNING_MODE": "unsigned"}
+            )
+            fixture(
+                sources,
+                {
+                    "Bible-source.tar.gz": "app sources",
+                    "upstream/msys2/test.src.tar.zst": "runtime sources",
+                },
+            )
+            with (
+                patch.object(release_channel, "WINDOWS", binary),
+                patch.object(release_channel, "WINDOWS_SOURCES", sources),
+                patch.object(release_channel, "ASSETS", assets),
+            ):
+                release_channel.collect_windows(tag, source)
+                self.assertEqual(len(list(assets.iterdir())), 3)
+                with ZipFile(assets / f"Bible-{tag}-Windows-x86_64-sources.zip") as archive:
+                    self.assertIn("upstream/msys2/test.src.tar.zst", archive.namelist())
+                with self.assertRaises(AssertionError):
+                    release_channel.collect_windows(tag, "b" * 40)

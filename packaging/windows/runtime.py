@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import struct
@@ -20,6 +20,15 @@ PREFIX = Path(sys.base_prefix)
 IGNORED = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", "*.a", "*.la", "test", "tests")
 GIR = "{http://www.gtk.org/introspection/core/1.0}"
 APP_ID = "io.github.icfmp.Bible"
+
+
+def portable(path: Path) -> PurePosixPath:
+    """Compare MSYS2 paths even when sysconfig and os.walk mix separators."""
+    return PurePosixPath(str(path).replace("\\", "/"))
+
+
+def relative_to(path: Path, parent: Path) -> Path:
+    return Path(portable(path).relative_to(portable(parent)).as_posix())
 
 
 class Runtime:
@@ -37,8 +46,10 @@ class Runtime:
         destination = self.path / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-        if source.is_relative_to(PREFIX):
-            self.distributed.add("ucrt64/" + source.relative_to(PREFIX).as_posix().lower())
+        if portable(source).is_relative_to(portable(PREFIX)):
+            self.distributed.add(
+                "ucrt64/" + portable(source).relative_to(portable(PREFIX)).as_posix().lower()
+            )
         if destination.suffix.lower() in {".dll", ".pyd", ".exe"}:
             self.pending.append(destination)
 
@@ -48,7 +59,7 @@ class Runtime:
             dirs[:] = sorted(set(dirs) - IGNORED(folder, dirs))
             for name in sorted(set(names) - IGNORED(folder, names)):
                 item = Path(folder) / name
-                self.copy(item, relative / item.relative_to(source))
+                self.copy(item, relative / relative_to(item, source))
 
     def typelib(self, name: str) -> None:
         """Stage a GIR namespace, its imports and its native libraries."""
@@ -177,8 +188,8 @@ def stage_graphics(runtime: Runtime) -> None:
         if len(re.findall(r'^"lib[/\\]+gdk-pixbuf-2\.0[/\\]', cache, re.MULTILINE)) != len(plugins):
             raise ValueError("GDK Pixbuf cache contains an unrelocated or unusable module")
         for plugin in plugins:
-            runtime.copy(plugin, plugin.relative_to(PREFIX))
-        target = runtime.path / directory.parent.relative_to(PREFIX) / "loaders.cache"
+            runtime.copy(plugin, relative_to(plugin, PREFIX))
+        target = runtime.path / relative_to(directory.parent, PREFIX) / "loaders.cache"
         target.write_text(cache, encoding="utf-8", newline="\n")
 
 
@@ -187,8 +198,8 @@ def stage(inputs: Path, destination: Path) -> None:
     runtime = Runtime(destination, inputs)
     stdlib = Path(sysconfig.get_path("stdlib"))
     site = Path(sysconfig.get_path("purelib"))
-    relative_stdlib = stdlib.relative_to(PREFIX)
-    relative_site = site.relative_to(PREFIX)
+    relative_stdlib = relative_to(stdlib, PREFIX)
+    relative_site = relative_to(site, PREFIX)
     for folder in stdlib.iterdir():
         if folder != site and folder.name not in IGNORED(stdlib, [folder.name]):
             if folder.is_dir():
@@ -210,7 +221,7 @@ def stage(inputs: Path, destination: Path) -> None:
     for namespace in ("Gtk-4.0", "Adw-1", "Shumate-1.0", "PangoCairo-1.0", "GdkWin32-4.0"):
         runtime.typelib(namespace)
     for path in (PREFIX / "lib/gio/modules").glob("*.dll"):
-        runtime.copy(path, path.relative_to(PREFIX))
+        runtime.copy(path, relative_to(path, PREFIX))
     for directory in ("share/icons/Adwaita", "share/icons/hicolor", "share/iso-codes/json"):
         runtime.tree(PREFIX / directory, Path(directory))
     for icon in (ROOT / "packaging/icons").rglob(APP_ID + ".*"):
@@ -220,7 +231,7 @@ def stage(inputs: Path, destination: Path) -> None:
                 relative = relative.parent / "apps" / relative.name
             runtime.copy(icon, Path("share/icons/hicolor") / relative)
     for schema in (PREFIX / "share/glib-2.0/schemas").glob("*.gschema.xml"):
-        runtime.copy(schema, schema.relative_to(PREFIX))
+        runtime.copy(schema, relative_to(schema, PREFIX))
     subprocess.run(["glib-compile-schemas", destination / "share/glib-2.0/schemas"], check=True)
     runtime.tree(inputs / "share/locale", Path("share/locale"))
     for locale in sorted((inputs / "share/locale").iterdir()):
@@ -251,7 +262,9 @@ def stage(inputs: Path, destination: Path) -> None:
             if path.is_file() and path != destination / "SHA256SUMS":
                 with path.open("rb") as stream:
                     digest = hashlib.file_digest(stream, "sha256").hexdigest()
-                manifest.write(f"{digest}  {path.relative_to(destination).as_posix()}\n")
+                manifest.write(
+                    f"{digest}  {portable(path).relative_to(portable(destination)).as_posix()}\n"
+                )
 
 
 if __name__ == "__main__":
