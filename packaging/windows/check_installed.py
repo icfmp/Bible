@@ -82,6 +82,8 @@ def main() -> None:
         assert (profile / "SMOKE_WINDOW").read_text(encoding="ascii") == "PASS"
         files = [profile / name for name in ("notes.sqlite3", "highlights.json", "session.json")]
         snapshot = [hashlib.sha256(path.read_bytes()).digest() for path in files]
+        # GIO's session daemon exits three seconds after its last client closes.
+        time.sleep(3.2)
         setup()
         assert snapshot == [hashlib.sha256(path.read_bytes()).digest() for path in files]
         smoke("reopen")

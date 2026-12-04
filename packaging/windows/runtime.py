@@ -220,7 +220,16 @@ def stage(inputs: Path, destination: Path) -> None:
     stage_graphics(runtime)
     certificate = Path("etc/ssl/certs/ca-bundle.crt")
     runtime.copy(PREFIX / certificate, certificate)
-    for namespace in ("Gtk-4.0", "Adw-1", "Shumate-1.0", "PangoCairo-1.0", "GdkWin32-4.0"):
+    runtime.copy(PREFIX / "bin/gdbus.exe", Path("bin/gdbus.exe"))
+    for namespace in (
+        "Gtk-4.0",
+        "Adw-1",
+        "Shumate-1.0",
+        "PangoCairo-1.0",
+        "GdkWin32-4.0",
+        "GLibWin32-2.0",
+        "GioWin32-2.0",
+    ):
         runtime.typelib(namespace)
     for path in (PREFIX / "lib/gio/modules").glob("*.dll"):
         runtime.copy(path, relative_to(path, PREFIX))

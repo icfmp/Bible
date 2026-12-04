@@ -1989,16 +1989,26 @@ class Application(Adw.Application):
                 action = Gio.SimpleAction.new(name, None)
                 action.connect("activate", self._activate_window_menu, name)
                 self.add_action(action)
-        elif sys.platform == "win32" and (share := os.environ.get("BIBLE_SHAREDIR")):
-            # Add the private reading fonts to Pango's DirectWrite font map.
-            from gi.repository import PangoCairo
 
-            font_map = PangoCairo.FontMap.get_default()
-            for font in sorted((Path(share) / "fonts/bible-study").glob("*.ttf")):
-                try:
-                    font_map.add_font_file(str(font))
-                except GLib.Error as error:
-                    logging.getLogger(__name__).warning("Could not load %s: %s", font.name, error)
+    def do_startup(self) -> None:
+        """Register private Windows reading fonts after GTK selects its font map."""
+        Adw.Application.do_startup(self)
+        if sys.platform != "win32" or not (share := os.environ.get("BIBLE_SHAREDIR")):
+            return
+        from gi.repository import PangoCairo
+
+        font_map = PangoCairo.FontMap.get_default()
+        fonts = Path(share, "fonts", "bible-study")
+        for name in (
+            "Roboto.ttf",
+            "Roboto-Italic.ttf",
+            "RobotoSerif.ttf",
+            "RobotoSerif-Italic.ttf",
+        ):
+            try:
+                font_map.add_font_file(str(fonts / name))
+            except GLib.Error as error:
+                logging.getLogger(__name__).warning("Could not load %s: %s", name, error)
 
     def _activate_window_menu(self, _action, _parameter, name: str) -> None:
         """Forward a native application menu item to the focused Bible window."""

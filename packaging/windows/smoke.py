@@ -100,7 +100,7 @@ def window(profile: Path) -> None:
     if dll := os.environ.get("BIBLE_SHUMATE_DLL"):
         ctypes.WinDLL(dll)
     from bible.ui import Application
-    from gi.repository import Gdk, Gio, GLib, Gtk, PangoCairo
+    from gi.repository import Gdk, Gio, GLib, Gtk
 
     assert Gio.TlsBackend.get_default().supports_tls()
     assert tr("Library", language="fr") == "Bibliothèque"
@@ -122,13 +122,16 @@ def window(profile: Path) -> None:
             assert Gtk.IconTheme.get_for_display(active.get_display()).has_icon(
                 "edit-find-symbolic"
             )
+            from bible.study.place_map import Shumate, USER_AGENT
+
+            Shumate.set_user_agent(USER_AGENT)
+            assert Shumate.SimpleMap().get_viewport() is not None
             check_dependency_paths()
             if os.environ.get("BIBLE_WINDOWS_BUNDLED"):
-                font_map = PangoCairo.FontMap.get_default()
-                assert {font.get_name() for font in font_map.list_families()} >= {
-                    "Roboto",
-                    "Roboto Serif",
-                }
+                font_map = active.get_pango_context().get_font_map()
+                names = {font.get_name() for font in font_map.list_families()}
+                assert {"Roboto", "Roboto Serif"} <= names, "Missing private reading fonts"
+                assert app.get_dbus_connection() is not None
             checked.append(active.get_title())
         finally:
             app.request_quit()
