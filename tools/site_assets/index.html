@@ -7,6 +7,28 @@
   <title>Bible — Read and study, simply</title>
   <link rel="icon" href="assets/bible.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .download-platform {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .download-platform h3 { margin: 0 0 16px; }
+    .download-platform .button { display: block; padding: 10px 12px; text-align: center; }
+    .download-platform p { margin: 10px 0 0; }
+
+    @media (max-width: 760px) {
+      .download-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,19 +40,27 @@
     <a class="button" href="#downloads">Download Bible</a>
     <p class="small"><a href="https://www.patreon.com/BibleStudyApp">Support development on Patreon</a></p>
     <p class="small">An early release. Expect rough edges and help us improve it.<br>Interface available in English and French.</p>
-    <figure><img class="screenshot" src="assets/reading.png" width="1400" height="900" alt="Bible application: John 3 in French Louis Segond and English King James, with a downloaded Wesley commentary."><figcaption>Real application capture · parallel reading and commentary</figcaption></figure>
   </section>
-  <section class="help wrap" id="downloads" aria-labelledby="download-title">
+  <section class="wrap" id="downloads" aria-labelledby="download-title">
     <h2 id="download-title">Downloads</h2>
-    <h3>Linux</h3>
-    <p><a class="button" href="alpha/Bible.flatpakref">Download for Linux</a></p>
-    <p class="small">Flatpak · 64-bit. More Linux packages are in preparation.</p>
-    <h3>macOS</h3>
-    <p><a class="button" href="https://github.com/icfmp/Bible/releases/download/0.1.0-beta.2/Bible-0.1.0-beta.2-macOS-arm64.dmg">Download for Mac</a></p>
-    <p class="small">Apple Silicon · macOS 15 or later</p>
-    <h3>Windows</h3>
-    <p>The Windows installer is in preparation.</p>
+    <div class="download-grid">
+      <article class="download-platform">
+        <h3>Windows</h3>
+        <p class="small">Installer in preparation.</p>
+      </article>
+      <article class="download-platform">
+        <h3>Mac</h3>
+        <a class="button" href="https://github.com/icfmp/Bible/releases/download/0.1.0-beta.2/Bible-0.1.0-beta.2-macOS-arm64.dmg">Download for Mac</a>
+        <p class="small">Apple Silicon · macOS 15 or later</p>
+      </article>
+      <article class="download-platform">
+        <h3>Linux</h3>
+        <a class="button" href="alpha/Bible.flatpakref">Download for Linux</a>
+        <p class="small">Flatpak · 64-bit</p>
+      </article>
+    </div>
   </section>
+  <figure class="wrap"><img class="screenshot" src="assets/reading.png" width="1400" height="900" alt="Bible application: John 3 in French Louis Segond and English King James, with a downloaded Wesley commentary."><figcaption>Real application capture · parallel reading and commentary</figcaption></figure>
   <section class="help wrap" aria-labelledby="philosophy">
     <h2 id="philosophy">Simplicity over features</h2>
     <p>Bible is built around a simple principle: studying Scripture should feel natural, focused and effortless. Features are not added just to make a longer list. Each addition must meet a real need, fit naturally into the experience and preserve a clear, coherent interface. If it makes reading or study unnecessarily complicated, it does not belong.</p>
