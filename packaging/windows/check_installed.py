@@ -77,6 +77,7 @@ def main() -> None:
         executable = install / "runtime/bin/Bible.exe"
         setup()
         smoke("install")
+        assert (profile / "SMOKE_KJV").is_file(), "The installed launcher did not execute Python"
         smoke("window")
         assert (profile / "SMOKE_WINDOW").read_text(encoding="ascii") == "PASS"
         files = [profile / name for name in ("notes.sqlite3", "highlights.json", "session.json")]

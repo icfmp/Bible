@@ -67,6 +67,9 @@ static int run(int argc, wchar_t **argv)
 
     PyConfig configuration;
     PyConfig_InitIsolatedConfig(&configuration);
+    // The isolated defaults leave argv unparsed. Bible's workers use -m.
+    configuration.parse_argv = 1;
+    configuration.buffered_stdio = 0;
     configuration.write_bytecode = 0;
     PyStatus status = PyConfig_SetString(&configuration, &configuration.home, root);
     if (!PyStatus_Exception(status)) {
