@@ -57,6 +57,7 @@ def main() -> None:
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module)
 target_link_libraries(sword_static ws2_32)
 add_library(_Sword MODULE "{wrapper.as_posix()}")
+target_include_directories(_Sword PRIVATE "${{CMAKE_CURRENT_SOURCE_DIR}}/bindings/swig")
 target_link_libraries(_Sword PRIVATE sword_static Python3::Module)
 target_link_options(_Sword PRIVATE -Wl,--export-all-symbols)
 set_target_properties(_Sword PROPERTIES PREFIX "" SUFFIX ".pyd")
