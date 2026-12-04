@@ -127,19 +127,12 @@ jobs:
         with:
           ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
-      - name: Build and install RPM
+      - name: Build RPM and capture build provenance
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           packaging/linux/build-native rpm out/rpm
           package=$(find out/rpm -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
           rpm -qip "$package"
-          dnf -y --setopt=install_weak_deps=False install "./$package" xorg-x11-server-Xvfb xauth xdotool dbus-daemon
-          desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
-          install -d -o nobody -g nobody /tmp/bible-profile
-          packaging/linux/check-native /tmp/bible-profile install
-          rpm -e bible-study
-          dnf -y --setopt=install_weak_deps=False install "./$package"
-          packaging/linux/check-native /tmp/bible-profile reopen
           rpm -qa | LC_ALL=C sort > out/rpm/BUILD_PACKAGES.tsv
           (cd out/rpm && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../rpm-sha256 && mv ../rpm-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
@@ -148,6 +141,36 @@ jobs:
           path: out/rpm/
           retention-days: 30
           if-no-files-found: error
+
+  rpm-install:
+    needs: rpm
+    runs-on: ubuntu-24.04
+    container: quay.io/fedora/fedora:44@sha256:d317f1db22b7782036867979e7333f58c81d46a3d9a5ca8e07812118b3373709
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-linux-rpm
+          path: out/rpm/
+      - name: Install on a clean Fedora runtime
+        run: |
+          printf '%%_install_langs all\n' > /etc/rpm/macros.zz-bible-test-locales
+          (cd out/rpm && sha256sum --strict --check SHA256SUMS)
+          package=$(find out/rpm -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
+          dnf -y --setopt=install_weak_deps=False install "./$package" xorg-x11-server-Xvfb xauth xdotool dbus-daemon desktop-file-utils
+          desktop-file-validate /usr/share/applications/io.github.icfmp.Bible.desktop
+          install -d -o nobody -g nobody /tmp/bible-profile
+          packaging/linux/check-native /tmp/bible-profile install
+          rpm -e bible-study
+          dnf -y --setopt=install_weak_deps=False install "./$package"
+          packaging/linux/check-native /tmp/bible-profile reopen
 
   appimage-fedora:
     needs: deb

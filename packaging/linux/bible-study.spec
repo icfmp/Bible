@@ -10,6 +10,7 @@ BuildRequires:  gtk4-devel, libsoup3-devel, gobject-introspection-devel
 BuildRequires:  libicu-devel, zlib-ng-compat-devel, bzip2-devel, xz-devel, libzstd-devel
 Requires:       python(abi) = %{python3_version}
 Requires:       python3-gobject, python3-cairo, python3-babel
+Requires:       gobject-introspection
 Requires:       gtk4 >= 4.18, libadwaita >= 1.7, libsoup3
 Requires:       adwaita-icon-theme, dejavu-sans-fonts, dejavu-serif-fonts, iso-codes, ca-certificates
 Recommends:     xdg-desktop-portal
