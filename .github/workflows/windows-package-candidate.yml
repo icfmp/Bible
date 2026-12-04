@@ -1,0 +1,68 @@
+name: Validate the Windows native runtime
+on:
+  push:
+    branches: [codex/298-windows]
+    paths:
+      - '.github/workflows/windows-package-candidate.yml'
+      - 'packaging/windows/**'
+      - 'bible/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-package-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  win64:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            patch
+            curl
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-swig
+            mingw-w64-ucrt-x86_64-icu
+            mingw-w64-ucrt-x86_64-bzip2
+            mingw-w64-ucrt-x86_64-xz
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-glib-networking
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-python-babel
+      - name: Record Windows and toolchain identity
+        run: |
+          cmd.exe /c ver
+          python -c 'import sys,platform; print(sys.platform,sys.version,platform.machine()); assert sys.platform == "win32"'
+          pacman -Q | sort > BUILD_PACKAGES.tsv
+      - name: Build the patched SWORD binding and OSIS converter
+        run: python packaging/windows/build_sword.py out
+      - name: Verify the native GTK and SWORD runtime
+        run: |
+          export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
+          python packaging/windows/probe.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bible-windows-feasibility-evidence
+          path: |
+            BUILD_PACKAGES.tsv
+            out/SOURCE_COMMIT
+          retention-days: 30
