@@ -17,7 +17,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = Path(sys.base_prefix)
-IGNORED = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", "*.a", "*.la", "test", "tests")
+IGNORED = shutil.ignore_patterns(
+    "__pycache__", "*.pyc", "*.pyo", "*.a", "*.la", "test", "tests", "icon-theme.cache"
+)
 GIR = "{http://www.gtk.org/introspection/core/1.0}"
 APP_ID = "io.github.icfmp.Bible"
 
@@ -231,9 +233,13 @@ def stage(inputs: Path, destination: Path) -> None:
             if len(relative.parts) == 2:
                 relative = relative.parent / "apps" / relative.name
             runtime.copy(icon, Path("share/icons/hicolor") / relative)
-    for schema in (PREFIX / "share/glib-2.0/schemas").glob("*.gschema.xml"):
+    for theme in ("Adwaita", "hicolor"):
+        subprocess.run(["gtk4-update-icon-cache", destination / "share/icons" / theme], check=True)
+    for schema in (PREFIX / "share/glib-2.0/schemas").glob("*.xml"):
         runtime.copy(schema, relative_to(schema, PREFIX))
-    subprocess.run(["glib-compile-schemas", destination / "share/glib-2.0/schemas"], check=True)
+    subprocess.run(
+        ["glib-compile-schemas", "--strict", destination / "share/glib-2.0/schemas"], check=True
+    )
     runtime.tree(inputs / "share/locale", Path("share/locale"))
     for locale in sorted((inputs / "share/locale").iterdir()):
         for library in ("gtk40", "libadwaita", "glib20", "iso_639-3"):
