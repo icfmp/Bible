@@ -22,11 +22,11 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 
 | Platform | Packages |
 | --- | --- |
-| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) and [DEB, RPM, Snap and AppImage test builds](https://icfmp.github.io/Bible/#downloads) |
-| macOS 15 or later, Apple Silicon | [Beta DMG, sources and checksums](https://github.com/icfmp/Bible/releases/tag/0.1.0-beta.2) |
-| Windows 11 x86-64 | [Unsigned test installer and checksums](https://icfmp.github.io/Bible/#downloads) |
+| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) |
+| macOS 15 or later, Apple Silicon | [Download the beta DMG](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.2/Bible-0.1.0-beta.2-macOS-arm64.dmg) |
+| Windows 11 x86-64 | Installer in preparation |
 
-Test builds hosted on GitHub Actions require a GitHub sign-in. See the [download page](https://icfmp.github.io/Bible/#downloads) for details.
+See the [download page](https://icfmp.github.io/Bible/#downloads) and [release notes and checksums](https://github.com/icfmp/Bible/releases).
 
 ### Install the beta
 
