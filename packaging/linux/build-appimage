@@ -1,0 +1,55 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+output=$(realpath -m "$1")
+deb=$(realpath "$2")
+mkdir -p "$output"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+[[ "$(dpkg --print-architecture)" == amd64 ]]
+export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct HEAD)
+export TZ=UTC LC_ALL=C
+id=io.github.icfmp.Bible
+version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("packaging/io.github.icfmp.Bible.metainfo.xml").find("releases/release").attrib["version"])')
+mkdir -p "$output/upstream"
+runtime_commit=fedfad51acc2860b2916a1eef32ba4a500ff31ef
+fetch() {
+    local url=$1 digest=$2 path=$3
+    curl --fail --silent --show-error --location --retry 2 --proto =https --proto-redir =https \
+        "$url" -o "$path"
+    printf '%s  %s\n' "$digest" "$path" | sha256sum --check
+}
+
+# Pin the byte payload and supply its runtime sources with the test candidate.
+fetch https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 \
+    617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46 "$work/runtime"
+fetch "https://codeload.github.com/AppImage/type2-runtime/tar.gz/$runtime_commit" \
+    e27ea3c837e9c660e1a9a2993b673ae93bbb53077330efba8654031e302d4e8e \
+    "$output/upstream/appimage-runtime.tar.gz"
+fetch https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz \
+    70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0 \
+    "$output/upstream/fuse-3.15.0.tar.xz"
+fetch https://github.com/vasi/squashfuse/archive/0.5.2.tar.gz \
+    db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3 \
+    "$output/upstream/squashfuse-0.5.2.tar.gz"
+
+appdir="$work/AppDir"
+dpkg-deb --extract "$deb" "$appdir"
+python3 packaging/linux/portable.py "$appdir" "$output/DEBIAN_SOURCES.tsv"
+install -Dm755 packaging/linux/AppRun "$appdir/AppRun"
+install -Dm644 packaging/linux/appimage-env "$appdir/usr/lib/bible-study/appimage-env"
+install -Dm644 packaging/linux/appimage-fonts.conf "$appdir/usr/etc/bible-fonts.conf"
+ln -s "usr/share/applications/$id.desktop" "$appdir/$id.desktop"
+ln -s "usr/share/icons/hicolor/scalable/apps/$id.svg" "$appdir/$id.svg"
+ln -s "$id.svg" "$appdir/.DirIcon"
+tar -xOf "$output/upstream/appimage-runtime.tar.gz" "type2-runtime-$runtime_commit/LICENSE" \
+    > "$appdir/usr/share/doc/bible-study/AppImage-runtime-LICENSE"
+img="$output/Bible-$version-x86_64.AppImage"
+env -u SOURCE_DATE_EPOCH mksquashfs "$appdir" "$work/filesystem.squashfs" -noappend -all-root -no-xattrs \
+    -comp gzip -processors "${BIBLE_BUILD_JOBS:-2}" -mkfs-time "$SOURCE_DATE_EPOCH" \
+    -all-time "$SOURCE_DATE_EPOCH"
+cat "$work/runtime" "$work/filesystem.squashfs" > "$img"
+chmod 755 "$img"
+"$img" --appimage-offset

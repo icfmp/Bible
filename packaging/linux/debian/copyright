@@ -1,0 +1,34 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Bible
+Source: https://github.com/icfmp/Bible
+
+Files: *
+Copyright: Bible contributors
+License: GPL-2
+ See /usr/share/common-licenses/GPL-2 for the complete license.
+
+Files: usr/lib/bible-study/libsword.so* usr/lib/bible-study/Sword.py
+ usr/lib/bible-study/_Sword.so usr/lib/bible-study/osis2mod
+Copyright: CrossWire Bible Society and contributors
+License: GPL-2
+ See /usr/share/doc/bible-study/sword/LICENSE for the complete license.
+
+Files: usr/lib/bible-study/libshumate* usr/lib/bible-study/girepository-1.0/Shumate*
+Copyright: libshumate contributors
+License: LGPL-2.1+
+ See /usr/share/doc/bible-study/libshumate/COPYING for the complete license.
+
+Files: usr/share/fonts/bible-study/*
+Copyright: The Roboto and Roboto Serif project authors
+License: OFL-1.1
+ See /usr/share/doc/bible-study/reader-fonts/ for the font licenses.
+
+Files: usr/lib/bible-study/bible/versification_data/*
+Copyright: CrossWire Bible Society and contributors; SIL Global
+License: LGPL-2.1+ and MIT
+ See /usr/share/doc/bible-study/jsword/ and /usr/share/doc/bible-study/libpalaso/.
+
+Files: usr/lib/bible-study/bible/icons/*
+Copyright: Bible contributors; GNOME Icon Development Kit authors
+License: GPL-2 and CC0-1.0
+ See /usr/share/doc/bible-study/THIRD_PARTY_NOTICES.md for individual icon origins.

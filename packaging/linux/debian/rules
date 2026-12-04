@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	python3 packaging/linux/stage.py stage "$$BIBLE_SOURCE_CACHE" debian/bible-study
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l$(CURDIR)/debian/bible-study/usr/lib/bible-study -- --ignore-missing-info

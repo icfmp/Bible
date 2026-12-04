@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+probe=$(realpath "$(dirname "$0")/probe.py")
+cd "$HOME"
+"$1" --appimage-extract >/dev/null
+prefix="$HOME/squashfs-root/usr"
+. "$prefix/lib/bible-study/appimage-env"
+export PYTHONPATH="$prefix/lib/bible-study:$PYTHONPATH"
+export LD_LIBRARY_PATH="$prefix/lib/bible-study:$LD_LIBRARY_PATH"
+export BIBLE_LOCALEDIR="$prefix/share/locale"
+export PYTHONDONTWRITEBYTECODE=1
+for phase in install offline remove; do
+    "$prefix/bin/python3" "$probe" "$phase"
+done
