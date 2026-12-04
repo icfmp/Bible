@@ -269,7 +269,9 @@ def stage(inputs: Path, destination: Path) -> None:
     sources.install_fonts(fonts, cache, destination / "share", destination / "share/licenses")
     runtime.resolve()
     (destination / "BUILD_PACKAGES.tsv").write_text(
-        "".join("\t".join(receipt) + "\n" for receipt in runtime.receipts()), encoding="utf-8"
+        "".join("\t".join(receipt) + "\n" for receipt in runtime.receipts()),
+        encoding="utf-8",
+        newline="\n",
     )
     shutil.copyfile(inputs / "SOURCE_COMMIT", destination / "SOURCE_COMMIT")
     # Keep a portable integrity manifest for independent installer verification.

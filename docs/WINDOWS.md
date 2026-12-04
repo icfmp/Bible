@@ -57,6 +57,12 @@ GitHub Actions. Windows Server 2025 runner evidence is distinct from Windows 11
 desktop acceptance. The [native feasibility run](https://github.com/icfmp/Bible/actions/runs/47282929438)
 verified the patched runtime, Bible's mapped window, downloads, search, a backup
 round trip, offline reads and annotation retention on module removal.
+The [installed Windows run](https://github.com/icfmp/Bible/actions/runs/47340967108)
+also verified the relocated runtime in a Unicode path, the mapped Win32 window
+with the bundled reading font, chapter navigation and the study panel. It
+verified reinstalling and uninstalling the same candidate with a populated
+profile. A cross-version upgrade and Windows 11 desktop acceptance remain
+separate validation steps.
 
 A public Windows package requires a working installed build on Windows, the
 exact source and dependency notices for the bundled runtime, and checksums for

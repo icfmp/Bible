@@ -25,17 +25,31 @@ nsis_version=$(pacman -Q mingw-w64-ucrt-x86_64-nsis | cut -d' ' -f2)
   printf '%s\t%s\n' mingw-w64-nsis "$nsis_version"
 } | sort -u > "$sources/MSYS2_SOURCES.tsv"
 
+failed=0
 while IFS=$'\t' read -r base version; do
-  [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+-]+$ ]]
+  version=${version%$'\r'}
+  if ! [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+-]+$ ]]; then
+    printf 'Invalid MSYS2 package receipt: %q %q\n' "$base" "$version" >&2
+    exit 1
+  fi
   filename="$base-${version#*:}.src.tar.zst"
   endpoint="https://mirror.msys2.org/mingw/sources/$filename"
   destination="$sources/upstream/msys2/$filename"
+  printf 'Verifying %s\n' "$filename"
   for suffix in "" ".sig"; do
-    curl --fail --silent --show-error --location --retry 2 \
-      --proto '=https' --proto-redir '=https' -o "$destination$suffix" "$endpoint$suffix"
+    if ! curl --fail --silent --show-error --location --retry 2 \
+      --proto '=https' --proto-redir '=https' -o "$destination$suffix" "$endpoint$suffix"; then
+      printf 'Missing MSYS2 source input: %s%s\n' "$filename" "$suffix" >&2
+      failed=1
+      continue 2
+    fi
   done
-  pacman-key --verify "$destination.sig" "$destination"
+  if ! pacman-key --verify "$destination.sig" "$destination"; then
+    printf 'Invalid MSYS2 source signature: %s\n' "$filename" >&2
+    failed=1
+  fi
 done < "$sources/MSYS2_SOURCES.tsv"
+test "$failed" -eq 0
 
 python -m tools.project_sources "$(tr -d '\r\n' < "$inputs/SOURCE_COMMIT")" "$sources/Bible-source.tar"
 gzip -n "$sources/Bible-source.tar"
