@@ -1,8 +1,8 @@
 #include <Python.h>
-#include <shellapi.h>
 #include <stdlib.h>
 #include <wchar.h>
 #include <windows.h>
+#include <shellapi.h>
 
 #define PATH_SIZE 32768
 
@@ -46,6 +46,9 @@ static void register_reading_fonts(void)
 
 static int run(int argc, wchar_t **argv)
 {
+    if (!SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS)) {
+        fail();
+    }
     wchar_t executable[PATH_SIZE];
     DWORD length = GetModuleFileNameW(NULL, executable, PATH_SIZE);
     if (!length || length >= PATH_SIZE) {
@@ -85,8 +88,10 @@ static int run(int argc, wchar_t **argv)
         status = PyConfig_SetArgv(&configuration, argc, argv);
     }
     // sys.executable also launches the existing search and conversion workers.
-    if (!PyStatus_Exception(status) && argc == 1) {
+    if (argc == 1 || !wcscmp(argv[1], L"-c")) {
         register_reading_fonts();
+    }
+    if (!PyStatus_Exception(status) && argc == 1) {
         status = PyConfig_SetString(&configuration, &configuration.run_module, L"bible");
     }
     if (!PyStatus_Exception(status)) {

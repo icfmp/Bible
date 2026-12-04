@@ -113,8 +113,8 @@ class Runtime:
         pending = set(self.distributed)
         used = []
         for record in sorted((PREFIX.parent / "var/lib/pacman/local").glob("*/files")):
-            paths = set(record.read_text(encoding="utf-8").lower().splitlines())
-            overlap = paths & pending
+            paths = record.read_text(encoding="utf-8").splitlines()
+            overlap = {path.lower() for path in paths} & pending
             if not overlap:
                 continue
             fields = {
@@ -123,9 +123,10 @@ class Runtime:
                 if len(rows := section.splitlines()) > 1
             }
             used.append((fields["NAME"], fields.get("BASE", fields["NAME"]), fields["VERSION"]))
-            licenses = PREFIX / "share/licenses" / fields["NAME"]
-            if licenses.is_dir():
-                self.tree(licenses, Path("share/licenses", fields["NAME"]))
+            for path in paths:
+                if path.startswith("ucrt64/share/licenses/") and not path.endswith("/"):
+                    relative = Path(path.removeprefix("ucrt64/"))
+                    self.copy(PREFIX / relative, relative)
             pending -= overlap
         if pending:
             raise ValueError("Bundle files lack MSYS2 provenance: " + ", ".join(sorted(pending)))
@@ -201,7 +202,7 @@ def stage(inputs: Path, destination: Path) -> None:
     relative_stdlib = relative_to(stdlib, PREFIX)
     relative_site = relative_to(site, PREFIX)
     for folder in stdlib.iterdir():
-        if folder != site and folder.name not in IGNORED(stdlib, [folder.name]):
+        if portable(folder) != portable(site) and folder.name not in IGNORED(stdlib, [folder.name]):
             if folder.is_dir():
                 runtime.tree(folder, relative_stdlib / folder.name)
             elif folder.suffix not in {".a", ".la", ".pc"}:

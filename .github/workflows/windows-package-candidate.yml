@@ -62,20 +62,48 @@ jobs:
             mingw-w64-ucrt-x86_64-python-cairo
             mingw-w64-ucrt-x86_64-python-babel
       - name: Record Windows and toolchain identity
+        id: toolchain
         run: |
           cmd.exe /c ver
           python -c 'import sys,platform; print(sys.platform,sys.version,platform.machine()); assert sys.platform == "win32"'
           pacman -Q | sort > BUILD_PACKAGES.tsv
+          echo "packages=$(sha256sum BUILD_PACKAGES.tsv | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: native
+        if: github.ref == 'refs/heads/codex/298-windows'
+        with:
+          path: |
+            out/_Sword.pyd
+            out/Sword.py
+            out/osis2mod.exe
+            out/shumate
+            out/upstream
+          key: windows-ucrt64-${{ steps.toolchain.outputs.packages }}-${{ hashFiles('packaging/windows/build*.py', 'packaging/windows/sword-win32.patch', 'packaging/io.github.icfmp.Bible.json', 'packaging/sword-*', 'packaging/shumate-*', 'packaging/bible-source-versification.inc', 'packaging/linux/stage.py') }}
       - name: Build the patched SWORD binding and OSIS converter
+        if: steps.native.outputs.cache-hit != 'true'
         run: python packaging/windows/build_sword.py out
       - name: Verify the native GTK and SWORD runtime
         run: |
           export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
           python packaging/windows/probe.py
-      - name: Build the patched maps library and compile interface catalogues
+      - name: Build the patched maps library
+        if: steps.native.outputs.cache-hit != 'true'
         run: |
           python packaging/windows/build_shumate.py out/shumate
           test -s out/shumate/lib/girepository-1.0/Shumate-1.0.typelib
+      - uses: actions/cache/save@v4
+        if: steps.native.outcome == 'success' && steps.native.outputs.cache-hit != 'true'
+        with:
+          path: |
+            out/_Sword.pyd
+            out/Sword.py
+            out/osis2mod.exe
+            out/shumate
+            out/upstream
+          key: ${{ steps.native.outputs.cache-primary-key }}
+      - name: Compile interface catalogues and name the current source
+        run: |
+          git rev-parse HEAD > out/SOURCE_COMMIT
           python -m tools.localization build --share out/share
       - name: Check Windows file transaction recovery
         run: python -m unittest tests.test_windows_files -v

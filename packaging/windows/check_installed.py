@@ -40,10 +40,14 @@ def main() -> None:
     env = {
         key: value
         for key, value in os.environ.items()
-        if not key.upper().startswith(("BIBLE_", "GDK_", "GI_", "GIO_", "XDG_", "PYTHON"))
+        if not key.upper().startswith(
+            ("BIBLE_", "GDK_", "GI_", "GIO_", "XDG_", "PYTHON", "MSYS", "MINGW", "PKG_CONFIG")
+        )
     }
     env["PATH"] = os.pathsep.join(str(path) for path in (system / "System32", system))
-    with TemporaryDirectory(prefix="bible-installed-") as directory:
+    with TemporaryDirectory(
+        prefix="bible-installed-", dir=os.environ.get("RUNNER_TEMP")
+    ) as directory:
         root = Path(directory)
         install = root / "Bible – application"
         profile = root / "Bible – profil étude"
