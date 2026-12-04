@@ -1,4 +1,4 @@
-name: Publier le canal alpha Flatpak
+name: Publish Bible channels
 on:
   workflow_run:
     workflows: [Vérifier le socle GNOME]
@@ -6,18 +6,153 @@ on:
     types: [completed]
   workflow_dispatch:
     inputs:
-      verified_run:
-        description: Exécution verte du socle GNOME sur main
+      channel:
+        description: Target channel
+        type: choice
+        options: [beta, stable, nightly]
         required: true
-        default: ''
+      verified_run:
+        description: Successful Linux application build run ID
+        required: true
+      version:
+        description: Version in AppStream for beta, RC or stable
+        required: false
+      publish:
+        description: Publish after all checks pass
+        type: boolean
+        default: false
+      release_notes:
+        description: English release notes for a new public release
+        type: string
+        required: false
 permissions:
   contents: read
-concurrency:
-  group: bible-alpha-publication
-  cancel-in-progress: false
 jobs:
+  select:
+    if: >-
+      github.repository == 'icfmp/Bible' &&
+      ((github.ref == 'refs/heads/main' &&
+        (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')) ||
+       (github.event_name == 'workflow_dispatch' && !inputs.publish))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      channel: ${{ steps.select.outputs.channel }}
+      source: ${{ steps.select.outputs.source }}
+      version: ${{ steps.select.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select a verified release source
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: python3 -m tools.channel_ci select
+  macos:
+    needs: select
+    if: needs.select.outputs.channel != 'nightly'
+    uses: ./.github/workflows/macos-package-candidate.yml
+    permissions:
+      contents: read
+    with:
+      source: ${{ needs.select.outputs.source }}
+      notarize: ${{ needs.select.outputs.channel == 'stable' && inputs.publish }}
+    secrets:
+      MACOS_DEVELOPER_ID_P12: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_P12 || '' }}
+      MACOS_DEVELOPER_ID_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_PASSWORD || '' }}
+      MACOS_NOTARY_APPLE_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_APPLE_ID || '' }}
+      MACOS_NOTARY_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_PASSWORD || '' }}
+      MACOS_NOTARY_TEAM_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_TEAM_ID || '' }}
+  linux:
+    needs: select
+    if: needs.select.outputs.channel != 'nightly'
+    uses: ./.github/workflows/linux-package-candidates.yml
+    permissions:
+      contents: read
+    with:
+      source: ${{ needs.select.outputs.source }}
+  windows:
+    needs: select
+    if: needs.select.outputs.channel != 'nightly'
+    uses: ./.github/workflows/windows-package-candidate.yml
+    permissions:
+      contents: read
+    with:
+      source: ${{ needs.select.outputs.source }}
+  prepare:
+    needs: [select, macos, linux, windows]
+    if: github.event_name == 'workflow_dispatch' && !inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
+      CHANNEL: ${{ needs.select.outputs.channel }}
+      EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
+      VERSION: ${{ needs.select.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve the verified Linux build
+        run: python3 -m tools.channel_ci verify
+      - uses: actions/download-artifact@v4
+        with:
+          name: bible-macos-arm64-test
+          path: incoming/macos
+      - uses: actions/download-artifact@v4
+        with:
+          name: bible-macos-corresponding-source
+          path: incoming/macos-sources
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: bible-linux-*
+          path: incoming/linux
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-windows-x86-64
+          path: incoming/windows
+      - uses: actions/download-artifact@v7
+        with:
+          name: bible-windows-corresponding-source
+          path: incoming/windows-sources
+      - name: Prepare the release attachments
+        run: python3 -m tools.release_channel prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bible-prepared-release
+          path: |
+            incoming/Bible-alpha.flatpak
+            incoming/build-info.json
+            release-assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
   publish:
-    if: vars.BIBLE_ALPHA_PAGES_MANAGED == '1' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    needs: [select, macos, linux, windows]
+    if: >-
+      always() && github.ref == 'refs/heads/main' && needs.select.result == 'success' &&
+      vars.BIBLE_ALPHA_PAGES_MANAGED == '1' &&
+      ((github.event_name == 'workflow_run' && needs.select.outputs.channel == 'nightly') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish &&
+        (needs.select.outputs.channel == 'nightly' ||
+         (needs.macos.result == 'success' && needs.linux.result == 'success' &&
+          needs.windows.result == 'success'))))
+    concurrency:
+      group: bible-alpha-publication
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
@@ -33,16 +168,19 @@ jobs:
       BIBLE_FLATPAK_GPG_FINGERPRINT: ${{ vars.BIBLE_FLATPAK_GPG_FINGERPRINT }}
       BASE_URL: ${{ vars.BIBLE_ALPHA_PAGES_BASE_URL }}
       PAGES_MANAGED: ${{ vars.BIBLE_ALPHA_PAGES_MANAGED }}
+      INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
+      CHANNEL: ${{ needs.select.outputs.channel }}
+      EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
+      VERSION: ${{ needs.select.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
-      - name: Isoler le client de validation
-        run: echo "FLATPAK_USER_DIR=$RUNNER_TEMP/alpha-public-client" >> "$GITHUB_ENV"
-      - name: Vérifier la configuration et le commit de construction
+      - name: Set an isolated Flatpak installation
+        run: echo "FLATPAK_USER_DIR=$RUNNER_TEMP/public-client" >> "$GITHUB_ENV"
+      - name: Verify the exact bundle and Pages configuration
         env:
-          INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
           HAS_SIGNING_KEY: ${{ secrets.BIBLE_FLATPAK_GPG_KEY != '' }}
         run: |
           python3 - <<'PYTHON'
@@ -51,28 +189,57 @@ jobs:
           assert os.environ['PAGES_MANAGED'] == '1', 'An existing unmanaged Pages site must not be overwritten'
           page = api(f'repos/{REPO}/pages')
           assert page['build_type'] == 'workflow' and page['html_url'].rstrip('/') == os.environ['BASE_URL']
-          assert os.environ['HAS_SIGNING_KEY'] == 'true', 'Configurer BIBLE_FLATPAK_GPG_KEY avec tools.setup_alpha_channel avant publication'
-          assert os.environ['BASE_URL'].startswith('https://'), 'Configurer BIBLE_ALPHA_PAGES_BASE_URL'
-          assert os.environ['BIBLE_FLATPAK_GPG_FINGERPRINT'], 'Configurer BIBLE_FLATPAK_GPG_FINGERPRINT'
+          assert os.environ['HAS_SIGNING_KEY'] == 'true', 'Missing Flatpak signing key'
+          assert os.environ['BASE_URL'].startswith('https://'), 'Missing public Pages URL'
+          assert os.environ['BIBLE_FLATPAK_GPG_FINGERPRINT'], 'Missing Flatpak signing fingerprint'
           PYTHON
           python3 -m tools.channel_ci verify
-      - name: Installer les outils de publication et de validation
+      - uses: actions/download-artifact@v4
+        if: env.VERSION != ''
+        with:
+          name: bible-macos-arm64-test
+          path: incoming/macos
+      - uses: actions/download-artifact@v4
+        if: env.VERSION != ''
+        with:
+          name: bible-macos-corresponding-source
+          path: incoming/macos-sources
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          pattern: bible-linux-*
+          path: incoming/linux
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          name: bible-windows-x86-64
+          path: incoming/windows
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          name: bible-windows-corresponding-source
+          path: incoming/windows-sources
+      - name: Verify and attach the packages and sources to a release draft
+        if: env.VERSION != ''
+        env:
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: python3 -m tools.release_channel stage
+      - name: Install public validation tools
         run: |
-          # Use the official archive for the existing public validation tools.
           if [ -f /etc/apt/apt-mirrors.txt ]; then
             sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/apt-mirrors.txt
           fi
           sudo apt-get update
           sudo apt-get install -y flatpak ostree gnupg xvfb xauth dbus-x11
-      - name: Conserver les objets du dépôt déjà publié
+      - name: Restore existing published repository data
         run: python3 -m tools.channel_ci restore
-      - name: Importer la clé dédiée stable
+      - name: Retain an installed public client
+        run: python3 -m tools.validate_public_channel snapshot --base-url "$BASE_URL" --channel "$CHANNEL"
+      - name: Import the existing signing identity
         env:
           BIBLE_FLATPAK_GPG_KEY: ${{ secrets.BIBLE_FLATPAK_GPG_KEY }}
         run: python3 -m tools.channel_ci import-key
-      - name: Retain an installed public client before publishing
-        run: python3 -m tools.validate_public_channel snapshot --base-url "$BASE_URL"
-      - name: Préparer la première révision signée
+      - name: Stage and persist the signed Flatpak revision
         run: |
           python3 - <<'PYTHON'
           import json, os
@@ -81,7 +248,8 @@ jobs:
           info = json.loads(Path('incoming/verified.json').read_text())
           prepare('incoming/Bible-alpha.flatpak','public',os.environ['BASE_URL'],
                   Path(os.environ['RUNNER_TEMP'])/'alpha-signing-key',os.environ['BIBLE_FLATPAK_GPG_FINGERPRINT'],
-                  info['source'],info['ci_run'],os.environ['GITHUB_RUN_ID'] + '-1', managed_storage=True)
+                  info['source'],info['ci_run'],os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'],
+                  managed_storage=True, channel=os.environ['CHANNEL'])
           PYTHON
           python3 -m tools.channel_ci persist
       - uses: actions/upload-pages-artifact@v4
@@ -90,27 +258,30 @@ jobs:
           path: public
       - name: Wait for stable Pages artifact visibility
         run: python3 -m tools.channel_ci wait-pages-artifact
-      - name: Publish the checked signed revision
+      - name: Deploy the signed Flatpak repository
         id: deployment
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-first-${{ github.run_attempt }}
-      - name: Mettre à jour le client précédent et vérifier le nouveau commit
-        run: python3 -m tools.validate_public_channel update --base-url "$BASE_URL"
-      - name: Conserver les preuves publiques
+      - name: Verify installation and upgrades on the public channel
+        run: python3 -m tools.validate_public_channel update --base-url "$BASE_URL" --channel "$CHANNEL"
+      - name: Publish the numbered release and its verified assets
+        if: env.VERSION != ''
+        run: python3 -m tools.release_channel publish
+      - name: Retain publication receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alpha-public-verification
+          name: flatpak-public-verification
           retention-days: 30
           path: |
             incoming/verified.json
             public-before-provenance.json
-            public/alpha/provenance.json
+            public/${{ env.CHANNEL }}/provenance.json
             public-install-check.json
             public-update-check.json
           if-no-files-found: warn
-      - name: Effacer les fichiers de signature du runner
+      - name: Remove the temporary signing keyring
         if: always()
         run: |
           gpgconf --homedir "$RUNNER_TEMP/alpha-signing-key" --kill all || true

@@ -1,0 +1,138 @@
+name: Windows package candidate
+on:
+  push:
+    branches: [codex/298-windows]
+    paths:
+      - '.github/workflows/windows-package-candidate.yml'
+      - 'packaging/windows/**'
+      - 'bible/**'
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-package-candidate-${{ inputs.source || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  win64:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source || github.sha }}
+          persist-credentials: false
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            patch
+            curl
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-swig
+            mingw-w64-ucrt-x86_64-icu
+            mingw-w64-ucrt-x86_64-bzip2
+            mingw-w64-ucrt-x86_64-xz
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-libshumate
+            mingw-w64-ucrt-x86_64-gobject-introspection
+            mingw-w64-ucrt-x86_64-meson
+            mingw-w64-ucrt-x86_64-nsis
+            mingw-w64-ucrt-x86_64-gettext-tools
+            mingw-w64-ucrt-x86_64-iso-codes
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-glib-networking
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-python-babel
+      - name: Record Windows and toolchain identity
+        id: toolchain
+        run: |
+          cmd.exe /c ver
+          python -c 'import sys,platform; print(sys.platform,sys.version,platform.machine()); assert sys.platform == "win32"'
+          pacman -Q | sort > BUILD_PACKAGES.tsv
+          echo "packages=$(sha256sum BUILD_PACKAGES.tsv | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: native
+        if: github.ref == 'refs/heads/codex/298-windows'
+        with:
+          path: |
+            out/_Sword.pyd
+            out/Sword.py
+            out/osis2mod.exe
+            out/shumate
+            out/upstream
+          key: windows-ucrt64-${{ steps.toolchain.outputs.packages }}-${{ hashFiles('packaging/windows/build*.py', 'packaging/windows/sword-win32.patch', 'packaging/io.github.icfmp.Bible.json', 'packaging/sword-*', 'packaging/shumate-*', 'packaging/bible-source-versification.inc', 'packaging/linux/stage.py') }}
+      - name: Build the patched SWORD binding and OSIS converter
+        if: steps.native.outputs.cache-hit != 'true'
+        run: python packaging/windows/build_sword.py out
+      - name: Verify the native GTK and SWORD runtime
+        run: |
+          export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
+          python packaging/windows/probe.py
+      - name: Build the patched maps library
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          python packaging/windows/build_shumate.py out/shumate
+          test -s out/shumate/lib/girepository-1.0/Shumate-1.0.typelib
+      - uses: actions/cache/save@v4
+        if: steps.native.outcome == 'success' && steps.native.outputs.cache-hit != 'true'
+        with:
+          path: |
+            out/_Sword.pyd
+            out/Sword.py
+            out/osis2mod.exe
+            out/shumate
+            out/upstream
+          key: ${{ steps.native.outputs.cache-primary-key }}
+      - name: Compile interface catalogues and name the current source
+        run: |
+          git rev-parse HEAD > out/SOURCE_COMMIT
+          python -m tools.localization build --share out/share
+      - name: Check Windows file transaction recovery
+        run: python -m unittest tests.test_windows_files -v
+      - name: Assemble a standalone runtime and per-user installer
+        run: |
+          python packaging/windows/runtime.py out out/runtime
+          python packaging/windows/package.py out/runtime out/installer
+      - name: Run the installed application without MSYS2 in PATH
+        run: python packaging/windows/check_installed.py out/installer/Bible-Windows-x86_64.exe
+      - name: Verify the exact corresponding sources and checksum the installer
+        run: bash packaging/windows/corresponding-sources out out/installer out/sources
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-windows-x86-64
+          path: out/installer
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-windows-corresponding-source
+          path: out/sources
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bible-windows-feasibility-evidence
+          path: |
+            BUILD_PACKAGES.tsv
+            out/SOURCE_COMMIT
+            out/runtime/BUILD_PACKAGES.tsv
+          retention-days: 30

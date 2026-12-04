@@ -301,27 +301,22 @@ def run_conversion(
         str(edition),
     ]
     with tempfile.TemporaryFile() as errors:
-        process = subprocess.Popen(
-            command, stdout=subprocess.PIPE, stderr=errors, start_new_session=True
+        launch = (
+            {"creationflags": subprocess.CREATE_NO_WINDOW}
+            if sys.platform == "win32"
+            else {"start_new_session": True}
         )
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors, **launch)
         try:
-            with selectors.DefaultSelector() as selector:
-                selector.register(process.stdout, selectors.EVENT_READ)
-                pending = b""
-                while selector.get_map():
-                    checkpoint(cancelled)
-                    for selected, _ in selector.select(0.1):
-                        chunk = os.read(selected.fileobj.fileno(), 8192)
-                        if not chunk:
-                            selector.unregister(selected.fileobj)
-                            break
-                        pending += chunk
-                        if len(pending) > 65536:
-                            raise ValueError("Invalid conversion progress")
-                        while b"\n" in pending:
-                            line, pending = pending.split(b"\n", 1)
-                            value = json.loads(line)
-                            phase(value["phase"], value["done"], value["total"])
+            pending = b""
+            for chunk in conversion_output(process, cancelled):
+                pending += chunk
+                if len(pending) > 65536:
+                    raise ValueError("Invalid conversion progress")
+                while b"\n" in pending:
+                    line, pending = pending.split(b"\n", 1)
+                    value = json.loads(line)
+                    phase(value["phase"], value["done"], value["total"])
             if process.wait() != 0:
                 # Show a bounded structural diagnostic, never the traceback or
                 # compiler output, so the reported error identifies its own job.
@@ -346,13 +341,52 @@ def run_conversion(
                 raise ValueError(message + ("\n" + detail if detail else ""))
         finally:
             if process.poll() is None:
-                os.killpg(process.pid, signal.SIGTERM)
-                try:
-                    process.wait(timeout=3)
-                except subprocess.TimeoutExpired:
-                    os.killpg(process.pid, signal.SIGKILL)
-                    process.wait()
+                stop_conversion(process)
             process.stdout.close()
+
+
+def conversion_output(process, cancelled):
+    """Read bounded progress while preserving cancellation on both pipe APIs."""
+    if sys.platform == "win32":
+        from .windows_files import pipe_output
+
+        yield from pipe_output(process, lambda: checkpoint(cancelled))
+        return
+    with selectors.DefaultSelector() as selector:
+        selector.register(process.stdout, selectors.EVENT_READ)
+        while selector.get_map():
+            checkpoint(cancelled)
+            for selected, _ in selector.select(0.1):
+                data = os.read(selected.fileobj.fileno(), 8192)
+                if not data:
+                    return
+                yield data
+
+
+def stop_conversion(process) -> None:
+    """Terminate the conversion worker and any running native converter."""
+    if sys.platform == "win32":
+        program = Path(os.environ["SystemRoot"]) / "System32/taskkill.exe"
+        try:
+            subprocess.run(
+                [program, "/PID", str(process.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                timeout=5,
+                check=False,
+            )
+        finally:
+            if process.poll() is None:
+                process.kill()
+        process.wait()
+        return
+    os.killpg(process.pid, signal.SIGTERM)
+    try:
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait()
 
 
 def install(library, resource, progress, installing, cancelled, phase, permission) -> None:

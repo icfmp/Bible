@@ -221,6 +221,11 @@ def safe_path(name: str) -> PurePosixPath:
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or "\\" in name or "\x00" in name:
         raise ValueError("Unsafe archive path")
+    if os.name == "nt":
+        from .windows_files import reserved_component
+
+        if any(reserved_component(part) for part in path.parts):
+            raise ValueError("Unsafe Windows archive path")
     return path
 
 
@@ -235,10 +240,11 @@ def source_fingerprints(root: str | PathLike[str]) -> dict[str, str]:
     root = Path(root)
     result: dict[str, str] = {}
     for path in root.rglob("*"):
-        if path.is_symlink():
-            raise ValueError("Symbolic links cannot be managed as owned module files")
-        if path.is_file() and str(path.relative_to(root)) not in {".source.json", ".complete"}:
-            result[str(path.relative_to(root))] = file_sha256(path)
+        if path.is_symlink() or path.is_junction():
+            raise ValueError("Linked files cannot be managed as owned module files")
+        relative = path.relative_to(root).as_posix()
+        if path.is_file() and relative not in {".source.json", ".complete"}:
+            result[relative] = file_sha256(path)
     return result
 
 
@@ -731,9 +737,10 @@ class Library:
                     path = safe_path(entry.filename)
                     if not path.parts or path.parts[0] not in {"mods.d", "modules"}:
                         raise ValueError("Unexpected archive layout")
-                    if path in seen:
+                    key = path.as_posix().casefold() if os.name == "nt" else path.as_posix()
+                    if key in seen:
                         raise ValueError("Duplicate archive entry")
-                    seen.add(path)
+                    seen.add(key)
                     if stat.S_ISLNK(entry.external_attr >> 16):
                         raise ValueError("Archive symlink refused")
                     expanded += entry.file_size

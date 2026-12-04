@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Collect the exact project inputs and MSYS2 sources for the distributed packages.
+set -euo pipefail
+
+inputs=$1
+binary=$2
+sources=$3
+mkdir -p "$sources/upstream/msys2"
+cp "$inputs/SOURCE_COMMIT" "$binary/"
+cp "$inputs/runtime/BUILD_PACKAGES.tsv" "$binary/"
+cp "$inputs/SOURCE_COMMIT" "$sources/"
+cp "$inputs/runtime/BUILD_PACKAGES.tsv" "$sources/"
+cp -r "$inputs/upstream/." "$sources/upstream/"
+
+{
+  python -VV
+  gcc --version
+  pacman -Q mingw-w64-ucrt-x86_64-nsis mingw-w64-ucrt-x86_64-swig
+} > "$sources/BUILD_TOOLS.txt"
+
+# NSIS contributes its compiled installer and uninstaller stub to the binary.
+nsis_version=$(pacman -Q mingw-w64-ucrt-x86_64-nsis | cut -d' ' -f2)
+{
+  cut -f2,3 "$sources/BUILD_PACKAGES.tsv"
+  printf '%s\t%s\n' mingw-w64-nsis "$nsis_version"
+} | sort -u > "$sources/MSYS2_SOURCES.tsv"
+
+# Import the installed MSYS2 public keyring into a job-local verifier.
+# The packaged master-key file supplies the trust anchors and revocations.
+keyring=$(mktemp -d)
+trap 'rm -rf -- "$keyring"' EXIT
+msys_keys=/usr/share/pacman/keyrings
+test -r "$msys_keys/msys2-revoked"
+gpg_verify=(timeout --kill-after=5s 30s gpg --no-options --homedir "$keyring" --batch --no-auto-key-retrieve)
+"${gpg_verify[@]}" --import "$msys_keys/msys2.gpg"
+awk -F: 'length($1) == 40 && $1 ~ /^[0-9A-Fa-f]+$/ { print $1 ":6:" }' \
+  "$msys_keys/msys2-trusted" | "${gpg_verify[@]}" --import-ownertrust
+failed=0
+while IFS=$'\t' read -r base version; do
+  version=${version%$'\r'}
+  if ! [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+~-]+$ ]]; then
+    printf 'Invalid MSYS2 package receipt: %q %q\n' "$base" "$version" >&2
+    exit 1
+  fi
+  filename="$base-${version#*:}.src.tar.zst"
+  endpoint="https://mirror.msys2.org/mingw/sources/$filename"
+  destination="$sources/upstream/msys2/$filename"
+  printf 'Verifying %s\n' "$filename"
+  for suffix in "" ".sig"; do
+    if ! curl --fail --silent --show-error --location --retry 2 \
+      --connect-timeout 12 --max-time 120 \
+      --proto '=https' --proto-redir '=https' -o "$destination$suffix" "$endpoint$suffix"; then
+      printf 'Missing MSYS2 source input: %s%s\n' "$filename" "$suffix" >&2
+      failed=1
+      continue 2
+    fi
+  done
+  if ! signature=$("${gpg_verify[@]}" --status-fd 1 --verify "$destination.sig" "$destination") ||
+      ! grep -Eq '^\[GNUPG:\] TRUST_(FULLY|ULTIMATE)( |$)' <<< "$signature" ||
+      awk '/^\[GNUPG:\] VALIDSIG / { print $3; print $NF }' <<< "$signature" |
+        grep -Fxq -f "$msys_keys/msys2-revoked"; then
+    printf 'MSYS2 source signature could not be verified against the trusted runner keys: %s\n' \
+      "$filename" >&2
+    failed=1
+  fi
+done < "$sources/MSYS2_SOURCES.tsv"
+test "$failed" -eq 0
+
+python -m tools.project_sources "$(tr -d '\r\n' < "$inputs/SOURCE_COMMIT")" "$sources/Bible-source.tar"
+gzip -n "$sources/Bible-source.tar"
+printf '%s\n' unsigned > "$binary/SIGNING_MODE"
+for directory in "$binary" "$sources"; do
+  (
+    cd "$directory"
+    find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+    sha256sum --strict --check SHA256SUMS
+  )
+done

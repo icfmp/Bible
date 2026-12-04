@@ -204,8 +204,9 @@ def archive_sources(site):
         provenance = json.loads(provenance_path.read_text())
         record = catalog["archives"][provenance["source_archive"]]
         assert provenance["source_sha256"] == record["sha256"]
-        provenance["source_url"] = record["url"]
-        provenance_path.write_text(json.dumps(provenance, indent=2) + "\n")
+        if provenance.get("source_url") != record["url"]:
+            provenance["source_url"] = record["url"]
+            provenance_path.write_text(json.dumps(provenance, indent=2) + "\n")
     for path in pending:
         path.unlink()
     rows = "".join(
@@ -224,7 +225,7 @@ def archive_sources(site):
     return catalog
 
 
-def retain_repository(site, keep=KEEP_COMMITS):
+def retain_repository(site, keep=KEEP_COMMITS, *, ref=None):
     """Keep the current revision plus nine parents; retain every other ref tip.
 
     OSTree retains shared file objects needed by any retained tree. Old installed
@@ -233,9 +234,10 @@ def retain_repository(site, keep=KEEP_COMMITS):
     assert keep >= 2
     from tools.flatpak_channel import REF, restore_repository_layout
 
+    ref = ref or REF
     repo = Path(site) / "alpha/repo"
     restore_repository_layout(repo)
-    head = command("ostree", f"--repo={repo}", "rev-parse", REF)
+    head = command("ostree", f"--repo={repo}", "rev-parse", ref)
     before = sum(p.stat().st_size for p in repo.rglob("*") if p.is_file())
     # Indexes advertise the derived delta parts. Retaining an index after its
     # parts are removed sends clients to missing URLs instead of signed objects.
@@ -249,7 +251,7 @@ def retain_repository(site, keep=KEEP_COMMITS):
     output = command("ostree", f"--repo={repo}", "prune", "--refs-only", f"--depth={keep - 1}")
     command("ostree", f"--repo={repo}", "fsck")
     indexes = empty_delta_indexes(repo)
-    assert command("ostree", f"--repo={repo}", "rev-parse", REF) == head
+    assert command("ostree", f"--repo={repo}", "rev-parse", ref) == head
     return dict(
         keep_commits=keep,
         flatpak_commit=head,

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+prefix="$APPDIR/usr"
+. "$prefix/lib/bible-study/appimage-env"
+exec "$prefix/bin/bible-study" "$@"

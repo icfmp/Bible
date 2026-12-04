@@ -16,6 +16,7 @@ import gi
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
 from .reading_metrics import SPACING as SPACING, WIDTHS as WIDTHS, line_spacing
+from ..preferences import native_reading_family
 
 # background, text, link, selection background, selection text; opaque colors.
 PALETTES = {
@@ -153,7 +154,7 @@ class ReadingStyle:
         tag = buffer.get_tag_table().lookup("reader-typography")
         if tag is None:
             tag = buffer.create_tag("reader-typography")
-        tag.props.family = preferences.font
+        tag.props.family = native_reading_family(preferences.font)
         tag.props.size_points = preferences.size
         buffer.apply_tag(tag, buffer.get_start_iter(), buffer.get_end_iter())
         from ..verse_typography import configure
@@ -190,7 +191,9 @@ class ReadingStyle:
         marker_color = NUMBER_COLORS[self.palette]
         import json
 
-        study_family = json.dumps(self.owner.preferences.value.study_font, ensure_ascii=False)
+        study_family = json.dumps(
+            native_reading_family(self.owner.preferences.value.study_font), ensure_ascii=False
+        )
         study_size = self.owner.preferences.value.study_size
         study_size_css = f"font-size: {study_size}pt;" if study_size is not None else ""
         action_background = "#101010" if self.manager.get_high_contrast() else "rgba(12,12,14,.84)"

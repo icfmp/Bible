@@ -66,7 +66,7 @@ def checked_modules(library, resources, errors):
             try:
                 import os
 
-                if library.root.stat().st_uid != os.getuid() or not os.access(
+                if (os.name != "nt" and library.root.stat().st_uid != os.getuid()) or not os.access(
                     library.root, os.W_OK
                 ):
                     raise ValueError("This library is externally managed or read-only")

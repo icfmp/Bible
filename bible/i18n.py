@@ -9,6 +9,7 @@ import locale
 import os
 from pathlib import Path
 import re
+import sys
 import unicodedata
 from typing import TYPE_CHECKING
 from .profile_paths import profile_root
@@ -58,9 +59,16 @@ def _normalize(value: str) -> str:
 
 def system_language() -> str:
     """Select the first installed catalogue in the standard locale preference chain."""
+    default = locale.getlocale(getattr(locale, "LC_MESSAGES", locale.LC_CTYPE))[0] or "en"
+    if sys.platform == "win32":
+        import ctypes
+
+        name = ctypes.create_unicode_buffer(85)
+        if ctypes.windll.kernel32.GetUserDefaultLocaleName(name, len(name)):
+            default = name.value
     native = next(
         (os.environ[name] for name in ("LC_ALL", "LC_MESSAGES", "LANG") if os.environ.get(name)),
-        locale.getlocale(getattr(locale, "LC_MESSAGES", locale.LC_CTYPE))[0] or "en",
+        default,
     )
     candidates = [*os.environ.get("LANGUAGE", "").split(":"), native, "en"]
     for value in candidates:

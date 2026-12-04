@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 import logging
+from pathlib import Path
 
 # GTK 4.20's Vulkan path retains growing native memory while scrolling live
 # text-view children. Use GSK's native OpenGL renderer; honor explicit overrides.
@@ -1988,6 +1989,27 @@ class Application(Adw.Application):
                 action = Gio.SimpleAction.new(name, None)
                 action.connect("activate", self._activate_window_menu, name)
                 self.add_action(action)
+
+    def do_startup(self) -> None:
+        """Register private Windows reading fonts after GTK selects its font map."""
+        Adw.Application.do_startup(self)
+        if sys.platform != "win32" or not (share := os.environ.get("BIBLE_SHAREDIR")):
+            return
+        from gi.repository import PangoCairo
+
+        font_map = PangoCairo.FontMap.get_default()
+        fonts = Path(share, "fonts", "bible-study")
+        for name in (
+            "Roboto.ttf",
+            "Roboto-Italic.ttf",
+            "RobotoSerif.ttf",
+            "RobotoSerif-Italic.ttf",
+        ):
+            try:
+                if not font_map.add_font_file(str(fonts / name)):
+                    logging.getLogger(__name__).warning("Pango could not register %s", name)
+            except GLib.Error as error:
+                logging.getLogger(__name__).warning("Could not load %s: %s", name, error)
 
     def _activate_window_menu(self, _action, _parameter, name: str) -> None:
         """Forward a native application menu item to the focused Bible window."""

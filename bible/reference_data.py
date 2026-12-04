@@ -375,7 +375,7 @@ class ReferenceData:
                     raise ReferenceDataError("Invalid reference index")
             if candidate.stat().st_size > MAX_DATABASE:
                 raise ReferenceDataError("Reference index is too large")
-            with candidate.open("rb") as source:
+            with candidate.open("r+b") as source:
                 os.fsync(source.fileno())
             os.replace(candidate, self.path)
         return metadata

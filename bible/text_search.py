@@ -149,7 +149,7 @@ def index(root: str | PathLike[str], name: str, reader: Reader) -> Path:
                                 " " + normalized(text, language).strip() + " ",
                             ),
                         )
-        with candidate.open("rb") as stream:
+        with candidate.open("r+b") as stream:
             os.fsync(stream.fileno())
         os.replace(candidate, path)
     return path

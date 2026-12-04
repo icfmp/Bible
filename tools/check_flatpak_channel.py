@@ -20,7 +20,7 @@ import tempfile
 from threading import Thread
 import urllib.request
 
-from tools.flatpak_channel import APP_ID, REF, REMOTE, prepare, run
+from tools.flatpak_channel import APP_ID, BRANCH, REMOTE, channel_ref, prepare, run
 
 SOURCE = "c2792c14ec86b28767cd5bc9ec8509a576e9a52d"
 BUNDLE_SHA = "b1d0db01e1b824d6b761f3af22849f7a05fb00601d74c31ee558737962754297"
@@ -66,10 +66,12 @@ def verify_data(snapshot) -> None:
         )
 
 
-def verify_client() -> None:
+def verify_client(channel: str = BRANCH) -> None:
     """Check the retained channel identity and launch the actual installed GTK app."""
-    assert run("flatpak", "info", "--user", "--show-ref", APP_ID + "//alpha") == REF
-    assert run("flatpak", "info", "--user", "--show-origin", APP_ID + "//alpha") == REMOTE
+    ref = channel_ref(channel)
+    app = f"{APP_ID}//{channel}"
+    assert run("flatpak", "info", "--user", "--show-ref", app) == ref
+    assert run("flatpak", "info", "--user", "--show-origin", app) == REMOTE
     user_repo = Path(os.environ["FLATPAK_USER_DIR"]) / "repo"
     assert (
         run("ostree", f"--repo={user_repo}", "config", "get", f'remote "{REMOTE}".gpg-verify')
@@ -109,7 +111,7 @@ print('Bible GTK startup OK')"""
             "--env=PYTHONPATH=/app/lib/bible-python",
             "--env=GSK_RENDERER=cairo",
             "--command=python3",
-            APP_ID + "//alpha",
+            app,
             "-c",
             command,
         ],
@@ -117,11 +119,13 @@ print('Bible GTK startup OK')"""
     )
 
 
-def check(base_url, expected, report_path, *, test_revision=None):
+def check(base_url, expected, report_path, *, test_revision=None, channel: str = BRANCH):
     """Clean client; GPG verification remains enabled throughout."""
-    with urllib.request.urlopen(base_url + "/alpha/Bible.flatpakref", timeout=30) as response:
+    ref = channel_ref(channel)
+    app = f"{APP_ID}//{channel}"
+    with urllib.request.urlopen(f"{base_url}/{channel}/Bible.flatpakref", timeout=30) as response:
         descriptor = response.read()
-    assert b"GPGKey=" in descriptor and b"Branch=alpha" in descriptor
+    assert b"GPGKey=" in descriptor and f"Branch={channel}".encode() in descriptor.splitlines()
     descriptor_path = report_path.parent / "Bible.flatpakref"
     descriptor_path.write_bytes(descriptor)
     subprocess.run(
@@ -136,12 +140,12 @@ def check(base_url, expected, report_path, *, test_revision=None):
         check=True,
     )
     acquire("flatpak", "install", "--user", "--noninteractive", str(descriptor_path))
-    installed = run("flatpak", "info", "--user", "--show-commit", APP_ID + "//alpha")
+    installed = run("flatpak", "info", "--user", "--show-commit", app)
     assert installed == expected["flatpak_commit"]
-    verify_client()
+    verify_client(channel)
     result = {
         "install_commit": installed,
-        "ref": REF,
+        "ref": ref,
         "origin": REMOTE,
         "gpg_commit": True,
         "gpg_summary": True,
@@ -150,8 +154,8 @@ def check(base_url, expected, report_path, *, test_revision=None):
     }
     if test_revision:
         updated = test_revision()
-        acquire("flatpak", "update", "--user", "--noninteractive", APP_ID + "//alpha")
-        current = run("flatpak", "info", "--user", "--show-commit", APP_ID + "//alpha")
+        acquire("flatpak", "update", "--user", "--noninteractive", app)
+        current = run("flatpak", "info", "--user", "--show-commit", app)
         assert current == updated["flatpak_commit"] and current != installed
         verify_data(result["user_data_snapshot"])
         result.update(update_commit=current, update_success=True, user_data_preserved=True)

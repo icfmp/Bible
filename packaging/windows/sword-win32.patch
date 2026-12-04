@@ -1,0 +1,118 @@
+--- a/include/ftplib.h
++++ b/include/ftplib.h
+@@ -31 +31 @@
+-#if defined(__unix__) || defined(VMS)
++#if defined(__unix__) || defined(VMS) || defined(FTPLIB_STATIC)
+@@ -64,0 +65,2 @@
++#include <stdint.h>
++
+@@ -101 +103 @@
+-GLOBALREF int FtpOptions(int opt, long val, netbuf *nControl);
++GLOBALREF int FtpOptions(int opt, intptr_t val, netbuf *nControl);
+--- a/src/mgr/ftplibftpt.cpp
++++ b/src/mgr/ftplibftpt.cpp
+@@ -158,2 +158,2 @@
+-		FtpOptions(FTPLIB_CALLBACK_WRITER, (long)&my_swbufwriter, ftpConnection);
+-		FtpOptions(FTPLIB_CALLBACK_WRITERARG, (long)destBuf, ftpConnection);
++		FtpOptions(FTPLIB_CALLBACK_WRITER, (intptr_t)&my_swbufwriter, ftpConnection);
++		FtpOptions(FTPLIB_CALLBACK_WRITERARG, (intptr_t)destBuf, ftpConnection);
+@@ -163,2 +163,2 @@
+-		FtpOptions(FTPLIB_CALLBACK_WRITER, (long)&my_filewriter, ftpConnection);
+-		FtpOptions(FTPLIB_CALLBACK_WRITERARG, (long)&fd, ftpConnection);
++		FtpOptions(FTPLIB_CALLBACK_WRITER, (intptr_t)&my_filewriter, ftpConnection);
++		FtpOptions(FTPLIB_CALLBACK_WRITERARG, (intptr_t)&fd, ftpConnection);
+@@ -167,2 +167,2 @@
+-	FtpOptions(FTPLIB_CALLBACK, (long)&my_fprogress, ftpConnection);
+-	FtpOptions(FTPLIB_CALLBACKARG, (long)&pd, ftpConnection);
++	FtpOptions(FTPLIB_CALLBACK, (intptr_t)&my_fprogress, ftpConnection);
++	FtpOptions(FTPLIB_CALLBACKARG, (intptr_t)&pd, ftpConnection);
+--- a/src/modules/common/rawstr4.cpp
++++ b/src/modules/common/rawstr4.cpp
+@@ -116 +116 @@
+-	if ((unsigned long)datfd > 0) {
++	if (datfd != nullptr) {
+@@ -150 +150 @@
+-	if ((unsigned long)idxfd > 0) {
++	if (idxfd != nullptr) {
+--- a/src/modules/filters/cipherfil.cpp
++++ b/src/modules/filters/cipherfil.cpp
+@@ -24,0 +25 @@
++#include <stdint.h>
+@@ -59 +60 @@
+-		else if ((unsigned long)key == 1) {
++		else if (reinterpret_cast<uintptr_t>(key) == 1) {
+--- a/src/modules/filters/latin1utf16.cpp
++++ b/src/modules/filters/latin1utf16.cpp
+@@ -23,0 +24 @@
++#include <stdint.h>
+@@ -37 +38 @@
+-	 if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	 if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/latin1utf8.cpp
++++ b/src/modules/filters/latin1utf8.cpp
+@@ -23,0 +24 @@
++#include <stdint.h>
+@@ -41 +42 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/scsuutf8.cpp
++++ b/src/modules/filters/scsuutf8.cpp
+@@ -31,0 +32 @@
++#include <stdint.h>
+@@ -142 +143 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8arshaping.cpp
++++ b/src/modules/filters/utf8arshaping.cpp
+@@ -25,0 +26 @@
++#include <stdint.h>
+@@ -46 +47 @@
+-	 if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	 if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8bidireorder.cpp
++++ b/src/modules/filters/utf8bidireorder.cpp
+@@ -26,0 +27 @@
++#include <stdint.h>
+@@ -53 +54 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8html.cpp
++++ b/src/modules/filters/utf8html.cpp
+@@ -23,0 +24 @@
++#include <stdint.h>
+@@ -41 +42 @@
+-	 if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	 if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8latin1.cpp
++++ b/src/modules/filters/utf8latin1.cpp
+@@ -22,0 +23 @@
++#include <stdint.h>
+@@ -41 +42 @@
+-  if ((unsigned long)key < 2) {// hack, we're en(1)/de(0)ciphering
++  if (reinterpret_cast<uintptr_t>(key) < 2) {// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8nfc.cpp
++++ b/src/modules/filters/utf8nfc.cpp
+@@ -25,0 +26 @@
++#include <stdint.h>
+@@ -45 +46 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8nfkd.cpp
++++ b/src/modules/filters/utf8nfkd.cpp
+@@ -25,0 +26 @@
++#include <stdint.h>
+@@ -59 +60 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/modules/filters/utf8scsu.cpp
++++ b/src/modules/filters/utf8scsu.cpp
+@@ -24,0 +25 @@
++#include <stdint.h>
+@@ -45 +46 @@
+-	if ((unsigned long)key < 2)	// hack, we're en(1)/de(0)ciphering
++	if (reinterpret_cast<uintptr_t>(key) < 2)	// hack, we're en(1)/de(0)ciphering
+--- a/src/utilfuns/ftplib.c
++++ b/src/utilfuns/ftplib.c
+@@ -613 +613 @@
+-GLOBALDEF int FtpOptions(int opt, long val, netbuf *nControl)
++GLOBALDEF int FtpOptions(int opt, intptr_t val, netbuf *nControl)

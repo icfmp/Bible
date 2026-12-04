@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
+from ..preferences import native_reading_family
 
 if TYPE_CHECKING:
     from ..pagination import Document
@@ -115,7 +116,7 @@ def display_document(
         tag = table.lookup(name) or buffer.create_tag(name)
         tags[kind] = tag
         if kind == "body":
-            tag.props.family = preferences.font
+            tag.props.family = native_reading_family(preferences.font)
             tag.props.size_points = preferences.size
         elif kind == "number":
             configure(tag, view, preferences, getattr(view, "_reading_palette", "white"))

@@ -295,7 +295,7 @@ class StepData:
             checkpoint(cancelled)
             if candidate.stat().st_size > MAX_DATABASE:
                 raise ValueError("STEP index exceeds safe limits")
-            with candidate.open("rb") as stream:
+            with candidate.open("r+b") as stream:
                 os.fsync(stream.fileno())
             os.replace(candidate, self.path)
         return metadata

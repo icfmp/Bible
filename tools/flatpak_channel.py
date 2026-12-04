@@ -1,4 +1,4 @@
-"""Prepare the signed, static alpha repository. Publication is a separate step."""
+"""Stage signed Flatpak channels in the existing static OSTree repository."""
 
 from __future__ import annotations
 import argparse
@@ -18,9 +18,17 @@ APP_ID = "io.github.icfmp.Bible"
 BRANCH = "alpha"
 REMOTE = "bible-alpha"
 REF = f"app/{APP_ID}/x86_64/{BRANCH}"
+CHANNELS = (BRANCH, "nightly", "beta", "stable")
 RUNTIME_REPO = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 # Sources live on Releases; Pages holds a bounded active OSTree repository.
 MAX_SITE_BYTES = 200_000_000
+
+
+def channel_ref(channel: str) -> str:
+    """Return the ref for a recognized channel, including the legacy branch."""
+    if channel not in CHANNELS:
+        raise ValueError(f"Unknown Flatpak channel: {channel}")
+    return f"app/{APP_ID}/x86_64/{channel}"
 
 
 def run(*args):
@@ -110,13 +118,15 @@ def prepare(
     revision,
     allow_loopback: bool = False,
     managed_storage: bool = False,
+    channel: str = BRANCH,
 ):
-    """Stage the signed alpha repository, exact source archive and matching publication provenance.
+    """Stage one signed ref, the exact source archive and matching provenance.
 
     Require source ancestry, the existing signing identity, expected bundle
     ref and a bounded symlink-free site. This prepares local outputs; remote
     persistence/deployment remains a separate explicitly authorized step.
     """
+    ref = channel_ref(channel)
     assert re.fullmatch(r"[0-9a-f]{40}", source), "Expected a full source commit"
     assert re.fullmatch(r"[0-9A-F]{40,64}", fingerprint), "Expected the signing fingerprint"
     parsed = urllib.parse.urlsplit(base_url)
@@ -127,8 +137,13 @@ def prepare(
     base_url = base_url.rstrip("/")
     site, gpg_home = Path(site), Path(gpg_home)
     alpha = site / "alpha"
-    alpha.mkdir(parents=True, exist_ok=True)
-    old = alpha / "provenance.json"
+    directory = site / channel
+    old = directory / "provenance.json"
+    legacy = alpha / "provenance.json"
+    if legacy.exists():
+        assert json.loads(legacy.read_text())["signing_fingerprint"] == fingerprint, (
+            "Refusing an unreviewed signing key change"
+        )
     if old.exists():
         previous = json.loads(old.read_text())
         assert previous["signing_fingerprint"] == fingerprint, (
@@ -140,11 +155,18 @@ def prepare(
                 ["git", "merge-base", "--is-ancestor", previous["source_commit"], source]
             ).returncode
             == 0
-        ), "Refusing an alpha rollback"
+        ), f"Refusing an {channel} rollback"
+    directory.mkdir(parents=True, exist_ok=True)
+    alpha.mkdir(parents=True, exist_ok=True)
     repo = alpha / "repo"
     if not (repo / "config").exists():
         subprocess.run(["ostree", f"--repo={repo}", "init", "--mode=archive-z2"], check=True)
     restore_repository_layout(repo)
+    other_refs = {
+        name: run("ostree", f"--repo={repo}", "rev-parse", name)
+        for name in run("ostree", f"--repo={repo}", "refs").splitlines()
+        if name.startswith("app/") and name != ref
+    }
     with tempfile.TemporaryDirectory() as temporary:
         imported = Path(temporary) / "imported"
         subprocess.run(["ostree", f"--repo={imported}", "init", "--mode=archive-z2"], check=True)
@@ -161,10 +183,10 @@ def prepare(
                 f"--gpg-homedir={gpg_home}",
                 "--force",
                 "--no-update-summary",
-                f"--subject=Bible alpha {source[:12]} revision {revision}",
+                f"--subject=Bible {channel} {source[:12]} revision {revision}",
                 f"--body=Source {source}; verified CI {ci_run}; packaging revision {revision}",
                 str(repo),
-                REF,
+                ref,
             ],
             check=True,
         )
@@ -184,14 +206,14 @@ def prepare(
         ["gpg", "--homedir", str(gpg_home), "--export", fingerprint]
     )
     assert public_key
-    (alpha / "bible-alpha.gpg").write_bytes(public_key)
+    (directory / f"bible-{channel}.gpg").write_bytes(public_key)
     encoded = base64.b64encode(public_key).decode("ascii")
     url = base_url + "/alpha/repo"
-    (alpha / "bible-alpha.flatpakrepo").write_text(
-        f"[Flatpak Repo]\nTitle=Bible\nUrl={url}\nDefaultBranch={BRANCH}\nGPGKey={encoded}\n"
+    (directory / f"bible-{channel}.flatpakrepo").write_text(
+        f"[Flatpak Repo]\nTitle=Bible\nUrl={url}\nDefaultBranch={channel}\nGPGKey={encoded}\n"
     )
-    (alpha / "Bible.flatpakref").write_text(
-        f"[Flatpak Ref]\nName={APP_ID}\nBranch={BRANCH}\nTitle=Bible\n"
+    (directory / "Bible.flatpakref").write_text(
+        f"[Flatpak Ref]\nName={APP_ID}\nBranch={channel}\nTitle=Bible\n"
         f"Url={url}\nIsRuntime=false\nSuggestRemoteName={REMOTE}\nRuntimeRepo={RUNTIME_REPO}\nGPGKey={encoded}\n"
     )
     source_name = f"Bible-{source}-sources.tar.gz"
@@ -203,17 +225,21 @@ def prepare(
         from tools.alpha_storage import archive_sources, retain_repository
 
         catalog = archive_sources(site)
-        retain_repository(site)
+        retain_repository(site, ref=ref)
         source_record = catalog["archives"][source_name]
     else:
         source_record = {"sha256": digest(alpha / source_name)}
-    commit = run("ostree", f"--repo={repo}", "rev-parse", REF)
+    commit = run("ostree", f"--repo={repo}", "rev-parse", ref)
+    for name, previous_commit in other_refs.items():
+        assert run("ostree", f"--repo={repo}", "rev-parse", name) == previous_commit, (
+            f"Unexpected change to {name} while publishing {ref}"
+        )
     provenance = {
         "source_commit": source,
         "ci_run": str(ci_run),
         "packaging_revision": str(revision),
         "flatpak_commit": commit,
-        "ref": REF,
+        "ref": ref,
         "remote": REMOTE,
         "signing_fingerprint": fingerprint,
         "source_archive": source_name,
@@ -226,7 +252,11 @@ def prepare(
     (site / ".nojekyll").touch()
     from tools.site_render import render
 
-    render(site, provenance)
+    for preferred in ("stable", "beta", BRANCH, "nightly"):
+        preferred_provenance = site / preferred / "provenance.json"
+        if preferred_provenance.exists():
+            render(site, json.loads(preferred_provenance.read_text()))
+            break
     for path in site.rglob("*"):
         assert not path.is_symlink(), f"Pages cannot publish symlinks: {path}"
     site_bytes = sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
@@ -250,6 +280,7 @@ def main() -> None:
         "revision",
     ]:
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--channel", choices=CHANNELS, default=BRANCH)
     args = vars(parser.parse_args())
     print(json.dumps(prepare(**args), indent=2))
 

@@ -90,8 +90,9 @@ def iso_translation(interface: str) -> gettext.NullTranslations:
 def _share_directories() -> tuple[Path, ...]:
     """Search packaged ISO language data before system paths."""
     packaged = os.environ.get("BIBLE_SHAREDIR")
-    system = (Path("/app/share"), Path("/usr/share"))
-    return (Path(packaged), *system) if packaged else system
+    xdg = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    paths = (packaged or "", "/app/share", *xdg.split(os.pathsep), "/usr/share")
+    return tuple(Path(path) for path in dict.fromkeys(paths) if Path(path).is_absolute())
 
 
 @lru_cache(maxsize=4096)

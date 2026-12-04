@@ -1,4 +1,4 @@
-"""CI gates and data-branch persistence for the alpha channel."""
+"""CI gates and persistence for the shared signed Flatpak repository."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from tools.flatpak_channel import digest, run, restore_repository_layout
 
 REPO = "icfmp/Bible"
@@ -54,8 +55,8 @@ def wait_pages_artifact():
     raise RuntimeError("Pages artifact did not become stably visible within 55 seconds")
 
 
-def verify():
-    """Accept only a successful main prerequisite build with matching source ancestry, artifact identity and digest."""
+def verified_run(*, allow_release_branch: bool = False) -> dict[str, str]:
+    """Resolve a successful application build from main or an explicit release branch."""
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     run_id = str(event.get("workflow_run", {}).get("id") or os.environ["INPUT_VERIFIED_RUN"])
     assert run_id.isdigit()
@@ -63,12 +64,50 @@ def verify():
     assert execution["status"] == "completed" and execution["conclusion"] == "success", (
         "CI must be green"
     )
-    assert execution["head_branch"] == "main" and execution["head_repository"]["full_name"] == REPO
+    branch = execution["head_branch"]
+    release_branch = allow_release_branch and re.fullmatch(r"release/[A-Za-z0-9._/-]+", branch)
+    assert branch == "main" or release_branch, "Expected a main or release branch build"
+    assert execution["head_repository"]["full_name"] == REPO
     assert execution["path"] == ".github/workflows/prerequisites.yml"
+    assert execution["event"] in ("push", "workflow_dispatch"), "Expected a full application build"
     source = execution["head_sha"]
     assert re.fullmatch(r"[0-9a-f]{40}", source)
     subprocess.run(["git", "merge-base", "--is-ancestor", BASELINE, source], check=True)
-    subprocess.run(["git", "merge-base", "--is-ancestor", source, "origin/main"], check=True)
+    subprocess.run(["git", "merge-base", "--is-ancestor", source, f"origin/{branch}"], check=True)
+    return {"source": source, "ci_run": run_id}
+
+
+def select_release() -> None:
+    """Validate the requested release channel, version and exact Linux build before macOS starts."""
+    channel = os.environ.get("INPUT_CHANNEL") or "nightly"
+    tag = os.environ.get("INPUT_VERSION", "")
+    if channel == "nightly":
+        assert not tag, "Development builds use a commit instead of a release tag"
+    else:
+        version = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
+        suffix = {"beta": r"-(?:beta|rc)\.[1-9][0-9]*", "stable": ""}
+        assert channel in suffix and re.fullmatch(version + suffix[channel], tag), (
+            "Expected a beta/RC version for beta or a final version for stable"
+        )
+    build = verified_run(allow_release_branch=channel != "nightly")
+    if tag:
+        metainfo = run(
+            "git", "show", f"{build['source']}:packaging/io.github.icfmp.Bible.metainfo.xml"
+        )
+        release = ET.fromstring(metainfo).find("releases/release")
+        assert release is not None and release.get("version") == tag, (
+            "The selected commit must identify the requested version in AppStream"
+        )
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+        for key, value in dict(build, channel=channel, tag=tag).items():
+            print(f"{key}={value}", file=output)
+
+
+def verify():
+    """Download the exact selected Linux bundle and verify its embedded receipt and digest."""
+    build = verified_run(allow_release_branch=os.environ.get("CHANNEL") in {"beta", "stable"})
+    source, run_id = build["source"], build["ci_run"]
+    assert source == os.environ.get("EXPECTED_SOURCE", source), "The selected source changed"
     subprocess.run(
         [
             "gh",
@@ -90,10 +129,8 @@ def verify():
     assert info["ci"] == f"https://github.com/{REPO}/actions/runs/{run_id}"
     assert info["flatpak_ref"] == "app/io.github.icfmp.Bible/x86_64/master"
     assert digest("incoming/Bible-alpha.flatpak") == info["sha256"]
-    Path("incoming/verified.json").write_text(
-        json.dumps({"source": source, "ci_run": run_id}, indent=2)
-    )
-    return {"source": source, "ci_run": run_id}
+    Path("incoming/verified.json").write_text(json.dumps(build, indent=2))
+    return build
 
 
 def restore() -> None:
@@ -149,7 +186,7 @@ def persist() -> None:
         subprocess.run(["git", "read-tree", "--empty"], env=env, check=True)
         subprocess.run(["git", "add", "--all", "."], env=env, cwd=site, check=True)
         tree = subprocess.check_output(["git", "write-tree"], env=env, text=True).strip()
-        arguments = ["git", "commit-tree", tree, "-m", "Publish signed Flatpak alpha repository"]
+        arguments = ["git", "commit-tree", tree, "-m", "Publish signed Flatpak repository"]
         if parent:
             arguments += ["-p", parent]
         commit = subprocess.check_output(arguments, env=env, text=True).strip()
@@ -206,10 +243,12 @@ def main() -> None:
     """Dispatch the explicit existing channel verification/staging/persistence operation selected by CI."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "action", choices=["verify", "restore", "persist", "import-key", "wait-pages-artifact"]
+        "action",
+        choices=["select", "verify", "restore", "persist", "import-key", "wait-pages-artifact"],
     )
     action = parser.parse_args().action
     {
+        "select": select_release,
         "verify": verify,
         "restore": restore,
         "persist": persist,

@@ -1,24 +1,58 @@
 name: macOS package candidate
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      source:
+        type: string
+        required: true
+      notarize:
+        type: boolean
+        default: false
+    secrets:
+      MACOS_DEVELOPER_ID_P12: {required: false}
+      MACOS_DEVELOPER_ID_PASSWORD: {required: false}
+      MACOS_NOTARY_APPLE_ID: {required: false}
+      MACOS_NOTARY_PASSWORD: {required: false}
+      MACOS_NOTARY_TEAM_ID: {required: false}
 
 permissions:
   contents: read
 
 concurrency:
-  group: macos-package-candidate-${{ github.ref }}
-  cancel-in-progress: true
+  group: macos-package-candidate-${{ inputs.source || github.sha }}
+  cancel-in-progress: false
 
 jobs:
   arm64:
     runs-on: macos-15
-    timeout-minutes: 22
+    timeout-minutes: 35
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
+      - name: Require stable signing configuration
+        if: inputs.notarize
+        env:
+          HAS_CERTIFICATE: ${{ secrets.MACOS_DEVELOPER_ID_P12 != '' && secrets.MACOS_DEVELOPER_ID_PASSWORD != '' }}
+          HAS_NOTARY_ACCOUNT: ${{ secrets.MACOS_NOTARY_APPLE_ID != '' && secrets.MACOS_NOTARY_PASSWORD != '' && secrets.MACOS_NOTARY_TEAM_ID != '' }}
+        run: |
+          if [[ "$HAS_CERTIFICATE" != true || "$HAS_NOTARY_ACCOUNT" != true ]]; then
+            echo 'Stable publication requires Developer ID and Apple notarization credentials.' >&2
+            exit 1
+          fi
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
+          persist-credentials: false
+      # Use the caller's reviewed signing driver even when the approved source
+      # is from a release branch that predates the shared publishing workflow.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: release-tools
+          sparse-checkout: packaging/macos/package-dmg.sh
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Install native build tools
         run: |
@@ -31,20 +65,24 @@ jobs:
           python_name=$(basename "$(dirname "$site")")
           echo "BIBLE_BUILD_PYTHON=$(brew --prefix)/bin/$python_name" >> "$GITHUB_ENV"
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-      - name: Build signed-for-testing ARM64 app and DMG
+      - name: Build the ARM64 app and record its build and sources
         run: |
           set -euo pipefail
           "$BIBLE_BUILD_PYTHON" packaging/macos/build.py out
           printf 'Bundled minimum macOS: '
           cat out/MINIMUM_MACOS
-          mkdir "$RUNNER_TEMP/bible-disk-image"
-          ditto out/Bible.app "$RUNNER_TEMP/bible-disk-image/Bible.app"
-          ln -s /Applications "$RUNNER_TEMP/bible-disk-image/Applications"
-          hdiutil create -srcfolder "$RUNNER_TEMP/bible-disk-image" -volname 'Bible (test build)' \
-            -format UDZO out/Bible-arm64-test.dmg
           brew info --json=v2 --installed > out/BUILD_TOOLS.json
           python3 -m tools.project_sources "$(git rev-parse HEAD)" out/Bible-source.tar
           gzip -n out/Bible-source.tar
+      - name: Package the disk image
+        env:
+          SIGNING_MODE: ${{ inputs.notarize && 'notarized' || 'adhoc' }}
+          MACOS_DEVELOPER_ID_P12: ${{ inputs.notarize && secrets.MACOS_DEVELOPER_ID_P12 || '' }}
+          MACOS_DEVELOPER_ID_PASSWORD: ${{ inputs.notarize && secrets.MACOS_DEVELOPER_ID_PASSWORD || '' }}
+          MACOS_NOTARY_APPLE_ID: ${{ inputs.notarize && secrets.MACOS_NOTARY_APPLE_ID || '' }}
+          MACOS_NOTARY_PASSWORD: ${{ inputs.notarize && secrets.MACOS_NOTARY_PASSWORD || '' }}
+          MACOS_NOTARY_TEAM_ID: ${{ inputs.notarize && secrets.MACOS_NOTARY_TEAM_ID || '' }}
+        run: bash release-tools/packaging/macos/package-dmg.sh out "$SIGNING_MODE"
       - name: Install from the DMG and test outside Homebrew
         run: |
           set -euo pipefail
@@ -74,7 +112,7 @@ jobs:
           cat "$RUNNER_TEMP/bible-window.log"
           test "$(cat "$BIBLE_PROFILE_DIR/window-verified")" = PASS
           echo 'PASS: LaunchServices mapped the relocated Bible window without Homebrew'
-          (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json > SHA256SUMS)
+          (cd out && shasum -a 256 Bible-arm64-test.dmg SOURCE_COMMIT MINIMUM_MACOS BREW_RUNTIME.tsv BUILD_TOOLS.json SIGNING_MODE > SHA256SUMS)
       - name: Collect corresponding source and recipes for the bundled runtime
         run: |
           set -euo pipefail
@@ -118,6 +156,7 @@ jobs:
             out/MINIMUM_MACOS
             out/BREW_RUNTIME.tsv
             out/BUILD_TOOLS.json
+            out/SIGNING_MODE
             out/SHA256SUMS
           compression-level: 0
           retention-days: 30

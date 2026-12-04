@@ -27,6 +27,7 @@ from .reading.reading_metrics import (
     HEADING_LINE_HEIGHT,
 )
 from .preparation import checkpoint
+from .preferences import native_reading_family
 
 
 @dataclass(frozen=True)
@@ -389,7 +390,9 @@ def shaped_lines(
         end = boundary + 1 if boundary >= 0 else last
         text = document.text[position:end]
         layout = widget.create_pango_layout(text)
-        layout.set_font_description(Pango.FontDescription(f"{preferences.font} {preferences.size}"))
+        layout.set_font_description(
+            Pango.FontDescription(f"{native_reading_family(preferences.font)} {preferences.size}")
+        )
         layout.set_width(max(20, int(width)) * Pango.SCALE)
         layout.set_wrap(Pango.WrapMode.WORD_CHAR)
         layout.set_justify(preferences.alignment == "justified")
@@ -463,7 +466,7 @@ def paginate(
         split -= 1
     boundaries = [(0, split), (split, len(document.text))] if split else [(0, len(document.text))]
     metrics = widget.get_pango_context().get_metrics(
-        Pango.FontDescription(f"{preferences.font} {preferences.size}"), None
+        Pango.FontDescription(f"{native_reading_family(preferences.font)} {preferences.size}"), None
     )
     line_height = metrics.get_height() / Pango.SCALE
     spacing = line_spacing(preferences)

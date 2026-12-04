@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
 from ..i18n import N_, tr
+from ..preferences import native_reading_family
 from .reading_metrics import SPACING, WIDTHS, line_spacing, text_width, side_margin
 
 
@@ -161,7 +162,7 @@ class ReadingSettings:
                 "sans": "Sans",
                 "serif": "Serif",
                 "monospace": "Monospace",
-            }.get(saved.casefold(), saved)
+            }.get(saved.casefold(), native_reading_family(saved))
             initial = self.families.get(alias.casefold())
 
             def chosen(dialog: Gtk.FontDialog, result: Gio.AsyncResult) -> None:
@@ -270,7 +271,7 @@ class ReadingSettings:
             "sans": "Sans",
             "serif": "Serif",
             "monospace": "Monospace",
-        }.get(saved.casefold(), saved)
+        }.get(saved.casefold(), native_reading_family(saved))
         family = self.families.get(alias.casefold())
         # These private widgets are attached by family() above.
         row = cast("Adw.ActionRow", getattr(control, "_family_row"))

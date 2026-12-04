@@ -21,6 +21,7 @@ from .highlights import (
     merge as merge_marks,
     encoded as encode_marks,
     private_backup,
+    sync_directory,
 )
 
 
@@ -53,11 +54,7 @@ def atomic(path: str | PathLike[str], data: bytes) -> None:
             f.flush()
             os.fsync(f.fileno())
         os.replace(temporary, path)
-        descriptor = os.open(path.parent, os.O_RDONLY)
-        try:
-            os.fsync(descriptor)
-        finally:
-            os.close(descriptor)
+        sync_directory(path.parent)
     finally:
         if temporary:
             temporary.unlink(missing_ok=True)
@@ -67,13 +64,9 @@ def retire(marker: Path) -> None:
     # Persist the highlight rename before retiring the cross-store journal,
     # then persist its removal before allowing subsequent annotation edits.
     """Fsync the recovery directory before and after removing a completed restore marker."""
-    descriptor = os.open(marker.parent, os.O_RDONLY)
-    try:
-        os.fsync(descriptor)
-        marker.unlink()
-        os.fsync(descriptor)
-    finally:
-        os.close(descriptor)
+    sync_directory(marker.parent)
+    marker.unlink()
+    sync_directory(marker.parent)
 
 
 def decode(data: bytes) -> tuple[list[Note], Highlights]:

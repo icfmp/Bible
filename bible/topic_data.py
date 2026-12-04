@@ -270,7 +270,7 @@ class TopicData(ReferenceData):
                     raise ReferenceDataError("Invalid topic index")
             if candidate.stat().st_size > 128 * 1024 * 1024:
                 raise ReferenceDataError("Topic index too large")
-            with candidate.open("rb") as source:
+            with candidate.open("r+b") as source:
                 os.fsync(source.fileno())
             os.replace(candidate, self.path)
         return value
