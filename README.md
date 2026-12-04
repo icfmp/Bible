@@ -22,29 +22,29 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 
 | Platform | Packages |
 | --- | --- |
-| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) |
-| macOS 15 or later, Apple Silicon | [Download the beta DMG](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.2/Bible-0.1.0-beta.2-macOS-arm64.dmg) |
-| Windows 11 x86-64 | Installer in preparation |
+| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/beta/Bible.flatpakref) |
+| macOS 15 or later, Apple Silicon | [Download the beta DMG](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.3/Bible-0.1.0-beta.3-macOS-arm64.dmg) |
+| Windows 11 x86-64 | [Download the beta installer](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.3/Bible-0.1.0-beta.3-Windows-x86_64.exe) |
 
 See the [download page](https://icfmp.github.io/Bible/#downloads) and [release notes and checksums](https://github.com/icfmp/Bible/releases).
 
 ### Install the beta
 
-With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/alpha/Bible.flatpakref) in your software manager, or run:
+With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/beta/Bible.flatpakref) in your software manager, or run:
 
 ```sh
-flatpak install https://icfmp.github.io/Bible/alpha/Bible.flatpakref
-flatpak run io.github.icfmp.Bible//alpha
+flatpak install https://icfmp.github.io/Bible/beta/Bible.flatpakref
+flatpak run io.github.icfmp.Bible//beta
 ```
 
-The beta comes from the project's signed repository on GitHub Pages. The existing Flatpak branch remains `alpha` so installed copies receive the beta as a regular update. Bible's GNOME runtime comes from Flathub.
+The beta comes from the project's signed repository on GitHub Pages. Existing `alpha` installs remain available. Install the `beta` branch to receive numbered beta updates. Bible's GNOME runtime comes from Flathub.
 
 ### Update
 
 Use your software manager or:
 
 ```sh
-flatpak update io.github.icfmp.Bible//alpha
+flatpak update io.github.icfmp.Bible//beta
 ```
 
 Automatic updates depend on your software manager's settings. For older standalone bundles, see the [Flatpak migration guide](docs/CANAL_ALPHA_FLATPAK.md#passage-depuis-un-ancien-bundle).
@@ -61,7 +61,7 @@ Automatic updates depend on your software manager's settings. For older standalo
 [Report a bug](https://github.com/icfmp/Bible/issues/new) with the steps to reproduce it, your Linux distribution, a screenshot if useful, and the installed build:
 
 ```sh
-flatpak info io.github.icfmp.Bible//alpha
+flatpak info io.github.icfmp.Bible//beta
 ```
 
 ## Run from source
