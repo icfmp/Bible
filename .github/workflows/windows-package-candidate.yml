@@ -47,6 +47,7 @@ jobs:
             mingw-w64-ucrt-x86_64-libshumate
             mingw-w64-ucrt-x86_64-gobject-introspection
             mingw-w64-ucrt-x86_64-meson
+            mingw-w64-ucrt-x86_64-nsis
             mingw-w64-ucrt-x86_64-gettext-tools
             mingw-w64-ucrt-x86_64-iso-codes
             mingw-w64-ucrt-x86_64-adwaita-icon-theme
@@ -82,6 +83,12 @@ jobs:
           python packaging/windows/smoke.py window
           python packaging/windows/smoke.py reopen
           python -m unittest tests.test_windows_files -v
+      - name: Assemble a standalone runtime and per-user installer
+        run: |
+          python packaging/windows/runtime.py out out/runtime
+          python packaging/windows/package.py out/runtime out/installer
+      - name: Run the installed application without MSYS2 in PATH
+        run: python packaging/windows/check_installed.py out/installer/Bible-Windows-x86_64.exe
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -89,4 +96,5 @@ jobs:
           path: |
             BUILD_PACKAGES.tsv
             out/SOURCE_COMMIT
+            out/runtime/BUILD_PACKAGES.tsv
           retention-days: 30
