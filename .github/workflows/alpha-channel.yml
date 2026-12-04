@@ -1,261 +1,213 @@
-name: Publish Bible channels
+name: Validate Linux release attachments and upgrades
 on:
-  workflow_run:
-    workflows: [Vérifier le socle GNOME]
-    branches: [main]
-    types: [completed]
   workflow_dispatch:
-    inputs:
-      channel:
-        description: Target channel
-        type: choice
-        options: [beta, stable, nightly]
-        required: true
-      verified_run:
-        description: Successful Linux application build run ID
-        required: true
-      version:
-        description: Version in AppStream for beta, RC or stable
-        required: false
-      publish:
-        description: Publish after all checks pass
-        type: boolean
-        default: false
-      release_notes:
-        description: English release notes for a new public release
-        type: string
-        required: false
 permissions:
   contents: read
+  actions: read
+
+env:
+  SOURCE: 0d296235a4ccc4aea18d35ccca332fd4043ccfd3
+  CANDIDATE_RUN: '47275599419'
+  BASELINE_RUN: '47123998685'
+
 jobs:
-  select:
-    if: >-
-      github.repository == 'icfmp/Bible' &&
-      ((github.ref == 'refs/heads/main' &&
-        (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')) ||
-       (github.event_name == 'workflow_dispatch' && !inputs.publish))
+  release-files:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      channel: ${{ steps.select.outputs.channel }}
-      source: ${{ steps.select.outputs.source }}
-      version: ${{ steps.select.outputs.tag }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          ref: ${{ env.SOURCE }}
           persist-credentials: false
-      - name: Select a verified release source
-        id: select
-        env:
-          GH_TOKEN: ${{ github.token }}
-          INPUT_CHANNEL: ${{ inputs.channel }}
-          INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
-          INPUT_VERSION: ${{ inputs.version }}
-        run: python3 -m tools.channel_ci select
-  macos:
-    needs: select
-    if: needs.select.outputs.channel != 'nightly'
-    uses: ./.github/workflows/macos-package-candidate.yml
-    permissions:
-      contents: read
-    with:
-      source: ${{ needs.select.outputs.source }}
-      notarize: ${{ needs.select.outputs.channel == 'stable' && inputs.publish }}
-    secrets:
-      MACOS_DEVELOPER_ID_P12: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_P12 || '' }}
-      MACOS_DEVELOPER_ID_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_PASSWORD || '' }}
-      MACOS_NOTARY_APPLE_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_APPLE_ID || '' }}
-      MACOS_NOTARY_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_PASSWORD || '' }}
-      MACOS_NOTARY_TEAM_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_TEAM_ID || '' }}
-  linux:
-    needs: select
-    if: needs.select.outputs.channel != 'nightly'
-    uses: ./.github/workflows/linux-package-candidates.yml
-    permissions:
-      contents: read
-    with:
-      source: ${{ needs.select.outputs.source }}
-  prepare:
-    needs: [select, macos, linux]
-    if: github.event_name == 'workflow_dispatch' && !inputs.publish
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          pattern: bible-linux-*
+          path: incoming/linux
+      - name: Assemble the matching Linux release attachments
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          from tools import release_channel as release
+
+          commit = os.environ['SOURCE']
+          tag = '0.1.0-beta.2'
+          release.ASSETS.mkdir()
+          release.collect_linux(tag, commit)
+          names = {path.name for path in release.ASSETS.iterdir()}
+          assert names == {name for name in release.asset_names(tag) if 'macOS' not in name}, names
+          with ZipFile(release.ASSETS / f'Bible-{tag}-linux-x86_64-sources.zip') as archive:
+              assert archive.read('snap/SOURCE_COMMIT').strip().decode() == commit
+              assert any(p.startswith('snap/upstream/ubuntu/') and p.endswith('.dsc') for p in archive.namelist())
+              assert any(p.startswith('appimage/upstream/debian/') and p.endswith('.dsc') for p in archive.namelist())
+          print('PASS: all Linux attachments and source receipts match the candidate commit')
+          PY
+          (cd release-assets && sha256sum --strict -c SHA256SUMS-Linux.txt)
+
+  deb-and-appimage-upgrades:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          printf 'path-include /usr/share/locale/*/LC_MESSAGES/bible.mo\n' > /etc/dpkg/dpkg.cfg.d/zz-bible-locales
+          apt-get update
+          apt-get -y --no-install-recommends install git ca-certificates
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASELINE_RUN }}
+          name: bible-debian-13-candidate
+          path: old/deb
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          name: bible-linux-deb
+          path: new/deb
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASELINE_RUN }}
+          name: bible-appimage-candidate
+          path: old/appimage
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          name: bible-linux-appimage
+          path: new/appimage
+      - name: Upgrade the installed DEB and reopen its profile
+        run: |
+          set -euo pipefail
+          for artifact in old/deb new/deb; do (cd "$artifact" && sha256sum --strict -c SHA256SUMS); done
+          old=$(find old/deb -maxdepth 1 -name 'bible-study_*_amd64.deb')
+          new=$(find new/deb -maxdepth 1 -name 'bible-study_*_amd64.deb')
+          old_version=$(dpkg-deb -f "$old" Version)
+          new_version=$(dpkg-deb -f "$new" Version)
+          dpkg --compare-versions "$old_version" lt "$new_version"
+          apt-get -y --no-install-recommends install "./$old" xvfb xauth xdotool dbus-x11
+          install -d -o nobody -g nogroup /tmp/bible-upgrade
+          packaging/linux/check-native /tmp/bible-upgrade install
+          apt-get -y --no-install-recommends install "./$new"
+          test "$(dpkg-query -W -f='${Version}' bible-study)" = "$new_version"
+          packaging/linux/check-native /tmp/bible-upgrade reopen
+          echo "PASS: DEB $old_version to $new_version"
+      - name: Replace the AppImage and reopen the same offline profile
+        run: |
+          set -euo pipefail
+          for artifact in old/appimage new/appimage; do (cd "$artifact" && sha256sum --strict -c SHA256SUMS); done
+          chmod +x old/appimage/*.AppImage new/appimage/*.AppImage
+          install -d -o nobody -g nogroup /tmp/bible-portable-upgrade
+          for phase in install offline; do
+            if [[ "$phase" == install ]]; then image=$(realpath old/appimage/*.AppImage); else image=$(realpath new/appimage/*.AppImage); fi
+            runuser -u nobody -- env HOME=/tmp/bible-portable-upgrade XDG_DATA_HOME=/tmp/bible-portable-upgrade/share \
+              bash -s -- "$image" "$phase" "$GITHUB_WORKSPACE/packaging/linux/probe.py" <<'PROBE'
+          set -euo pipefail
+          image=$1 phase=$2 probe=$3
+          mkdir -p "$HOME/$phase"
+          cd "$HOME/$phase"
+          "$image" --appimage-extract >/dev/null
+          prefix="$PWD/squashfs-root/usr"
+          . "$prefix/lib/bible-study/appimage-env"
+          export PYTHONPATH="$prefix/lib/bible-study:$PYTHONPATH"
+          export LD_LIBRARY_PATH="$prefix/lib/bible-study:$LD_LIBRARY_PATH"
+          export BIBLE_LOCALEDIR="$prefix/share/locale"
+          "$prefix/bin/python3" "$probe" "$phase"
+          PROBE
+          done
+          echo 'PASS: AppImage beta.1 to beta.2 using the same profile'
+
+  rpm-upgrade:
+    runs-on: ubuntu-24.04
+    container: quay.io/fedora/fedora:44@sha256:d317f1db22b7782036867979e7333f58c81d46a3d9a5ca8e07812118b3373709
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          printf '%%_install_langs all\n' > /etc/rpm/macros.zz-bible-test-locales
+          dnf -y --setopt=install_weak_deps=False install git ca-certificates
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASELINE_RUN }}
+          name: bible-fedora-44-candidate
+          path: old
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          name: bible-linux-rpm
+          path: new
+      - name: Upgrade the installed RPM and reopen its profile
+        run: |
+          set -euo pipefail
+          for artifact in old new; do (cd "$artifact" && sha256sum --strict -c SHA256SUMS); done
+          old=$(find old -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
+          new=$(find new -maxdepth 1 -name 'bible-study-[0-9]*.x86_64.rpm')
+          old_version=$(rpm -qp --qf '%{VERSION}' "$old")
+          new_version=$(rpm -qp --qf '%{VERSION}' "$new")
+          test "$old_version" != "$new_version"
+          dnf -y --setopt=install_weak_deps=False install "./$old" xorg-x11-server-Xvfb xauth xdotool dbus-daemon
+          install -d -o nobody -g nobody /tmp/bible-upgrade
+          packaging/linux/check-native /tmp/bible-upgrade install
+          dnf -y --setopt=install_weak_deps=False upgrade "./$new"
+          test "$(rpm -q --qf '%{VERSION}' bible-study)" = "$new_version"
+          packaging/linux/check-native /tmp/bible-upgrade reopen
+          echo "PASS: RPM $old_version to $new_version"
+
+  snap-upgrade:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      actions: read
-      contents: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-      INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
-      CHANNEL: ${{ needs.select.outputs.channel }}
-      EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
-      VERSION: ${{ needs.select.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          ref: ${{ env.SOURCE }}
           persist-credentials: false
-      - name: Retrieve the verified Linux build
-        run: python3 -m tools.channel_ci verify
-      - uses: actions/download-artifact@v4
-        with:
-          name: bible-macos-arm64-test
-          path: incoming/macos
-      - uses: actions/download-artifact@v4
-        with:
-          name: bible-macos-corresponding-source
-          path: incoming/macos-sources
       - uses: actions/download-artifact@v7
         with:
-          pattern: bible-linux-*
-          path: incoming/linux
-      - name: Prepare the release attachments
-        run: python3 -m tools.release_channel prepare
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Bible-prepared-release
-          path: |
-            incoming/Bible-alpha.flatpak
-            incoming/build-info.json
-            release-assets/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 30
-  publish:
-    needs: [select, macos, linux]
-    if: >-
-      always() && github.ref == 'refs/heads/main' && needs.select.result == 'success' &&
-      vars.BIBLE_ALPHA_PAGES_MANAGED == '1' &&
-      ((github.event_name == 'workflow_run' && needs.select.outputs.channel == 'nightly') ||
-       (github.event_name == 'workflow_dispatch' && inputs.publish &&
-        (needs.select.outputs.channel == 'nightly' ||
-         (needs.macos.result == 'success' && needs.linux.result == 'success'))))
-    concurrency:
-      group: bible-alpha-publication
-      cancel-in-progress: false
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      contents: write
-      actions: read
-      pages: write
-      id-token: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      BIBLE_FLATPAK_GPG_FINGERPRINT: ${{ vars.BIBLE_FLATPAK_GPG_FINGERPRINT }}
-      BASE_URL: ${{ vars.BIBLE_ALPHA_PAGES_BASE_URL }}
-      PAGES_MANAGED: ${{ vars.BIBLE_ALPHA_PAGES_MANAGED }}
-      INPUT_VERIFIED_RUN: ${{ inputs.verified_run }}
-      CHANNEL: ${{ needs.select.outputs.channel }}
-      EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
-      VERSION: ${{ needs.select.outputs.version }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-      - name: Set an isolated Flatpak installation
-        run: echo "FLATPAK_USER_DIR=$RUNNER_TEMP/public-client" >> "$GITHUB_ENV"
-      - name: Verify the exact bundle and Pages configuration
-        env:
-          HAS_SIGNING_KEY: ${{ secrets.BIBLE_FLATPAK_GPG_KEY != '' }}
-        run: |
-          python3 - <<'PYTHON'
-          import os
-          from tools.channel_ci import api, REPO
-          assert os.environ['PAGES_MANAGED'] == '1', 'An existing unmanaged Pages site must not be overwritten'
-          page = api(f'repos/{REPO}/pages')
-          assert page['build_type'] == 'workflow' and page['html_url'].rstrip('/') == os.environ['BASE_URL']
-          assert os.environ['HAS_SIGNING_KEY'] == 'true', 'Missing Flatpak signing key'
-          assert os.environ['BASE_URL'].startswith('https://'), 'Missing public Pages URL'
-          assert os.environ['BIBLE_FLATPAK_GPG_FINGERPRINT'], 'Missing Flatpak signing fingerprint'
-          PYTHON
-          python3 -m tools.channel_ci verify
-      - uses: actions/download-artifact@v4
-        if: env.VERSION != ''
-        with:
-          name: bible-macos-arm64-test
-          path: incoming/macos
-      - uses: actions/download-artifact@v4
-        if: env.VERSION != ''
-        with:
-          name: bible-macos-corresponding-source
-          path: incoming/macos-sources
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASELINE_RUN }}
+          name: bible-core24-snap-candidate
+          path: old
       - uses: actions/download-artifact@v7
-        if: env.VERSION != ''
         with:
-          pattern: bible-linux-*
-          path: incoming/linux
-      - name: Verify and attach the packages and sources to a release draft
-        if: env.VERSION != ''
-        env:
-          RELEASE_NOTES: ${{ inputs.release_notes }}
-        run: python3 -m tools.release_channel stage
-      - name: Install public validation tools
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          name: bible-linux-snap
+          path: new
+      - name: Upgrade the local Snap under strict confinement
         run: |
-          if [ -f /etc/apt/apt-mirrors.txt ]; then
-            sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/apt-mirrors.txt
-          fi
-          sudo apt-get update
-          sudo apt-get install -y flatpak ostree gnupg xvfb xauth dbus-x11
-      - name: Restore existing published repository data
-        run: python3 -m tools.channel_ci restore
-      - name: Retain an installed public client
-        run: python3 -m tools.validate_public_channel snapshot --base-url "$BASE_URL" --channel "$CHANNEL"
-      - name: Import the existing signing identity
-        env:
-          BIBLE_FLATPAK_GPG_KEY: ${{ secrets.BIBLE_FLATPAK_GPG_KEY }}
-        run: python3 -m tools.channel_ci import-key
-      - name: Stage and persist the signed Flatpak revision
-        run: |
-          python3 - <<'PYTHON'
-          import json, os
-          from pathlib import Path
-          from tools.flatpak_channel import prepare
-          info = json.loads(Path('incoming/verified.json').read_text())
-          prepare('incoming/Bible-alpha.flatpak','public',os.environ['BASE_URL'],
-                  Path(os.environ['RUNNER_TEMP'])/'alpha-signing-key',os.environ['BIBLE_FLATPAK_GPG_FINGERPRINT'],
-                  info['source'],info['ci_run'],os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'],
-                  managed_storage=True, channel=os.environ['CHANNEL'])
-          PYTHON
-          python3 -m tools.channel_ci persist
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          name: github-pages-first-${{ github.run_attempt }}
-          path: public
-      - name: Wait for stable Pages artifact visibility
-        run: python3 -m tools.channel_ci wait-pages-artifact
-      - name: Deploy the signed Flatpak repository
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-first-${{ github.run_attempt }}
-      - name: Verify installation and upgrades on the public channel
-        run: python3 -m tools.validate_public_channel update --base-url "$BASE_URL" --channel "$CHANNEL"
-      - name: Publish the numbered release and its verified assets
-        if: env.VERSION != ''
-        run: python3 -m tools.release_channel publish
-      - name: Retain publication receipts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: flatpak-public-verification
-          retention-days: 30
-          path: |
-            incoming/verified.json
-            public-before-provenance.json
-            public/${{ env.CHANNEL }}/provenance.json
-            public-install-check.json
-            public-update-check.json
-          if-no-files-found: warn
-      - name: Remove the temporary signing keyring
-        if: always()
-        run: |
-          gpgconf --homedir "$RUNNER_TEMP/alpha-signing-key" --kill all || true
-          rm -rf -- "$RUNNER_TEMP/alpha-signing-key"
+          set -euo pipefail
+          for artifact in old new; do (cd "$artifact" && sha256sum --strict -c SHA256SUMS); done
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          test "$(snap debug confinement)" = strict
+          probe() {
+            printf 'exec env XDG_DATA_HOME="$SNAP_USER_COMMON/share" BIBLE_LOCALEDIR="$SNAP/usr/share/locale" PYTHONPATH="$SNAP/usr/lib/bible-study:$SNAP/usr/lib/python3/dist-packages" LD_LIBRARY_PATH="$SNAP/usr/lib/bible-study:$LD_LIBRARY_PATH" PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 "$SNAP_USER_COMMON/package-probe.py" %s\n' "$1" |
+              systemd-run --user --wait --collect --pipe snap run --shell bible-study
+          }
+          sudo snap install --dangerous old/bible-study_amd64.snap
+          test "$(snap list bible-study | awk 'NR==2 {print $2}')" = 0.1.0-beta.1
+          install -Dm644 packaging/linux/probe.py "$HOME/snap/bible-study/common/package-probe.py"
+          probe install
+          sudo snap install --dangerous new/bible-study_amd64.snap
+          test "$(snap list bible-study | awk 'NR==2 {print $2}')" = 0.1.0-beta.2
+          probe offline
+          echo 'PASS: Snap beta.1 to beta.2 with strict confinement and retained data'
