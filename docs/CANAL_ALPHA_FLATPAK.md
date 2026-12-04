@@ -15,8 +15,8 @@ another branch explicitly to switch channels.
 | Channel | Trigger | Packages |
 | --- | --- | --- |
 | `nightly` | Successful full application build from `main` | Signed Flatpak development snapshot |
-| `beta` | Explicit beta or RC version | Signed Flatpak and ad-hoc-signed Apple Silicon DMG |
-| `stable` | Explicit final version | Signed Flatpak and Developer ID-signed, notarized Apple Silicon DMG |
+| `beta` | Explicit beta or RC version | Signed Flatpak, DEB, RPM, Snap, AppImage and ad-hoc-signed Apple Silicon DMG |
+| `stable` | Explicit final version | Signed Flatpak, DEB, RPM, Snap, AppImage and notarized Apple Silicon DMG |
 
 ## Prepare or publish a version
 
@@ -24,12 +24,16 @@ another branch explicitly to switch channels.
 2. Open [Publish Bible channels](../.github/workflows/alpha-channel.yml). Select
    the channel, version and successful Linux build run on `main` or a
    `release/` branch. The workflow reuses that Flatpak and builds and tests the
-   DMG from the same commit. The default prepares CI artifacts for review.
+   Mac and additional Linux packages from the same commit. The default prepares
+   CI artifacts for review.
 3. For public delivery, run it from `main` with **Publish after all checks
    pass** selected and supply the English release notes. The workflow attaches
-   the verified macOS files to a draft, publishes the signed Flatpak, checks a
+   the verified packages and sources to a draft, publishes the signed Flatpak, checks a
    real public installation or upgrade, then publishes the numbered GitHub
    release. Package and verification failures stop the release.
+
+See the [Linux package guide](LINUX_PACKAGES.md) for target distributions,
+installation, and the Snap and AppImage requirements.
 
 Stable macOS publication uses the repository Actions secrets
 `MACOS_DEVELOPER_ID_P12` (base64 Developer ID Application certificate and

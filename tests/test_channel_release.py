@@ -10,6 +10,7 @@ import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from tools import release_channel
 from tools.flatpak_channel import APP_ID, channel_ref, prepare, run
@@ -140,7 +141,7 @@ class ReleaseReceiptTests(unittest.TestCase):
                 patch.object(release_channel.subprocess, "run"),
                 self.assertRaisesRegex(AssertionError, "require notarization"),
             ):
-                release_channel.collect_assets("1.0.0", "a" * 40, notarized=True)
+                release_channel.collect_macos("1.0.0", "a" * 40, notarized=True)
 
     def test_release_ref_must_match_public_installation(self) -> None:
         files = {
@@ -161,3 +162,70 @@ class ReleaseReceiptTests(unittest.TestCase):
         ):
             release_channel.publish_verified("1.0.0-beta.1", "a" * 40, "beta")
         draft.assert_not_called()
+
+    def test_linux_assets_require_matching_verified_binaries_and_sources(self) -> None:
+        fixtures = {
+            "deb": (
+                "bible-study_1_amd64.deb",
+                "bible-study-1.tar.gz",
+                "bible-study.buildinfo",
+                "upstream/sword.tar.gz",
+            ),
+            "rpm": (
+                "bible-study-1.x86_64.rpm",
+                "bible-study-1.src.rpm",
+                "bible-study-1.tar.gz",
+                "upstream/sword.tar.gz",
+            ),
+            "snap": ("bible-study_amd64.snap",),
+            "appimage": ("Bible-1.0.0-x86_64.AppImage",),
+            "snap-source": (
+                "Bible-source.tar.gz",
+                "UBUNTU_SOURCES.tsv",
+                "upstream/ubuntu/gzip.dsc",
+            ),
+            "appimage-source": (
+                "bible-study-1.tar.gz",
+                "DEBIAN_SOURCES.tsv",
+                "upstream/debian/gzip.dsc",
+            ),
+        }
+        source = "a" * 40
+        tag = "1.0.0-beta.3"
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            assets = root / "assets"
+            assets.mkdir()
+            for kind, filenames in fixtures.items():
+                directory = root / f"bible-linux-{kind}"
+                directory.mkdir()
+                (directory / "SOURCE_COMMIT").write_text(source + "\n")
+                for name in filenames:
+                    path = directory / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("Fixture contents\n")
+                (directory / "SHA256SUMS").write_text(
+                    "".join(
+                        f"{release_channel.checksum(directory / name)}  {name}\n"
+                        for name in (*filenames, "SOURCE_COMMIT")
+                    )
+                )
+
+            with (
+                patch.object(release_channel, "LINUX", root),
+                patch.object(release_channel, "ASSETS", assets),
+            ):
+                release_channel.collect_linux(tag, source)
+                archive = assets / f"Bible-{tag}-linux-x86_64-sources.zip"
+                first = archive.read_bytes()
+                release_channel.collect_linux(tag, source)
+                self.assertEqual(archive.read_bytes(), first)
+                self.assertEqual(len(list(assets.iterdir())), 6)
+                with ZipFile(archive) as sources:
+                    self.assertIn("rpm/bible-study-1.src.rpm", sources.namelist())
+                    self.assertIn("snap/upstream/ubuntu/gzip.dsc", sources.namelist())
+                    self.assertNotIn("rpm/bible-study-1.x86_64.rpm", sources.namelist())
+                (root / "bible-linux-snap-source/SOURCE_COMMIT").write_text("b" * 40)
+                with self.assertRaises(AssertionError):
+                    release_channel.collect_linux(tag, source)

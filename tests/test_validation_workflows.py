@@ -141,6 +141,14 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertEqual(inputs["channel"]["options"], ["beta", "stable", "nightly"])
         self.assertEqual(inputs["publish"]["default"], "false")
         self.assertIn("needs.select.outputs.channel != 'nightly'", doc["jobs"]["macos"]["if"])
+        self.assertIn("needs.select.outputs.channel != 'nightly'", doc["jobs"]["linux"]["if"])
+        self.assertEqual(
+            doc["jobs"]["linux"]["uses"], "./.github/workflows/linux-package-candidates.yml"
+        )
+        self.assertEqual(
+            doc["jobs"]["linux"]["with"]["source"], doc["jobs"]["macos"]["with"]["source"]
+        )
+        self.assertIn("needs.linux.result == 'success'", doc["jobs"]["publish"]["if"])
         self.assertIn("inputs.publish", doc["jobs"]["publish"]["if"])
         self.assertIn("inputs.publish", doc["jobs"]["macos"]["with"]["notarize"])
         commands = "\n".join(step.get("run", "") for step in doc["jobs"]["publish"]["steps"])

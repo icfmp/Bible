@@ -71,9 +71,17 @@ jobs:
       MACOS_NOTARY_APPLE_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_APPLE_ID || '' }}
       MACOS_NOTARY_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_PASSWORD || '' }}
       MACOS_NOTARY_TEAM_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_TEAM_ID || '' }}
+  linux:
+    needs: select
+    if: needs.select.outputs.channel != 'nightly'
+    uses: ./.github/workflows/linux-package-candidates.yml
+    permissions:
+      contents: read
+    with:
+      source: ${{ needs.select.outputs.source }}
   prepare:
-    needs: [select, macos]
-    if: github.event_name == 'workflow_dispatch' && !inputs.publish && needs.macos.result == 'success'
+    needs: [select, macos, linux]
+    if: github.event_name == 'workflow_dispatch' && !inputs.publish
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -100,6 +108,10 @@ jobs:
         with:
           name: bible-macos-corresponding-source
           path: incoming/macos-sources
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: bible-linux-*
+          path: incoming/linux
       - name: Prepare the release attachments
         run: python3 -m tools.release_channel prepare
       - uses: actions/upload-artifact@v4
@@ -113,13 +125,14 @@ jobs:
           compression-level: 0
           retention-days: 30
   publish:
-    needs: [select, macos]
+    needs: [select, macos, linux]
     if: >-
       always() && github.ref == 'refs/heads/main' && needs.select.result == 'success' &&
       vars.BIBLE_ALPHA_PAGES_MANAGED == '1' &&
       ((github.event_name == 'workflow_run' && needs.select.outputs.channel == 'nightly') ||
        (github.event_name == 'workflow_dispatch' && inputs.publish &&
-        (needs.select.outputs.channel == 'nightly' || needs.macos.result == 'success')))
+        (needs.select.outputs.channel == 'nightly' ||
+         (needs.macos.result == 'success' && needs.linux.result == 'success'))))
     concurrency:
       group: bible-alpha-publication
       cancel-in-progress: false
@@ -174,7 +187,12 @@ jobs:
         with:
           name: bible-macos-corresponding-source
           path: incoming/macos-sources
-      - name: Verify and attach macOS assets to a release draft
+      - uses: actions/download-artifact@v7
+        if: env.VERSION != ''
+        with:
+          pattern: bible-linux-*
+          path: incoming/linux
+      - name: Verify and attach the packages and sources to a release draft
         if: env.VERSION != ''
         env:
           RELEASE_NOTES: ${{ inputs.release_notes }}

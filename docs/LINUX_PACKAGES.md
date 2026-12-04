@@ -2,9 +2,11 @@
 
 The signed [Flatpak channel](CANAL_ALPHA_FLATPAK.md) is the reference
 distribution. The [candidate workflow](../.github/workflows/linux-package-candidates.yml)
-produces temporary GitHub Actions artifacts for review and has read-only
-repository permissions. See [#297](https://github.com/icfmp/Bible/issues/297) for
-desktop acceptance and release status.
+produces temporary GitHub Actions artifacts for review and uses read-only
+repository permissions. The same build jobs run on the verified Flatpak source
+commit when preparing a beta, RC or stable release. The common workflow verifies
+each package and matching source archive before attaching them to a release
+draft. See [#297](https://github.com/icfmp/Bible/issues/297) for desktop acceptance.
 
 | Candidate | Initial x86-64 target | Runtime |
 | --- | --- | --- |
@@ -61,11 +63,13 @@ the entry in the user's applications directory at the retained AppImage and
 its extracted icon.
 
 Artifacts contain checksums, exact source and build dependency records. DEB
-keeps its `.buildinfo`; RPM keeps its SRPM. The AppImage and its corresponding
-sources are separate artifacts from the same run, so testing does not require
-downloading the source bundle. AppImage bundling records the exact Debian
-source versions and uses a checksum-pinned Type 2 runtime. Distro package
-feeds can change after the recorded build. Repeating
+keeps its `.buildinfo`; RPM keeps its SRPM. AppImage bundling records the exact
+Debian source versions and uses a checksum-pinned Type 2 runtime. The Snap
+source archive contains the Snapcraft manifest and exact Ubuntu source packages
+for the installed binaries inside the Snap. The `core24` base and GNOME content
+snap remain separately distributed by their providers. The numbered GitHub
+release groups the four corresponding-source sets in its Linux source ZIP.
+Distro package feeds can change after the recorded build. Repeating
 the recipe verifies buildability; bit-identical output across feed updates is
 outside that guarantee.
 
@@ -93,10 +97,7 @@ making portability claims. Use disposable profiles and preserve the original
 profile when testing data import. Record the command, system, commit, version,
 artifact hash and material limitations.
 
-Release only validated formats after explicit approval and from the recorded
-source. Publish binaries with matching source, patched dependency inputs,
-license notices, checksums and signing evidence as appropriate. For AppImage
-and Snap, verify complete corresponding sources for bundled distro and runtime
-components before public distribution. A CI runtime launch alone does not
-establish release readiness. The Flatpak build and release workflows are
-independent of this process.
+Review the candidate and its verification before authorizing a release. The
+GitHub Snap download is a local package that uses `--dangerous` with strict
+confinement. The numbered GitHub release provides downloads and checksums for
+the additional formats. Flatpak updates continue through the signed repository.

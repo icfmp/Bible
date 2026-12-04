@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 from tools.channel_ci import REPO, api
 from tools.flatpak_channel import channel_ref, run
@@ -18,6 +18,13 @@ ASSETS = Path("release-assets")
 INCOMING = Path("incoming")
 BINARY = INCOMING / "macos"
 SOURCES = INCOMING / "macos-sources"
+LINUX = INCOMING / "linux"
+NATIVE_PACKAGES = {
+    "deb": ("bible-study_*_amd64.deb", "deb"),
+    "rpm": ("bible-study-[0-9]*.x86_64.rpm", "rpm"),
+    "snap": ("bible-study_amd64.snap", "snap"),
+    "appimage": ("Bible-*-x86_64.AppImage", "AppImage"),
+}
 
 
 def checksum(path: Path) -> str:
@@ -26,29 +33,102 @@ def checksum(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def collect_assets(tag: str, source: str, *, notarized: bool) -> None:
+def verify_artifact(directory: Path, source: str) -> None:
+    """Check that a package artifact was built from the same commit and is intact."""
+    assert (directory / "SOURCE_COMMIT").read_text().strip() == source, (
+        f"Unexpected source commit in {directory.name}"
+    )
+    subprocess.run(["sha256sum", "--strict", "--check", "SHA256SUMS"], cwd=directory, check=True)
+
+
+def write_sources(archive: Path, files: dict[str, Path]) -> None:
+    """Write stable archive bytes when resuming publication from the same artifacts."""
+    with ZipFile(archive, "w") as output:
+        for name, path in sorted(files.items()):
+            info = ZipInfo(name)
+            with path.open("rb") as source, output.open(info, "w", force_zip64=True) as entry:
+                shutil.copyfileobj(source, entry)
+
+
+def collect_macos(tag: str, source: str, *, notarized: bool) -> None:
     """Require matching Mac binary and source receipts before preparing attachments."""
     for directory in (BINARY, SOURCES):
-        assert (directory / "SOURCE_COMMIT").read_text().strip() == source
-        subprocess.run(
-            ["sha256sum", "--strict", "--check", "SHA256SUMS"], cwd=directory, check=True
-        )
+        verify_artifact(directory, source)
     for name in ("BREW_RUNTIME.tsv", "BUILD_TOOLS.json"):
         assert (BINARY / name).read_bytes() == (SOURCES / name).read_bytes()
     mode = (BINARY / "SIGNING_MODE").read_text().strip()
     assert mode in {"adhoc", "notarized"}
     assert not notarized or mode == "notarized", "Stable macOS releases require notarization"
-    ASSETS.mkdir(exist_ok=True)
     dmg = ASSETS / f"Bible-{tag}-macOS-arm64.dmg"
     archive = ASSETS / f"Bible-{tag}-macOS-arm64-sources.zip"
     shutil.copyfile(BINARY / "Bible-arm64-test.dmg", dmg)
-    with ZipFile(archive, "w") as output:
-        for path in sorted(SOURCES.rglob("*")):
-            if path.is_file():
-                output.write(path, path.relative_to(SOURCES))
+    write_sources(
+        archive,
+        {
+            path.relative_to(SOURCES).as_posix(): path
+            for path in SOURCES.rglob("*")
+            if path.is_file()
+        },
+    )
     (ASSETS / "SHA256SUMS-macOS.txt").write_text(
         "".join(f"{checksum(path)}  {path.name}\n" for path in (dmg, archive))
     )
+
+
+def collect_linux(tag: str, source: str) -> None:
+    """Collect the four verified binaries and their corresponding-source inputs."""
+    assets = []
+    for kind, (pattern, extension) in NATIVE_PACKAGES.items():
+        directory = LINUX / f"bible-linux-{kind}"
+        verify_artifact(directory, source)
+        (binary,) = directory.glob(pattern)
+        asset = ASSETS / f"Bible-{tag}-linux-x86_64.{extension}"
+        shutil.copyfile(binary, asset)
+        assets.append(asset)
+    sources = {}
+    for kind, folder, patterns in (
+        ("deb", "deb", ("bible-study-*.tar.gz", "*.buildinfo", "upstream/*")),
+        ("rpm", "rpm", ("bible-study-*.tar.gz", "*.src.rpm", "upstream/*")),
+        (
+            "snap",
+            "snap-source",
+            ("Bible-source.tar.gz", "UBUNTU_SOURCES.tsv", "upstream/ubuntu/*.dsc"),
+        ),
+        (
+            "appimage",
+            "appimage-source",
+            ("bible-study-*.tar.gz", "DEBIAN_SOURCES.tsv", "upstream/debian/*.dsc"),
+        ),
+    ):
+        directory = LINUX / f"bible-linux-{folder}"
+        if folder != kind:
+            verify_artifact(directory, source)
+        for pattern in patterns:
+            assert any(directory.glob(pattern)), f"Missing {kind} source inputs: {pattern}"
+        for path in directory.rglob("*"):
+            if not path.is_file() or path.suffix == ".deb":
+                continue
+            if path.suffix == ".rpm" and not path.name.endswith(".src.rpm"):
+                continue
+            sources[f"{kind}/{path.relative_to(directory).as_posix()}"] = path
+    archive = ASSETS / f"Bible-{tag}-linux-x86_64-sources.zip"
+    write_sources(archive, sources)
+    assets.append(archive)
+    (ASSETS / "SHA256SUMS-Linux.txt").write_text(
+        "".join(f"{checksum(path)}  {path.name}\n" for path in assets)
+    )
+
+
+def asset_names(tag: str) -> set[str]:
+    """List the packages, sources and checksums required for a numbered release."""
+    return {
+        f"Bible-{tag}-macOS-arm64.dmg",
+        f"Bible-{tag}-macOS-arm64-sources.zip",
+        f"Bible-{tag}-linux-x86_64-sources.zip",
+        "SHA256SUMS-macOS.txt",
+        "SHA256SUMS-Linux.txt",
+        *(f"Bible-{tag}-linux-x86_64.{extension}" for _, extension in NATIVE_PACKAGES.values()),
+    }
 
 
 def draft(tag: str, source: str, channel: str, notes: str | None = None) -> dict:
@@ -77,6 +157,7 @@ def draft(tag: str, source: str, channel: str, notes: str | None = None) -> dict
         body = notes.rstrip() + (
             f"\n\n## Installation and verification\n\n"
             f"- [Signed Flatpak ({channel})]({base_url}/{channel}/Bible.flatpakref)\n"
+            f"- Linux x86_64 downloads include DEB, RPM, AppImage and a locally installed, strictly confined Snap. See the [package guide](https://github.com/{REPO}/blob/{source}/docs/LINUX_PACKAGES.md).\n"
             f"- {mac_label}\n"
             f"- [Verified source](https://github.com/{REPO}/commit/{source})\n"
             f"- [Package and publication checks](https://github.com/{REPO}/actions/runs/{run_id})\n"
@@ -110,11 +191,14 @@ def write_release(endpoint: str, method: str, fields: dict) -> dict:
     return json.loads(output)
 
 
-def check_assets(release: dict, *, allow_missing: bool) -> list[Path]:
+def check_assets(release: dict, tag: str, *, allow_missing: bool) -> list[Path]:
     """Require exact remote asset digests and identify any files still to upload."""
     uploaded = {asset["name"]: asset for asset in release["assets"]}
     files = sorted(ASSETS.iterdir())
-    assert len(files) == 3 and set(uploaded) <= {path.name for path in files}
+    assert {path.name for path in files} == asset_names(tag), (
+        "Release package inventory is incomplete"
+    )
+    assert set(uploaded) <= asset_names(tag), "Unexpected release attachment"
     missing = []
     for path in files:
         if path.name not in uploaded:
@@ -138,7 +222,7 @@ def publish_verified(tag: str, source: str, channel: str) -> None:
     assert live.get("public_update_success") or live.get("public_first_install_success")
     assert live["installed_commit"] == provenance["flatpak_commit"]
     release = draft(tag, source, channel)
-    check_assets(release, allow_missing=False)
+    check_assets(release, tag, allow_missing=False)
     response = write_release(
         f"repos/{REPO}/releases/{release['id']}",
         "PATCH",
@@ -158,15 +242,17 @@ def main() -> None:
     if action == "publish":
         publish_verified(tag, source, channel)
         return
-    collect_assets(tag, source, notarized=action == "stage" and channel == "stable")
+    ASSETS.mkdir(exist_ok=True)
+    collect_macos(tag, source, notarized=action == "stage" and channel == "stable")
+    collect_linux(tag, source)
     if action == "stage":
         release = draft(tag, source, channel, os.environ.get("RELEASE_NOTES"))
-        missing = check_assets(release, allow_missing=True)
+        missing = check_assets(release, tag, allow_missing=True)
         if missing:
             subprocess.run(
                 ["gh", "release", "upload", tag, *map(str, missing), "--repo", REPO], check=True
             )
-        check_assets(api(f"repos/{REPO}/releases/{release['id']}"), allow_missing=False)
+        check_assets(api(f"repos/{REPO}/releases/{release['id']}"), tag, allow_missing=False)
 
 
 if __name__ == "__main__":

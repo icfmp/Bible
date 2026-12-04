@@ -6,13 +6,18 @@ on:
       - 'packaging/linux/**'
       - 'snap/**'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      source:
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: linux-package-candidates-${{ github.ref }}
-  cancel-in-progress: true
+  group: linux-package-candidates-${{ inputs.source || github.sha }}
+  cancel-in-progress: false
 
 jobs:
   deb:
@@ -33,6 +38,7 @@ jobs:
             meson libgtk-4-dev libsoup-3.0-dev libgirepository-1.0-dev git desktop-file-utils
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
       - name: Build DEB and capture build provenance
         run: |
@@ -51,7 +57,7 @@ jobs:
           (cd out/deb && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../deb-sha256 && mv ../deb-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
         with:
-          name: bible-debian-13-candidate
+          name: bible-linux-deb
           path: out/deb/
           retention-days: 30
           if-no-files-found: error
@@ -88,14 +94,14 @@ jobs:
           done
       - uses: actions/upload-artifact@v7
         with:
-          name: bible-appimage-corresponding-source
+          name: bible-linux-appimage-source
           path: out/appimage-source/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
-          name: bible-appimage-candidate
+          name: bible-linux-appimage
           path: out/appimage/
           compression-level: 0
           retention-days: 30
@@ -119,6 +125,7 @@ jobs:
             curl xz meson gtk4-devel libsoup3-devel gobject-introspection-devel git desktop-file-utils
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
       - name: Build and install RPM
         run: |
@@ -137,7 +144,7 @@ jobs:
           (cd out/rpm && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../rpm-sha256 && mv ../rpm-sha256 SHA256SUMS)
       - uses: actions/upload-artifact@v7
         with:
-          name: bible-fedora-44-candidate
+          name: bible-linux-rpm
           path: out/rpm/
           retention-days: 30
           if-no-files-found: error
@@ -153,10 +160,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: bible-appimage-candidate
+          name: bible-linux-appimage
           path: out/appimage/
       - name: Run the same AppImage on Fedora without system GTK bindings
         run: |
@@ -178,27 +186,30 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.source || github.sha }}
           persist-credentials: false
       - name: Build a strictly confined Snap candidate
         run: |
           sudo snap install snapcraft --classic
           build=$(mktemp -d)
-          mkdir out
-          python3 -m tools.project_sources "$GITHUB_SHA" "$build/source.tar"
+          mkdir -p out/snap out/snap-source
+          source=$(git rev-parse HEAD)
+          python3 -m tools.project_sources "$source" "$build/source.tar"
           tar -xf "$build/source.tar" -C "$build"
-          mv "$build/source.tar" out/
-          printf '%s\n' "$GITHUB_SHA" > out/SOURCE_COMMIT
+          gzip -n -c "$build/source.tar" > out/snap-source/Bible-source.tar.gz
+          printf '%s\n' "$source" > out/snap/SOURCE_COMMIT
+          cp out/snap/SOURCE_COMMIT out/snap-source/
           cd "$build"
-          sudo snap run snapcraft --destructive-mode --output bible-study_amd64.snap
+          sudo env SNAPCRAFT_BUILD_INFO=y snap run snapcraft --destructive-mode --output bible-study_amd64.snap
           sudo chown -R "$(id -u):$(id -g)" "$build" "$GITHUB_WORKSPACE/out"
-          mv bible-study_amd64.snap "$GITHUB_WORKSPACE/out/"
-          cp -a parts/bible/src/upstream "$GITHUB_WORKSPACE/out/"
-          snap list > "$GITHUB_WORKSPACE/out/BUILD_SNAPS.txt"
-          dpkg-query -W > "$GITHUB_WORKSPACE/out/BUILD_PACKAGES.tsv"
+          mv bible-study_amd64.snap "$GITHUB_WORKSPACE/out/snap/"
+          cp -a parts/bible/src/upstream "$GITHUB_WORKSPACE/out/snap-source/"
+          cp prime/snap/manifest.yaml "$GITHUB_WORKSPACE/out/snap-source/SNAP_MANIFEST.yaml"
+          snap list > "$GITHUB_WORKSPACE/out/snap-source/BUILD_SNAPS.txt"
       - name: Install without relaxing Snap confinement
         run: |
           sudo apt-get -y install xdotool
-          sudo snap install --dangerous out/bible-study_amd64.snap
+          sudo snap install --dangerous out/snap/bible-study_amd64.snap
           snap connections bible-study
           snap info --verbose bible-study
           test "$(snap debug confinement)" = strict
@@ -214,10 +225,26 @@ jobs:
             printf 'exec env XDG_DATA_HOME="$SNAP_USER_COMMON/share" BIBLE_LOCALEDIR="$SNAP/usr/share/locale" PYTHONPATH="$SNAP/usr/lib/bible-study:$SNAP/usr/lib/python3/dist-packages" LD_LIBRARY_PATH="$SNAP/usr/lib/bible-study:$LD_LIBRARY_PATH" PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 "$SNAP_USER_COMMON/package-probe.py" %s\n' "$phase" |
               systemd-run --user --wait --collect --pipe snap run --shell bible-study
           done
-          (cd out && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../snap-sha256 && mv ../snap-sha256 SHA256SUMS)
+      - name: Collect exact sources for the packages staged inside the Snap
+        run: |
+          sed 's/^Types: deb$/Types: deb-src/' /etc/apt/sources.list.d/ubuntu.sources |
+            sudo tee /etc/apt/sources.list.d/bible-source.sources > /dev/null
+          sudo apt-get update
+          sudo apt-get -y install python3-yaml
+          /usr/bin/python3 packaging/linux/snap_sources.py out/snap-source
+          for bundle in snap snap-source; do
+            (cd "out/$bundle" && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../snap-sha256 && mv ../snap-sha256 SHA256SUMS)
+          done
       - uses: actions/upload-artifact@v7
         with:
-          name: bible-core24-snap-candidate
-          path: out/
+          name: bible-linux-snap
+          path: out/snap/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bible-linux-snap-source
+          path: out/snap-source/
+          compression-level: 0
           retention-days: 30
           if-no-files-found: error
