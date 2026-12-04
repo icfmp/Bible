@@ -32,18 +32,6 @@ static void environment(const wchar_t *variable, const wchar_t *relative)
     }
 }
 
-static void register_reading_fonts(void)
-{
-    const wchar_t *names[] = {L"Roboto.ttf", L"Roboto-Italic.ttf",
-                              L"RobotoSerif.ttf", L"RobotoSerif-Italic.ttf"};
-    for (size_t i = 0; i < sizeof(names) / sizeof(*names); i++) {
-        wchar_t relative[256], path[PATH_SIZE];
-        swprintf(relative, 256, L"share\\fonts\\bible-study\\%ls", names[i]);
-        bundle_path(path, relative);
-        AddFontResourceExW(path, FR_PRIVATE, NULL);
-    }
-}
-
 static int run(int argc, wchar_t **argv)
 {
     if (!SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS)) {
@@ -88,9 +76,6 @@ static int run(int argc, wchar_t **argv)
         status = PyConfig_SetArgv(&configuration, argc, argv);
     }
     // sys.executable also launches the existing search and conversion workers.
-    if (argc == 1 || !wcscmp(argv[1], L"-c")) {
-        register_reading_fonts();
-    }
     if (!PyStatus_Exception(status) && argc == 1) {
         status = PyConfig_SetString(&configuration, &configuration.run_module, L"bible");
     }

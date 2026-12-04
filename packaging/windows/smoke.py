@@ -100,7 +100,7 @@ def window(profile: Path) -> None:
     if dll := os.environ.get("BIBLE_SHUMATE_DLL"):
         ctypes.WinDLL(dll)
     from bible.ui import Application
-    from gi.repository import Gdk, Gio, GLib, Gtk
+    from gi.repository import Gdk, Gio, GLib, Gtk, PangoCairo
 
     assert Gio.TlsBackend.get_default().supports_tls()
     assert tr("Library", language="fr") == "Bibliothèque"
@@ -123,6 +123,12 @@ def window(profile: Path) -> None:
                 "edit-find-symbolic"
             )
             check_dependency_paths()
+            if os.environ.get("BIBLE_WINDOWS_BUNDLED"):
+                font_map = PangoCairo.FontMap.get_default()
+                assert {font.get_name() for font in font_map.list_families()} >= {
+                    "Roboto",
+                    "Roboto Serif",
+                }
             checked.append(active.get_title())
         finally:
             app.request_quit()

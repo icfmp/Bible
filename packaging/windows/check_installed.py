@@ -9,6 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
+import winreg
 
 SMOKE = Path(__file__).with_name("smoke.py").resolve()
 
@@ -59,16 +60,22 @@ def main() -> None:
 
         def setup() -> None:
             # NSIS consumes the rest of the unquoted command line after /D=.
-            command = subprocess.list2cmdline([str(installer), "/S"]) + " /D=" + str(install)
+            destination = str(install).replace("/", "\\")
+            command = subprocess.list2cmdline([str(installer), "/S"]) + " /D=" + destination
             run(command, env, cwd=root)
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Bible") as registry:
+                actual, _ = winreg.QueryValueEx(registry, "InstallDir")
+            assert Path(actual).resolve() == install.resolve(), (destination, actual)
+            if not executable.is_file():
+                raise ValueError(f"Setup registered its path but Bible.exe is missing: {actual}")
 
         def smoke(mode: str) -> None:
             assert executable.is_file()
             probe = 'import os,runpy; runpy.run_path(os.environ["BIBLE_WINDOWS_SMOKE"], run_name="__main__")'
             run([str(executable), "-c", probe, mode], env, cwd=root)
 
-        setup()
         executable = install / "runtime/bin/Bible.exe"
+        setup()
         smoke("install")
         smoke("window")
         assert (profile / "SMOKE_WINDOW").read_text(encoding="ascii") == "PASS"
