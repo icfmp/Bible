@@ -93,7 +93,7 @@ class SharedRepositoryTests(unittest.TestCase):
             versions["nightly"] = nightly
             self.assertEqual((site / "alpha/provenance.json").read_bytes(), legacy)
             self.assertIn(
-                'href="stable/Bible.flatpakref">Install Bible', (site / "index.html").read_text()
+                'class="button" href="stable/Bible.flatpakref"', (site / "index.html").read_text()
             )
             client = root / "client"
             client.mkdir()
