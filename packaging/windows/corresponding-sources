@@ -25,10 +25,14 @@ nsis_version=$(pacman -Q mingw-w64-ucrt-x86_64-nsis | cut -d' ' -f2)
   printf '%s\t%s\n' mingw-w64-nsis "$nsis_version"
 } | sort -u > "$sources/MSYS2_SOURCES.tsv"
 
+# Reuse the runner keyring that verified the installed MSYS2 binary packages.
+# Read it directly because pacman-key's permission probe fails on the runner.
+keyring=$(pacman-conf GPGDir)
+gpg --homedir "$keyring" --batch --list-keys > /dev/null
 failed=0
 while IFS=$'\t' read -r base version; do
   version=${version%$'\r'}
-  if ! [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+-]+$ ]]; then
+  if ! [[ "$base" =~ ^[a-zA-Z0-9._+-]+$ && "$version" =~ ^[a-zA-Z0-9._:+~-]+$ ]]; then
     printf 'Invalid MSYS2 package receipt: %q %q\n' "$base" "$version" >&2
     exit 1
   fi
@@ -44,8 +48,11 @@ while IFS=$'\t' read -r base version; do
       continue 2
     fi
   done
-  if ! pacman-key --verify "$destination.sig" "$destination"; then
-    printf 'Invalid MSYS2 source signature: %s\n' "$filename" >&2
+  if ! signature=$(gpg --homedir "$keyring" --batch --no-auto-key-retrieve --status-fd 1 \
+      --verify "$destination.sig" "$destination") ||
+      ! grep -Eq '^\[GNUPG:\] TRUST_(FULLY|ULTIMATE)( |$)' <<< "$signature"; then
+    printf 'MSYS2 source signature could not be verified against the trusted runner keys: %s\n' \
+      "$filename" >&2
     failed=1
   fi
 done < "$sources/MSYS2_SOURCES.tsv"
