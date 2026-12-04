@@ -1,0 +1,89 @@
+name: Publish the Bible website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/site_assets/index.html'
+      - 'tools/site_render.py'
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible-alpha-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.BIBLE_ALPHA_PAGES_MANAGED == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_URL: ${{ vars.BIBLE_ALPHA_PAGES_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Restore the public site and refresh its landing page
+        run: |
+          set -euo pipefail
+          test "$BASE_URL" = "https://icfmp.github.io/Bible"
+          python3 -m tools.channel_ci restore
+          for file in provenance.json Bible.flatpakref bible-alpha.gpg repo/summary repo/summary.sig; do
+            curl --fail --silent --show-error --retry 2 --max-time 25 \
+              "$BASE_URL/alpha/$file" | cmp - "public/alpha/$file"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.site_render import render
+
+          site = Path("public")
+          provenance = next(
+              path for channel in ("stable", "beta", "alpha", "nightly")
+              if (path := site / channel / "provenance.json").is_file()
+          )
+          render(site, json.loads(provenance.read_text()))
+          PY
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages-first-${{ github.run_attempt }}
+          path: public
+      - name: Wait for stable Pages artifact visibility
+        run: python3 -m tools.channel_ci wait-pages-artifact
+      - name: Deploy the website
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-first-${{ github.run_attempt }}
+
+      - name: Verify the public page and signed channel
+        run: |
+          set -euo pipefail
+          public_page="$RUNNER_TEMP/public-index.html"
+          url="$BASE_URL/?website=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 "$url" -o "$public_page" &&
+              cmp -s public/index.html "$public_page"; then
+              break
+            fi
+            sleep 5
+          done
+          cmp public/index.html "$public_page"
+          for file in provenance.json Bible.flatpakref bible-alpha.gpg repo/summary repo/summary.sig; do
+            curl --fail --silent --show-error --retry 2 --max-time 25 \
+              "$BASE_URL/alpha/$file?website=$GITHUB_RUN_ID" | cmp - "public/alpha/$file"
+          done

@@ -3,10 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bible is a free, native desktop application for Bible reading and study. Install the signed Linux Flatpak.">
+  <meta name="description" content="Bible is a free, native desktop application for Bible reading and study. Try the Linux Flatpak beta.">
   <title>Bible — Read and study, simply</title>
   <link rel="icon" href="assets/bible.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .download-platform {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .download-platform h3 { margin: 0 0 16px; }
+    .download-platform .button { display: block; padding: 10px 12px; text-align: center; }
+    .download-platform p { margin: 10px 0 0; }
+
+    @media (max-width: 760px) {
+      .download-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -15,12 +37,30 @@
   <section class="hero wrap" aria-labelledby="title">
     <h1 id="title">Read and study the Bible,<br> simply.</h1>
     <p class="intro">A quiet place to read. Space to explore, compare and keep your own notes — without getting in your way.</p>
-    <a class="button" href="${channel}/Bible.flatpakref">Install Bible</a>
+    <a class="button" href="#downloads">Download Bible</a>
     <p class="small"><a href="https://www.patreon.com/BibleStudyApp">Support development on Patreon</a></p>
-    <p class="platform">Linux x86_64 · Flatpak · Free and open source</p>
     <p class="small">Interface available in ten languages.</p>
-    <figure><img class="screenshot" src="assets/reading.png" width="1400" height="900" alt="Bible application: John 3 in French Louis Segond and English King James, with a downloaded Wesley commentary."><figcaption>Real application capture · parallel reading and commentary</figcaption></figure>
   </section>
+  <section class="wrap" id="downloads" aria-labelledby="download-title">
+    <h2 id="download-title">Downloads</h2>
+    <div class="download-grid">
+      <article class="download-platform">
+        <h3>Windows</h3>
+        <p class="small">Installer in preparation.</p>
+      </article>
+      <article class="download-platform">
+        <h3>Mac</h3>
+        <a class="button" href="https://github.com/icfmp/Bible/releases/download/0.1.0-beta.2/Bible-0.1.0-beta.2-macOS-arm64.dmg">Download for Mac</a>
+        <p class="small">Apple Silicon · macOS 15 or later</p>
+      </article>
+      <article class="download-platform">
+        <h3>Linux</h3>
+        <a class="button" href="${channel}/Bible.flatpakref">Download for Linux</a>
+        <p class="small">Flatpak · 64-bit</p>
+      </article>
+    </div>
+  </section>
+  <figure class="wrap"><img class="screenshot" src="assets/reading.png" width="1400" height="900" alt="Bible application: John 3 in French Louis Segond and English King James, with a downloaded Wesley commentary."><figcaption>Real application capture · parallel reading and commentary</figcaption></figure>
   <section class="help wrap" aria-labelledby="philosophy">
     <h2 id="philosophy">Simplicity over features</h2>
     <p>Bible is built around a simple principle: studying Scripture should feel natural, focused and effortless. Features are not added just to make a longer list. Each addition must meet a real need, fit naturally into the experience and preserve a clear, coherent interface. If it makes reading or study unnecessarily complicated, it does not belong.</p>
@@ -32,7 +72,7 @@
   </section>
   <section class="help wrap" aria-labelledby="updates"><h2 id="updates">Install once. Keep up to date.</h2>
     <p>Open the installation file with GNOME Software or your Flatpak installer. Then update through Software, or run <code>flatpak update</code>. Automatic updates depend on your desktop settings.</p>
-    <p>Each signed Flatpak branch updates independently. The GNOME runtime comes from Flathub. Download the Bible translations you are entitled to use.</p>
+    <p>Each signed Flatpak branch updates independently. The GNOME runtime comes from Flathub.</p>
     <p>${channel_links}</p>
     <p>Coming from an older standalone bundle? <a href="https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md">Read the migration and installation help</a> before replacing it. Keep your existing notes and resources.</p>
     <p><a href="https://github.com/icfmp/Bible/issues">Report an issue</a> · <a href="https://github.com/icfmp/Bible">Explore the project</a></p>
@@ -44,7 +84,7 @@
     <p>Current build: <a href="https://github.com/icfmp/Bible/commit/${source_commit}">${short_commit}</a> · revision ${packaging_revision}.</p>
     <p><a href="${source_url}">Corresponding source archive</a> · <a href="alpha/sources.html">Historical sources</a> · <a href="https://github.com/icfmp/Bible/blob/${source_commit}/LICENSE">GPL-2.0-only license</a> · <a href="https://github.com/icfmp/Bible/blob/${source_commit}/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
     <p>Downloaded resources and dependencies retain their own licenses.</p>
-    <p><a href="${channel}/bible-${channel}.flatpakrepo">Add the Flatpak repository manually</a> · <a href="${channel}/bible-${channel}.gpg">Signing public key</a> · <a href="${channel}/provenance.json">Full build provenance</a> · <a href="https://github.com/icfmp/Bible/releases">Fallback bundles</a></p>
+    <p><a href="${channel}/bible-${channel}.flatpakrepo">Add the Flatpak repository manually</a> · <a href="${channel}/bible-${channel}.gpg">Signing public key</a> · <a href="${channel}/provenance.json">Full build provenance</a> · <a href="https://github.com/icfmp/Bible/releases">Release notes and checksums</a></p>
     <p>The installation may be system-wide or per-user. Use the matching scope when troubleshooting; see <a href="https://github.com/icfmp/Bible/blob/main/docs/CANAL_ALPHA_FLATPAK.md">detailed channel instructions</a>.</p>
     <dl><dt>Flatpak commit</dt><dd>${flatpak_commit}</dd><dt>Source SHA-256</dt><dd>${source_sha256}</dd><dt>Signing fingerprint</dt><dd>${signing_fingerprint}</dd></dl>
   </details></section>
