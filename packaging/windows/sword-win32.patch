@@ -1,5 +1,8 @@
 --- a/include/ftplib.h
 +++ b/include/ftplib.h
+@@ -31 +31 @@
+-#if defined(__unix__) || defined(VMS)
++#if defined(__unix__) || defined(VMS) || defined(FTPLIB_STATIC)
 @@ -64,0 +65,2 @@
 +#include <stdint.h>
 +

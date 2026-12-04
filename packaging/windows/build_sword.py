@@ -55,6 +55,7 @@ def main() -> None:
         with (source / "CMakeLists.txt").open("a", encoding="utf-8") as cmake:
             cmake.write(f'''
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module)
+target_compile_definitions(sword_static PRIVATE FTPLIB_STATIC)
 target_link_libraries(sword_static ws2_32)
 add_library(_Sword MODULE "{wrapper.as_posix()}")
 target_include_directories(_Sword PRIVATE "${{CMAKE_CURRENT_SOURCE_DIR}}/bindings/swig")
