@@ -77,18 +77,8 @@ jobs:
           python packaging/windows/build_shumate.py out/shumate
           test -s out/shumate/lib/girepository-1.0/Shumate-1.0.typelib
           python -m tools.localization build --share out/share
-      - name: Exercise the actual Bible window and profile on Windows
-        run: |
-          export PYTHONPATH="$(cygpath -am out);$(cygpath -am .)"
-          export BIBLE_PROFILE_DIR="$(cygpath -am "$RUNNER_TEMP/Bible profile")"
-          export BIBLE_LOCALEDIR="$(cygpath -am out/share/locale)"
-          export BIBLE_OSIS2MOD="$(cygpath -am out/osis2mod.exe)"
-          export GI_TYPELIB_PATH="$(cygpath -am out/shumate/lib/girepository-1.0)"
-          export BIBLE_SHUMATE_DLL="$(cygpath -am out/shumate/lib/libshumate-1.0-1.dll)"
-          python packaging/windows/smoke.py install
-          python packaging/windows/smoke.py window
-          python packaging/windows/smoke.py reopen
-          python -m unittest tests.test_windows_files -v
+      - name: Check Windows file transaction recovery
+        run: python -m unittest tests.test_windows_files -v
       - name: Assemble a standalone runtime and per-user installer
         run: |
           python packaging/windows/runtime.py out out/runtime

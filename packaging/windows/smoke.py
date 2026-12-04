@@ -116,7 +116,7 @@ def window(profile: Path) -> None:
             assert active.navigate_selection(kjv, "John.3.16")
             assert active.active_tab.current.verses
             assert active.active_tab.state.reference.startswith("John.3")
-            active.toggle_study()
+            active.study_button.set_active(True)
             assert active.active_tab.state.study_visible
             assert app.get_accels_for_action("app.quit") == ["<Control>q"]
             assert Gtk.IconTheme.get_for_display(active.get_display()).has_icon(
