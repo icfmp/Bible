@@ -203,7 +203,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder elfutils xvfb xauth dbus-x11 xcompmgr
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user --noninteractive flathub org.gnome.Platform//49 org.gnome.Sdk//49
+          flatpak install --user --noninteractive flathub org.gnome.Platform//49
+          sdk_log="$RUNNER_TEMP/gnome-sdk-install.log"
+          set -o pipefail
+          if ! LC_ALL=C flatpak install --user --noninteractive flathub org.gnome.Sdk//49 2>&1 | tee "$sdk_log"; then
+            if ! grep -Fq 'Server returned HTTP 503' "$sdk_log"; then
+              exit 1
+            fi
+            # Use individual objects from the same signed repo if the CDN cannot serve the delta.
+            flatpak install --user --noninteractive --no-static-deltas flathub org.gnome.Sdk//49
+          fi
       - name: Construire et vérifier SWORD dans le sandbox
         run: |
           # Build from the same project source layout shipped in the source archive.
