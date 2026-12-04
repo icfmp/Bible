@@ -1,0 +1,8 @@
+--- a/src/modules/common/rawstr4.cpp
++++ b/src/modules/common/rawstr4.cpp
+@@ -116 +116 @@
+-	if ((unsigned long)datfd > 0) {
++	if (datfd != nullptr) {
+@@ -150 +150 @@
+-	if ((unsigned long)idxfd > 0) {
++	if (idxfd != nullptr) {

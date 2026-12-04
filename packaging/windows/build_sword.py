@@ -29,6 +29,11 @@ def main() -> None:
             if entry["type"] == "archive":
                 inputs.checked_file(cache, entry, fetch=True)
         inputs.prepare(module, cache, source)
+        subprocess.run(
+            ["patch", "--batch", "-p1", "-i", ROOT / "packaging/windows/sword-win32.patch"],
+            cwd=source,
+            check=True,
+        )
         wrapper = work / "Sword.cxx"
         subprocess.run(
             [
@@ -69,6 +74,7 @@ set_target_properties(_Sword PROPERTIES PREFIX "" SUFFIX ".pyd")
                 *module["config-opts"],
                 "-DCMAKE_BUILD_TYPE=Release",
                 "-DLIBSWORD_LIBRARY_TYPE=Static",
+                "-DCROSS_COMPILE_MINGW32=ON",
                 f"-DPython3_EXECUTABLE={sys.executable}",
             ],
             check=True,
