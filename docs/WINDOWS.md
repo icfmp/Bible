@@ -39,6 +39,10 @@ sources are published with `SHA256SUMS-Windows.txt`. Nightly runs keep the
 Flatpak-only flow. The Windows build records the exact MSYS2 packages and
 collects their signed source archives, plus the pinned inputs and project source.
 
+The bundled Roboto Serif has a legacy family name of `Roboto Serif 20pt`
+in DirectWrite. Bible resolves this name for content rendering and keeps the
+saved family name portable across platforms.
+
 The current candidate is unsigned. Use the repository's release or workflow
 artifacts and verify the checksum before running setup. Authenticode signing
 requires a trusted project certificate and a separately verified signing and

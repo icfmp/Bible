@@ -11,6 +11,14 @@ from typing import TypedDict, cast
 import tempfile
 
 
+def native_reading_family(family: str) -> str:
+    """Resolve the bundled Roboto Serif's Windows family name without rewriting preferences."""
+    # DirectWrite exposes the legacy family name stored in the same font file.
+    if os.name == "nt" and family.casefold() == "roboto serif":
+        return "Roboto Serif 20pt"
+    return family
+
+
 class _Appearance(TypedDict):
     mode: str
     day_palette: str

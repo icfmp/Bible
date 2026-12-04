@@ -6,6 +6,7 @@ import re
 import unicodedata
 from gi.repository import Pango, GLib
 from typing import TYPE_CHECKING
+from .preferences import native_reading_family
 
 if TYPE_CHECKING:
     from gi.repository import Gtk
@@ -58,7 +59,7 @@ def first_word_length(body: str) -> int:
 
 def number_rise(context: Pango.Context, preferences: ReadingPreferences) -> int:
     """Keep superscript rise proportional to the selected body font’s actual ascent."""
-    font = Pango.FontDescription(f"{preferences.font} {preferences.size}")
+    font = Pango.FontDescription(f"{native_reading_family(preferences.font)} {preferences.size}")
     # A fixed 6000-unit rise could exceed the small glyph's line box. Keep the
     # scaled ascent plus rise safely inside the actual body font ascent.
     return int(context.get_metrics(font, context.get_language()).get_ascent() * 0.22)

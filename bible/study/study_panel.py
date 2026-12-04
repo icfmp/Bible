@@ -294,7 +294,7 @@ class StudyPanel(Gtk.Box):
 
     def apply_typography(self) -> None:
         """Apply content typography while leaving generated UI-context labels to the native interface font."""
-        from ..preferences import ReadingPreferences
+        from ..preferences import ReadingPreferences, native_reading_family
 
         size = self.owner.preferences.value.study_size or 12
         self.sidebar_preferences = ReadingPreferences(
@@ -306,7 +306,7 @@ class StudyPanel(Gtk.Box):
         tag = buffer.get_tag_table().lookup("reader-typography")
         if tag is None:
             tag = buffer.create_tag("reader-typography")
-        tag.props.family = self.commentary_font
+        tag.props.family = native_reading_family(self.commentary_font)
         tag.props.size_points = size
         tag.props.line_height = 1.5
         buffer.apply_tag(tag, buffer.get_start_iter(), buffer.get_end_iter())

@@ -100,7 +100,7 @@ def window(profile: Path) -> None:
     if dll := os.environ.get("BIBLE_SHUMATE_DLL"):
         ctypes.WinDLL(dll)
     from bible.ui import Application
-    from gi.repository import Gdk, Gio, GLib, Gtk
+    from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
     assert Gio.TlsBackend.get_default().supports_tls()
     assert tr("Library", language="fr") == "Bibliothèque"
@@ -141,7 +141,13 @@ def window(profile: Path) -> None:
                     f"Windows font map {type(font_map).__name__}, assets={assets}, families={private}",
                     flush=True,
                 )
-                assert {"Roboto", "Roboto Serif"} <= names, "Missing private reading fonts"
+                assert {"Roboto", "Roboto Serif 20pt"} <= names, "Missing private reading fonts"
+                from bible.preferences import native_reading_family
+
+                assert active.preferences.value.font == "Roboto Serif"
+                family = native_reading_family(active.preferences.value.font)
+                font = active.get_pango_context().load_font(Pango.FontDescription(f"{family} 14"))
+                assert font.describe().get_family() == "Roboto Serif 20pt"
                 assert app.get_dbus_connection() is not None
             checked.append(active.get_title())
         finally:
