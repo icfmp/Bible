@@ -31,7 +31,7 @@ for setting in gpg-verify gpg-verify-summary; do
   test "$(ostree --repo="$FLATPAK_USER_DIR/repo" config get "remote \"$origin\".$setting")" = true
 done
 
-dbus-run-session -- xvfb-run -a bash -euo pipefail -c '
+xvfb-run -a dbus-run-session -- bash -euo pipefail -c '
   flatpak run --user --env=GSK_RENDERER=cairo --env=GTK_A11Y=none "$1" &
   launcher=$!
   trap '\''flatpak kill io.github.icfmp.Bible 2>/dev/null || true'\'' EXIT
@@ -46,7 +46,7 @@ flatpak run --user --env=PYTHONPATH=/app/lib/bible-python --command=python3 \
 
 snapshot() {
   local app_ref=$1 operation=$2 label=$3
-  dbus-run-session -- xvfb-run -a flatpak run --user --unshare=network \
+  xvfb-run -a dbus-run-session -- flatpak run --user --unshare=network \
     --env=GSK_RENDERER=cairo --env=GTK_A11Y=none --env=PYTHONPATH=/app/lib/bible-python \
     --command=python3 "$app_ref" - "$operation" < "$driver" \
     2>&1 | tee "$evidence/$label.log"
@@ -59,7 +59,7 @@ cmp "$evidence/baseline.json" "$evidence/beta-reopen.json"
 
 mkdir "$work/host-export"
 portal_status=0
-dbus-run-session -- xvfb-run -a bash "$GITHUB_WORKSPACE/.github/audit-379/portal.sh" \
+xvfb-run -a dbus-run-session -- bash "$GITHUB_WORKSPACE/.github/audit-379/portal.sh" \
   "$evidence" "$work/host-export/Bible-annotations.json" "$beta" "$driver" \
   2>&1 | tee "$evidence/file-portal-test.txt" || portal_status=$?
 printf 'Portal exit status: %s\n' "$portal_status" | tee "$evidence/file-portal-status.txt"

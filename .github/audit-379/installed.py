@@ -9,10 +9,10 @@ import sys
 import time
 import traceback
 
+from bible.ui import Application, GLib, Gtk, Window
 from bible.application_surfaces import choose_personal_backup
 from bible.library import Library, catalogue
 from bible.profile_paths import profile_root
-from bible.ui import Application, GLib, Gtk, Window
 
 operation = sys.argv[1]
 root = profile_root(GLib.get_user_data_dir())
@@ -29,13 +29,16 @@ if operation == "download":
     assert resource.installable and not resource.locked
     print(json.dumps({"provider": resource.source, "module": resource.id, "version": resource.version,
                       "license": resource.license, "conditions": resource.conditions}), flush=True)
-    assert "public domain" in resource.license.lower(), resource.license
+    # CrossWire licenses the downloadable KJV module under GPL. Keep the
+    # module licence distinct from the original translation's copyright.
+    assert resource.license == "GPL", resource.license
     library.install(resource)
     assert module in library.installed("bible")
     raise SystemExit(0)
 
 if operation != "portal":
-    assert len(Path("/proc/net/route").read_text().splitlines()) == 1, "Network still has a route"
+    assert len(Path("/proc/net/route").read_text().splitlines()) <= 1, "Network still has a route"
+    assert [line.split(":")[0].strip() for line in Path("/proc/net/dev").read_text().splitlines()[2:]] == ["lo"]
 
 app = Application()
 status = Gtk.Label()
