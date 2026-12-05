@@ -1,0 +1,50 @@
+name: Audit the existing Flatpak for issue 379
+
+on:
+  push:
+    branches: [audit/379-flatpak]
+
+permissions:
+  contents: read
+
+env:
+  AUDIT_SOURCE: d01627b07dc97e5ffcb5f805c071dc635e2a6b61
+  AUDIT_BETA: 35d1c134a169bcc047f8f7d3cd59b8074957f7496e5e1f77fece7ced051cca36
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.AUDIT_SOURCE }}
+          path: release-source
+          persist-credentials: false
+      - name: Validate, prefetch, build offline and lint the upstream package
+        run: bash .github/audit-379/build.sh "$GITHUB_WORKSPACE/release-source"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flatpak-audit-379-build-and-lint
+          path: ${{ runner.temp }}/audit-build/evidence/
+          retention-days: 30
+
+  installed-profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install, exercise the portal and rehearse a signed origin switch
+        run: bash .github/audit-379/migrate.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flatpak-audit-379-installed-profile
+          path: ${{ runner.temp }}/audit-install/evidence/
+          retention-days: 30
