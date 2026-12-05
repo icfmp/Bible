@@ -22,7 +22,8 @@ sudo apt-get install -y --no-install-recommends flatpak ostree xvfb xauth xdotoo
 flatpak --version
 flatpak remote-add --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 curl -fsSLo "$work/Bible.flatpakref" "$public/beta/Bible.flatpakref"
-flatpak install --user --noninteractive "$work/Bible.flatpakref"
+python3 -c 'import sys; from tools.check_flatpak_channel import acquire; acquire(*sys.argv[1:])' \
+  flatpak install --user --noninteractive "$work/Bible.flatpakref"
 flatpak info --user "$beta" | tee "$evidence/installed-beta.txt"
 flatpak info --user --show-permissions "$beta" | tee "$evidence/permissions.txt"
 test "$(flatpak info --user --show-commit "$beta")" = "$AUDIT_BETA"

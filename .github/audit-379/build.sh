@@ -10,7 +10,7 @@ export FLATPAK_USER_DIR="$work/flatpak"
 manifest="$source_dir/packaging/io.github.icfmp.Bible.json"
 
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ostree appstream desktop-file-utils gettext elfutils
+sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ostree appstream desktop-file-utils gettext elfutils librsvg2-common
 flatpak --version
 flatpak-builder --version
 appstreamcli --version
@@ -27,14 +27,8 @@ fi
 appstreamcli validate --no-net --pedantic "$work/localized-share/metainfo/io.github.icfmp.Bible.metainfo.xml" | tee "$evidence/appstream.txt"
 desktop-file-validate "$work/localized-share/applications/io.github.icfmp.Bible.desktop" | tee "$evidence/desktop.txt"
 
-flatpak-builder --user --download-only --disable-rofiles-fuse \
-  --state-dir="$work/state" "$work/build" "$manifest" 2>&1 | tee "$evidence/prefetch.txt"
-sudo --preserve-env=FLATPAK_USER_DIR unshare --net runuser -u "$(id -un)" -- \
-  bash "$GITHUB_WORKSPACE/.github/audit-379/build-offline.sh" "$work" "$manifest" \
-  2>&1 | tee "$evidence/offline-build.txt"
-ostree --repo="$work/repo" refs | tee "$evidence/refs.txt"
-
-flatpak install --user --noninteractive flathub org.flatpak.Builder
+python3 -c 'import sys; from tools.check_flatpak_channel import acquire; acquire(*sys.argv[1:])' \
+  flatpak install --user --noninteractive flathub org.flatpak.Builder
 flatpak info --user org.flatpak.Builder | tee "$evidence/linter-version.txt"
 lint() {
   local check=$1 target=$2 status=0
@@ -44,4 +38,20 @@ lint() {
   printf '%s exit status: %d\n' "$check" "$status" | tee -a "$evidence/linter-status.txt"
 }
 lint manifest "$manifest"
+
+flatpak-builder --user --download-only --disable-rofiles-fuse \
+  --state-dir="$work/state" "$work/build" "$manifest" 2>&1 | tee "$evidence/prefetch.txt"
+if ! sudo --preserve-env=FLATPAK_USER_DIR unshare --net runuser -u "$(id -un)" -- \
+  bash "$GITHUB_WORKSPACE/.github/audit-379/build-offline.sh" "$work" "$manifest" \
+  2>&1 | tee "$evidence/offline-build.txt"; then
+  if [ -f "$work/build/files/share/metainfo/io.github.icfmp.Bible.metainfo.xml" ]; then
+    mkdir -p "$work/compose" "$evidence/compose-hints"
+    appstreamcli compose --prefix=/ --origin=audit-379 --result-root="$work/compose" \
+      --hints-dir="$evidence/compose-hints" "$work/build/files" || true
+    find "$evidence/compose-hints" -name '*.yml' -exec cat {} +
+  fi
+  exit 1
+fi
+ostree --repo="$work/repo" refs | tee "$evidence/refs.txt"
+find "$work/build/files/share/licenses" -type f -printf '%P\n' | sort | tee "$evidence/installed-licenses.txt"
 lint repo "$work/repo"
