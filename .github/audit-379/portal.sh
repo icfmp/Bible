@@ -34,10 +34,12 @@ fi
 grep -Fq 'Backup exported.' "$evidence/file-portal-app.txt"
 grep -Fq 'member=SaveFile' "$evidence/file-portal-dbus.txt"
 python3 - "$target" "$evidence/file-portal-dbus.txt" <<'PY'
+import ast
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -51,6 +53,16 @@ candidates = [target, portal_path]
 if 'doc' in portal_path.parts:
     suffix = PurePosixPath(*portal_path.parts[portal_path.parts.index('doc') + 1:])
     candidates.append(Path(os.environ['XDG_RUNTIME_DIR']) / 'doc' / suffix)
+    info = subprocess.check_output([
+        'gdbus', 'call', '--session', '--dest', 'org.freedesktop.portal.Documents',
+        '--object-path', '/org/freedesktop/portal/documents',
+        '--method', 'org.freedesktop.portal.Documents.Info', suffix.parts[0],
+    ], text=True).strip()
+    quoted_path = re.match(r"\((b'(?:[^'\\]|\\.)*'),", info)
+    assert quoted_path, info
+    origin = Path(os.fsdecode(ast.literal_eval(quoted_path[1]).rstrip(b'\0')))
+    candidates.insert(0, origin)
+    print(f'Document portal resolved the host destination: {origin}')
 for path in candidates:
     if path.is_file() and path.stat().st_size:
         backup = json.loads(path.read_text())
