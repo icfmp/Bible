@@ -31,7 +31,13 @@ for setting in gpg-verify gpg-verify-summary; do
   test "$(ostree --repo="$FLATPAK_USER_DIR/repo" config get "remote \"$origin\".$setting")" = true
 done
 
-xvfb-run -a dbus-run-session -- bash -euo pipefail -c '
+run_gui() {
+  local runtime_dir
+  runtime_dir=$(mktemp -d "$work/gui-runtime.XXXXXX")
+  XDG_RUNTIME_DIR="$runtime_dir" xvfb-run -a dbus-run-session -- "$@"
+}
+
+run_gui bash -euo pipefail -c '
   flatpak run --user --env=GSK_RENDERER=cairo --env=GTK_A11Y=none "$1" &
   launcher=$!
   trap '\''flatpak kill io.github.icfmp.Bible 2>/dev/null || true'\'' EXIT
@@ -46,7 +52,7 @@ flatpak run --user --env=PYTHONPATH=/app/lib/bible-python --command=python3 \
 
 snapshot() {
   local app_ref=$1 operation=$2 label=$3
-  xvfb-run -a dbus-run-session -- flatpak run --user --unshare=network \
+  run_gui flatpak run --user --unshare=network \
     --env=GSK_RENDERER=cairo --env=GTK_A11Y=none --env=PYTHONPATH=/app/lib/bible-python \
     --command=python3 "$app_ref" - "$operation" < "$driver" \
     2>&1 | tee "$evidence/$label.log"
@@ -59,7 +65,7 @@ cmp "$evidence/baseline.json" "$evidence/beta-reopen.json"
 
 mkdir "$work/host-export"
 portal_status=0
-xvfb-run -a dbus-run-session -- bash "$GITHUB_WORKSPACE/.github/audit-379/portal.sh" \
+run_gui bash "$GITHUB_WORKSPACE/.github/audit-379/portal.sh" \
   "$evidence" "$work/host-export/Bible-annotations.json" "$beta" "$driver" \
   2>&1 | tee "$evidence/file-portal-test.txt" || portal_status=$?
 printf 'Portal exit status: %s\n' "$portal_status" | tee "$evidence/file-portal-status.txt"
@@ -90,18 +96,22 @@ if flatpak info --user "$stable" >/dev/null 2>&1; then
 fi
 flatpak install --user --noninteractive "$test_origin" "$stable"
 flatpak make-current --user "$app" stable
-test "$(flatpak info --user --show-commit "$app")" = "$local_commit"
-test "$(flatpak info --user --show-origin "$app")" = "$test_origin"
-flatpak info --user "$app" | tee "$evidence/local-stable.txt"
-snapshot "$app" check local-stable-reopen
+test "$(readlink "$FLATPAK_USER_DIR/app/$app/current")" = x86_64/stable
+grep -Fq -- '--branch=stable' "$FLATPAK_USER_DIR/exports/share/applications/$app.desktop"
+test "$(flatpak info --user --show-commit "$stable")" = "$local_commit"
+test "$(flatpak info --user --show-origin "$stable")" = "$test_origin"
+flatpak info --user "$stable" | tee "$evidence/local-stable.txt"
+snapshot "$stable" check local-stable-reopen
 cmp "$evidence/baseline.json" "$evidence/local-stable-reopen.json"
 
 flatpak make-current --user "$app" beta
 flatpak uninstall --user --noninteractive "$stable"
-test "$(flatpak info --user --show-commit "$app")" = "$AUDIT_BETA"
-test "$(flatpak info --user --show-origin "$app")" = "$origin"
-flatpak info --user "$app" | tee "$evidence/rollback-beta.txt"
-snapshot "$app" check rollback-reopen
+test "$(readlink "$FLATPAK_USER_DIR/app/$app/current")" = x86_64/beta
+grep -Fq -- '--branch=beta' "$FLATPAK_USER_DIR/exports/share/applications/$app.desktop"
+test "$(flatpak info --user --show-commit "$beta")" = "$AUDIT_BETA"
+test "$(flatpak info --user --show-origin "$beta")" = "$origin"
+flatpak info --user "$beta" | tee "$evidence/rollback-beta.txt"
+snapshot "$beta" check rollback-reopen
 cmp "$evidence/baseline.json" "$evidence/rollback-reopen.json"
 echo 'Origin and branch changed explicitly, then rolled back. All five profile categories matched.'
 gpgconf --homedir "$gpg_home" --kill all

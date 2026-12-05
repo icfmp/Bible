@@ -8,6 +8,10 @@ driver=$4
 
 export XDG_CURRENT_DESKTOP=GTK
 dbus-update-activation-environment DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP
+test -c /dev/fuse
+gdbus call --session --dest org.freedesktop.portal.Documents \
+  --object-path /org/freedesktop/portal/documents \
+  --method org.freedesktop.portal.Documents.GetMountPoint
 dbus-monitor --session "type='method_call',interface='org.freedesktop.portal.FileChooser'" \
   > "$evidence/file-portal-dbus.txt" &
 monitor=$!
@@ -21,7 +25,10 @@ xdotool windowfocus --sync "$window"
 xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers "$target"
 xdotool key --clearmodifiers Return
-wait "$bible_pid"
+if ! wait "$bible_pid"; then
+  cat "$evidence/file-portal-app.txt"
+  exit 1
+fi
 grep -Fq 'Backup exported.' "$evidence/file-portal-app.txt"
 grep -Fq 'member=SaveFile' "$evidence/file-portal-dbus.txt"
 test -s "$target"

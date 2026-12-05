@@ -10,7 +10,7 @@ export FLATPAK_USER_DIR="$work/flatpak"
 manifest="$source_dir/packaging/io.github.icfmp.Bible.json"
 
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ostree appstream desktop-file-utils gettext
+sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ostree appstream desktop-file-utils gettext elfutils
 flatpak --version
 flatpak-builder --version
 appstreamcli --version
