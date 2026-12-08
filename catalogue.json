@@ -10,12 +10,12 @@
       "url": "https://github.com/icfmp/Bible/releases/download/study-resource-archives/cross-references-2026-11-30-bae14b4b409c.zip"
     },
     "openbible-topics": {
-      "revision": "2026-11-30",
-      "generation": "2026-11-30",
-      "sha256": "11e4f90fb2440a202186bba3352f8f38a087aac0a1da76c4b19d00227f7a6d6d",
-      "size": 418865,
+      "revision": "2026-12-07",
+      "generation": "2026-12-07",
+      "sha256": "b07511718996b148f189ec6c6cfb0d7dff508d1434d5d72ebc682a86db52a0ec",
+      "size": 418984,
       "format": "openbible-topics-v1",
-      "url": "https://github.com/icfmp/Bible/releases/download/study-resource-archives/topic-scores-2026-11-30-11e4f90fb244.zip"
+      "url": "https://github.com/icfmp/Bible/releases/download/study-resource-archives/topic-scores-2026-12-07-b07511718996.zip"
     },
     "topic-vocabulary": {
       "revision": "2026-11-04.1",
