@@ -16,7 +16,7 @@ another branch explicitly to switch channels.
 | --- | --- | --- |
 | `nightly` | Successful full application build from `main` | Signed Flatpak development snapshot |
 | `beta` | Explicit beta or RC version | Signed Flatpak, DEB, RPM, Snap, AppImage and ad-hoc-signed Apple Silicon DMG |
-| `stable` | Explicit final version | Signed Flatpak, DEB, RPM, Snap, AppImage and notarized Apple Silicon DMG |
+| `stable` | Explicit final version | Signed Flatpak, DEB, RPM, Snap, AppImage, Windows installer and Apple Silicon DMG |
 
 ## Prepare or publish a version
 
@@ -35,13 +35,15 @@ another branch explicitly to switch channels.
 See the [Linux package guide](LINUX_PACKAGES.md) for target distributions,
 installation, and the Snap and AppImage requirements.
 
-Stable macOS publication uses the repository Actions secrets
+Beta and stable DMGs use an ad-hoc signature by default. See the [macOS guide](MACOS.md)
+for the first-launch approval in System Settings. To use Developer ID signing
+and notarization on a stable build, select **Use Developer ID and Apple notarization
+for a stable DMG** and configure the repository Actions secrets
 `MACOS_DEVELOPER_ID_P12` (base64 Developer ID Application certificate and
 private key), `MACOS_DEVELOPER_ID_PASSWORD`, `MACOS_NOTARY_APPLE_ID`,
 `MACOS_NOTARY_PASSWORD` (app-specific password) and `MACOS_NOTARY_TEAM_ID`.
-Stable candidate preparation uses the test signature until a release is
-requested. The macOS runner verifies the Apple signature and notarization
-before the public Flatpak stage starts.
+The macOS runner verifies the selected signature and the release collector
+checks that the DMG receipt matches that choice before publication.
 
 ## Flatpak verification
 

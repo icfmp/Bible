@@ -155,7 +155,20 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("needs.linux.result == 'success'", doc["jobs"]["publish"]["if"])
         self.assertIn("needs.windows.result == 'success'", doc["jobs"]["publish"]["if"])
         self.assertIn("inputs.publish", doc["jobs"]["publish"]["if"])
-        self.assertIn("inputs.publish", doc["jobs"]["macos"]["with"]["notarize"])
+        self.assertEqual(inputs["notarize_macos"]["type"], "boolean")
+        self.assertEqual(inputs["notarize_macos"]["default"], "false")
+        macos_mode = doc["jobs"]["select"]["outputs"]["macos_signing_mode"]
+        self.assertIn("inputs.channel == 'stable' && inputs.notarize_macos", macos_mode)
+        self.assertIn("|| 'adhoc'", macos_mode)
+        notarized = "needs.select.outputs.macos_signing_mode == 'notarized'"
+        self.assertEqual(doc["jobs"]["macos"]["with"]["notarize"], "${{ " + notarized + " }}")
+        for value in doc["jobs"]["macos"]["secrets"].values():
+            self.assertIn(notarized + " && secrets.", value)
+        for job in ("prepare", "publish"):
+            self.assertEqual(
+                doc["jobs"][job]["env"]["MACOS_SIGNING_MODE"],
+                "${{ needs.select.outputs.macos_signing_mode }}",
+            )
         commands = "\n".join(step.get("run", "") for step in doc["jobs"]["publish"]["steps"])
         self.assertLess(
             commands.index("tools.validate_public_channel update"),

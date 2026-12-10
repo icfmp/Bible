@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -121,11 +122,11 @@ class SharedRepositoryTests(unittest.TestCase):
 
 
 class ReleaseReceiptTests(unittest.TestCase):
-    def test_stable_rejects_an_ad_hoc_dmg(self) -> None:
+    def test_macos_attachments_enforce_the_selected_signing_mode(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            binary = root / "binary"
-            sources = root / "sources"
+            binary, sources, assets = (root / name for name in ("binary", "sources", "assets"))
+            assets.mkdir()
             for directory in (binary, sources):
                 directory.mkdir()
                 for name, value in (
@@ -134,14 +135,54 @@ class ReleaseReceiptTests(unittest.TestCase):
                     ("BUILD_TOOLS.json", "{}"),
                 ):
                     (directory / name).write_text(value + "\n")
-            (binary / "SIGNING_MODE").write_text("adhoc\n")
+            dmg = binary / "Bible-arm64-test.dmg"
+            dmg.write_bytes(b"DMG fixture")
+            (sources / "SHA256SUMS").write_text(
+                "".join(
+                    f"{release_channel.checksum(path)}  {path.name}\n" for path in sources.iterdir()
+                )
+            )
             with (
                 patch.object(release_channel, "BINARY", binary),
                 patch.object(release_channel, "SOURCES", sources),
-                patch.object(release_channel.subprocess, "run"),
-                self.assertRaisesRegex(AssertionError, "require notarization"),
+                patch.object(release_channel, "ASSETS", assets),
             ):
-                release_channel.collect_macos("1.0.0", "a" * 40, notarized=True)
+                for actual, other in (("adhoc", "notarized"), ("notarized", "adhoc")):
+                    with self.subTest(actual=actual):
+                        (binary / "SIGNING_MODE").write_text(actual + "\n")
+                        (binary / "SHA256SUMS").write_text(
+                            "".join(
+                                f"{release_channel.checksum(path)}  {path.name}\n"
+                                for path in binary.iterdir()
+                                if path.name != "SHA256SUMS"
+                            )
+                        )
+                        release_channel.collect_macos("1.0.0", "a" * 40, signing_mode=actual)
+                        self.assertEqual(
+                            (assets / "Bible-1.0.0-macOS-arm64.dmg").read_bytes(), dmg.read_bytes()
+                        )
+                        with self.assertRaisesRegex(
+                            AssertionError, f"Expected macOS signing mode {other}"
+                        ):
+                            release_channel.collect_macos("1.0.0", "a" * 40, signing_mode=other)
+
+    def test_stable_draft_describes_the_ad_hoc_dmg(self) -> None:
+        source = "a" * 40
+        with (
+            patch.dict(os.environ, BASE_URL="https://example.test", GITHUB_RUN_ID="1"),
+            patch.object(release_channel, "run", return_value=""),
+            patch.object(
+                release_channel,
+                "write_release",
+                return_value=dict(draft=True, prerelease=False, target_commitish=source),
+            ) as write_release,
+        ):
+            release_channel.draft(
+                "1.0.0", source, "stable", "Release notes", macos_signing_mode="adhoc"
+            )
+            self.assertIn(
+                "Open Anyway in Privacy & Security", write_release.call_args.args[2]["body"]
+            )
 
     def test_release_ref_must_match_public_installation(self) -> None:
         files = {
