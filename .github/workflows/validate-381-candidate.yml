@@ -1,0 +1,44 @@
+name: Validate the Flatpak candidate for issue 381
+
+on:
+  push:
+    branches: [audit/381-flatpak]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    name: ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [clean, migration]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the candidate build provenance and hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERIFIED_RUN: '48586232874'
+          CHANNEL: stable
+          EXPECTED_SOURCE: 0c54f7e55964c22195b1f8f50db76a36fa40d4ba
+        run: python3 -m tools.channel_ci verify
+      - name: Exercise the installed candidate in a disposable profile
+        env:
+          AUDIT_BETA: 35d1c134a169bcc047f8f7d3cd59b8074957f7496e5e1f77fece7ced051cca36
+        run: bash .github/audit-381/verify.sh '${{ matrix.mode }}' "$GITHUB_WORKSPACE/incoming"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bible-1.0.0-flatpak-${{ matrix.mode }}-evidence
+          path: |
+            incoming/verified.json
+            incoming/build-info.json
+            ${{ runner.temp }}/validate-381/evidence/
+          retention-days: 30
