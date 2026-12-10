@@ -46,11 +46,12 @@ assert [line.split(":")[0].strip() for line in Path("/proc/net/dev").read_text()
 app = Application()
 start = time.monotonic()
 seeded = False
+positioned = False
 completed = False
 
 
 def activate():
-    global seeded, completed
+    global seeded, positioned, completed
     try:
         window = app.get_active_window()
         if window is None:
@@ -86,6 +87,18 @@ def activate():
             completed = True
             window.close()
             return False
+        adjustment = tab.scroll.get_vadjustment()
+        scrollable = adjustment.get_upper() - adjustment.get_page_size()
+        if tab._restoring_scroll or scrollable <= 0:
+            assert time.monotonic() - start < 25, "Reading layout never settled"
+            return True
+        if operation == "seed" and not positioned:
+            adjustment.set_value(0.4 * scrollable)
+            positioned = True
+            return True
+        viewport = adjustment.get_value() / scrollable
+        assert abs(viewport - 0.4) < 0.03, (operation, viewport, tab.visible_reference())
+        window.save_session()
         notes = [asdict(note) for note in window.notes_store.all()]
         assert len(notes) == 1 and note_body in str(notes[0])
         assert notes[0]["links"] == (asdict(linked),), notes[0]["links"]
@@ -102,7 +115,8 @@ def activate():
         session = window.store.load()
         tab_state = session.tabs[session.selected]
         assert tab_state.resource == module and tab_state.reference == reference
-        print(f"Saved viewport fraction: {tab_state.scroll}", flush=True)
+        assert abs(tab_state.scroll - 0.4) < 0.03, tab_state.scroll
+        print(f"Reading viewport: viewed={viewport:.3f}, saved={tab_state.scroll:.3f}, top passage={tab.visible_reference()}", flush=True)
         if operation == "candidate":
             with tempfile.TemporaryDirectory() as directory:
                 scratch = Path(directory)

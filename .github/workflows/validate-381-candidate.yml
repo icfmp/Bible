@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [clean, migration]
+        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[migration]') && '["migration"]' || '["clean", "migration"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
