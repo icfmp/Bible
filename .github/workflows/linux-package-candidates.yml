@@ -109,7 +109,7 @@ jobs:
 
   rpm:
     runs-on: ubuntu-24.04
-    container: quay.io/fedora/fedora:44@sha256:2009bed0eea039875805c29710f9cdfb89bbd1bc68c2d7970ef12ffb0e85d0a4
+    container: quay.io/fedora/fedora:44@sha256:27aeac3935c2eb2649d7927563e637389a60b2b60d213348c00e0f933d10264a
     timeout-minutes: 30
     defaults:
       run:
@@ -145,7 +145,7 @@ jobs:
   rpm-install:
     needs: rpm
     runs-on: ubuntu-24.04
-    container: quay.io/fedora/fedora:44@sha256:2009bed0eea039875805c29710f9cdfb89bbd1bc68c2d7970ef12ffb0e85d0a4
+    container: quay.io/fedora/fedora:44@sha256:27aeac3935c2eb2649d7927563e637389a60b2b60d213348c00e0f933d10264a
     timeout-minutes: 10
     defaults:
       run:
@@ -175,7 +175,7 @@ jobs:
   appimage-fedora:
     needs: deb
     runs-on: ubuntu-24.04
-    container: quay.io/fedora/fedora:44@sha256:2009bed0eea039875805c29710f9cdfb89bbd1bc68c2d7970ef12ffb0e85d0a4
+    container: quay.io/fedora/fedora:44@sha256:27aeac3935c2eb2649d7927563e637389a60b2b60d213348c00e0f933d10264a
     timeout-minutes: 10
     defaults:
       run:
