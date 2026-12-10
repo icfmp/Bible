@@ -2,13 +2,10 @@
 set -euo pipefail
 
 app=io.github.icfmp.Bible
-mode=$1
-candidate=$2
 beta="$app//beta"
 stable="$app//stable"
 public=https://icfmp.github.io/Bible
 origin=bible-alpha
-test_origin=bible-381-local
 work="$RUNNER_TEMP/validate-381"
 evidence="$work/evidence"
 driver="$GITHUB_WORKSPACE/.github/audit-381/installed.py"
@@ -63,52 +60,24 @@ snapshot() {
     --env=GSK_RENDERER=cairo --env=GTK_A11Y=none --env=PYTHONPATH=/app/lib/bible-python \
     --command=python3 "$app_ref" - "$operation" < "$driver" \
     2>&1 | tee "$evidence/$label.log"
-  if [ "$operation" != read ]; then
-    sed -n 's/^AUDIT_DATA //p' "$evidence/$label.log" > "$evidence/$label.json"
-    test -s "$evidence/$label.json"
-  fi
+  sed -n 's/^AUDIT_DATA //p' "$evidence/$label.log" > "$evidence/$label.json"
+  test -s "$evidence/$label.json"
 }
 
-gpg_home="$work/test-key"
-repo="$work/local-remote"
-mkdir -m 700 "$gpg_home"
-gpg --homedir "$gpg_home" --batch --pinentry-mode loopback --passphrase '' \
-  --quick-generate-key 'Bible 381 disposable signing key <audit@example.invalid>' ed25519 sign 1d
-trap 'gpgconf --homedir "$gpg_home" --kill all' EXIT
-fingerprint=$(gpg --homedir "$gpg_home" --batch --with-colons --list-keys | awk -F: '$1=="fpr" {print $10}')
-gpg --homedir "$gpg_home" --batch --export "$fingerprint" > "$work/test-public-key.gpg"
-ostree --repo="$repo" init --mode=archive-z2
-ostree --repo="$work/imported" init --mode=archive-z2
-flatpak build-import-bundle "$work/imported" "$candidate/Bible-alpha.flatpak"
-source_ref="app/$app/x86_64/master"
-test "$(ostree --repo="$work/imported" refs)" = "$source_ref"
-flatpak build-commit-from --src-repo="$work/imported" --src-ref="$source_ref" \
-  --gpg-sign="$fingerprint" --gpg-homedir="$gpg_home" --no-update-summary \
-  "$repo" "app/$app/x86_64/stable"
-flatpak build-update-repo --gpg-sign="$fingerprint" --gpg-homedir="$gpg_home" "$repo"
-local_commit=$(ostree --repo="$repo" rev-parse "app/$app/x86_64/stable")
-flatpak remote-add --user --gpg-import="$work/test-public-key.gpg" "$test_origin" "file://$repo"
-verify_remote "$test_origin"
-
-install_candidate() {
-  acquire flatpak install --user --noninteractive "$test_origin" "$stable"
-  test "$(flatpak info --user --show-commit "$stable")" = "$local_commit"
-  test "$(flatpak info --user --show-origin "$stable")" = "$test_origin"
-  flatpak info --user "$stable" | tee "$evidence/local-stable.txt"
-  grep -Eq 'Version:[[:space:]]+1\.0\.0$' "$evidence/local-stable.txt"
-}
-
-if [ "$mode" = clean ]; then
-  install_candidate
-  launch "$stable"
-  download "$stable"
-  snapshot "$stable" read clean-offline
-  exit 0
-fi
-test "$mode" = migration
-
-curl -fsSLo "$work/Bible.flatpakref" "$public/beta/Bible.flatpakref"
-acquire flatpak install --user --noninteractive "$work/Bible.flatpakref"
+curl -fsSL --retry 2 "$public/stable/provenance.json" -o "$evidence/stable-provenance.json"
+stable_commit=$(python3 - "$evidence/stable-provenance.json" <<'PY'
+import json, os, sys
+with open(sys.argv[1]) as stream:
+    receipt = json.load(stream)
+assert receipt['source_commit'] == os.environ['AUDIT_SOURCE']
+assert receipt['ci_run'] == os.environ['AUDIT_BUILD_RUN']
+assert receipt['ref'] == 'app/io.github.icfmp.Bible/x86_64/stable'
+assert receipt['signing_fingerprint'] == '47A17230403EA4953745E6E020EB9FFCCECAFD8F'
+print(receipt['flatpak_commit'])
+PY
+)
+curl -fsSL --retry 2 "$public/beta/Bible.flatpakref" -o "$work/Bible-beta.flatpakref"
+acquire flatpak install --user --noninteractive "$work/Bible-beta.flatpakref"
 flatpak info --user "$beta" | tee "$evidence/installed-beta.txt"
 test "$(flatpak info --user --show-commit "$beta")" = "$AUDIT_BETA"
 test "$(flatpak info --user --show-origin "$beta")" = "$origin"
@@ -119,18 +88,24 @@ snapshot "$beta" seed baseline
 snapshot "$beta" check beta-reopen
 cmp "$evidence/baseline.json" "$evidence/beta-reopen.json"
 
-flatpak update --user --noninteractive "$beta" | tee "$evidence/automatic-update.txt"
+acquire flatpak update --user --noninteractive "$beta" | tee "$evidence/automatic-update.txt"
 test "$(flatpak info --user --show-commit "$beta")" = "$AUDIT_BETA"
 test "$(flatpak info --user --show-origin "$beta")" = "$origin"
 if flatpak info --user "$stable" >/dev/null 2>&1; then
   echo 'The beta update unexpectedly installed stable'; exit 1
 fi
-install_candidate
+curl -fsSL --retry 2 "$public/stable/Bible.flatpakref" -o "$work/Bible-stable.flatpakref"
+acquire flatpak install --user --noninteractive "$work/Bible-stable.flatpakref"
+test "$(flatpak info --user --show-commit "$stable")" = "$stable_commit"
+test "$(flatpak info --user --show-origin "$stable")" = "$origin"
+verify_remote "$origin"
+flatpak info --user "$stable" | tee "$evidence/public-stable.txt"
+grep -Eq 'Version:[[:space:]]+1\.0\.0$' "$evidence/public-stable.txt"
 flatpak make-current --user "$app" stable
 test "$(readlink "$FLATPAK_USER_DIR/app/$app/current")" = x86_64/stable
 grep -Fq -- '--branch=stable' "$FLATPAK_USER_DIR/exports/share/applications/$app.desktop"
-snapshot "$stable" candidate local-stable-reopen
-cmp "$evidence/baseline.json" "$evidence/local-stable-reopen.json"
+snapshot "$stable" check public-stable-reopen
+cmp "$evidence/baseline.json" "$evidence/public-stable-reopen.json"
 
 flatpak make-current --user "$app" beta
 flatpak uninstall --user --noninteractive "$stable"
@@ -141,4 +116,4 @@ test "$(flatpak info --user --show-origin "$beta")" = "$origin"
 flatpak info --user "$beta" | tee "$evidence/rollback-beta.txt"
 snapshot "$beta" check rollback-reopen
 cmp "$evidence/baseline.json" "$evidence/rollback-reopen.json"
-echo 'Origin and branch changed explicitly, then rolled back. All five profile categories matched.'
+echo 'Public signed beta-to-stable switch and rollback passed with all five profile categories preserved.'
