@@ -27,6 +27,13 @@ NATIVE_PACKAGES = {
     "snap": ("bible-study_amd64.snap", "snap"),
     "appimage": ("Bible-*-x86_64.AppImage", "AppImage"),
 }
+MACOS_INSTALL_NOTES = {
+    "adhoc": (
+        "Apple Silicon DMG with an ad-hoc signature. If macOS blocks the first launch, "
+        "choose [Open Anyway in Privacy & Security](https://support.apple.com/en-us/102445)."
+    ),
+    "notarized": "Apple Silicon DMG with Developer ID and Apple notarization.",
+}
 
 
 def checksum(path: Path) -> str:
@@ -52,15 +59,16 @@ def write_sources(archive: Path, files: dict[str, Path]) -> None:
                 shutil.copyfileobj(source, entry)
 
 
-def collect_macos(tag: str, source: str, *, notarized: bool) -> None:
+def collect_macos(tag: str, source: str, *, signing_mode: str) -> None:
     """Require matching Mac binary and source receipts before preparing attachments."""
     for directory in (BINARY, SOURCES):
         verify_artifact(directory, source)
     for name in ("BREW_RUNTIME.tsv", "BUILD_TOOLS.json"):
         assert (BINARY / name).read_bytes() == (SOURCES / name).read_bytes()
     mode = (BINARY / "SIGNING_MODE").read_text().strip()
-    assert mode in {"adhoc", "notarized"}
-    assert not notarized or mode == "notarized", "Stable macOS releases require notarization"
+    assert mode in MACOS_INSTALL_NOTES and mode == signing_mode, (
+        f"Expected macOS signing mode {signing_mode}, got {mode}"
+    )
     dmg = ASSETS / f"Bible-{tag}-macOS-arm64.dmg"
     archive = ASSETS / f"Bible-{tag}-macOS-arm64-sources.zip"
     shutil.copyfile(BINARY / "Bible-arm64-test.dmg", dmg)
@@ -162,7 +170,14 @@ def asset_names(tag: str) -> set[str]:
     }
 
 
-def draft(tag: str, source: str, channel: str, notes: str | None = None) -> dict:
+def draft(
+    tag: str,
+    source: str,
+    channel: str,
+    notes: str | None = None,
+    *,
+    macos_signing_mode: str = "adhoc",
+) -> dict:
     """Find or create the exact draft without replacing an existing release or tag."""
     refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}")
     if refs:
@@ -180,11 +195,7 @@ def draft(tag: str, source: str, channel: str, notes: str | None = None) -> dict
         assert notes and notes.strip(), "Review and provide the release notes before publishing"
         base_url = os.environ["BASE_URL"].rstrip("/")
         run_id = os.environ["GITHUB_RUN_ID"]
-        mac_label = (
-            "Apple Silicon DMG with Developer ID and Apple notarization."
-            if channel == "stable"
-            else "Apple Silicon test DMG with an ad-hoc signature. Apple notarization is pending."
-        )
+        mac_label = MACOS_INSTALL_NOTES[macos_signing_mode]
         body = notes.rstrip() + (
             f"\n\n## Installation and verification\n\n"
             f"- [Signed Flatpak ({channel})]({base_url}/{channel}/Bible.flatpakref)\n"
@@ -274,12 +285,19 @@ def main() -> None:
     if action == "publish":
         publish_verified(tag, source, channel)
         return
+    macos_signing_mode = os.environ.get("MACOS_SIGNING_MODE", "adhoc")
     ASSETS.mkdir(exist_ok=True)
-    collect_macos(tag, source, notarized=action == "stage" and channel == "stable")
+    collect_macos(tag, source, signing_mode=macos_signing_mode)
     collect_linux(tag, source)
     collect_windows(tag, source)
     if action == "stage":
-        release = draft(tag, source, channel, os.environ.get("RELEASE_NOTES"))
+        release = draft(
+            tag,
+            source,
+            channel,
+            os.environ.get("RELEASE_NOTES"),
+            macos_signing_mode=macos_signing_mode,
+        )
         missing = check_assets(release, tag, allow_missing=True)
         if missing:
             subprocess.run(

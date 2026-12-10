@@ -38,7 +38,7 @@ jobs:
           HAS_NOTARY_ACCOUNT: ${{ secrets.MACOS_NOTARY_APPLE_ID != '' && secrets.MACOS_NOTARY_PASSWORD != '' && secrets.MACOS_NOTARY_TEAM_ID != '' }}
         run: |
           if [[ "$HAS_CERTIFICATE" != true || "$HAS_NOTARY_ACCOUNT" != true ]]; then
-            echo 'Stable publication requires Developer ID and Apple notarization credentials.' >&2
+            echo 'The selected notarization mode requires Developer ID and Apple notarization credentials.' >&2
             exit 1
           fi
       - uses: actions/checkout@v6

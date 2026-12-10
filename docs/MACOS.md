@@ -1,7 +1,7 @@
-# Apple Silicon macOS test build
+# Apple Silicon macOS build
 
 The [package workflow](../.github/workflows/macos-package-candidate.yml)
-produces an ARM64 development DMG and a separate corresponding-source
+produces an ARM64 DMG and a separate corresponding-source
 artifact. Each run records the exact application source commit, Homebrew
 toolchain and runtime packages, minimum deployment version and SHA-256
 checksums. Check `MINIMUM_MACOS` in the binary artifact for that build.
@@ -10,7 +10,7 @@ Use the workflow's macOS version as the confirmed runtime.
 
 ## Try the candidate
 
-1. Download the DMG and its SHA-256 checksum from the GitHub beta release.
+1. Download the DMG and its SHA-256 checksum from the GitHub release.
    For an Actions build, extract the artifact ZIP to find the DMG and
    `SHA256SUMS`. Open the DMG and drag Bible into Applications.
 2. Launch Bible from Finder. In Library, download a translation. Open a
@@ -20,10 +20,9 @@ Use the workflow's macOS version as the confirmed runtime.
    macOS version, interface language and exact failure if anything differs.
    Export a test backup using Preferences if you can test the native chooser.
 
-The beta has an ad-hoc signature. macOS may ask for explicit approval of the
-downloaded app. Developer ID signing and Apple notarization are required for
-the stable macOS release.
-[Apple support for opening a trusted test app](https://support.apple.com/en-us/102445)
+The beta and stable DMGs have an ad-hoc signature by default. If macOS blocks
+the first launch of the downloaded app, open **System Settings → Privacy &
+Security** and choose **Open Anyway** for Bible. [Apple support for opening an app](https://support.apple.com/en-us/102445)
 
 The app's profile lives under
 `~/Library/Application Support/io.github.icfmp.Bible`. Move the app to
@@ -52,8 +51,9 @@ Finder and Gatekeeper behavior, file dialogs, visual assets, accessibility
 and upgrading across different builds. Dispatch the workflow on the exact
 release source and keep its corresponding-source archive with the DMG.
 
-For official distribution, pin a reviewed runtime set, verify the support
-floor on a clean Mac, sign the app and nested code with Developer ID and
-hardened runtime, notarize and staple the DMG, then test a quarantined
-download. Keep the matching corresponding-source artifact available.
+For distribution, pin a reviewed runtime set, verify the support floor on a
+clean Mac and keep the matching corresponding-source artifact available. The
+[release workflow](CANAL_ALPHA_FLATPAK.md#prepare-or-publish-a-version) can also
+sign stable DMGs with Developer ID and notarize and staple them. Test the
+downloaded DMG with Gatekeeper when reviewing either signing mode.
 [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)

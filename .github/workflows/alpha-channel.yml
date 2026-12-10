@@ -21,6 +21,10 @@ on:
         description: Publish after all checks pass
         type: boolean
         default: false
+      notarize_macos:
+        description: Use Developer ID and Apple notarization for a stable DMG
+        type: boolean
+        default: false
       release_notes:
         description: English release notes for a new public release
         type: string
@@ -43,6 +47,7 @@ jobs:
       channel: ${{ steps.select.outputs.channel }}
       source: ${{ steps.select.outputs.source }}
       version: ${{ steps.select.outputs.tag }}
+      macos_signing_mode: ${{ inputs.channel == 'stable' && inputs.notarize_macos && 'notarized' || 'adhoc' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -64,13 +69,13 @@ jobs:
       contents: read
     with:
       source: ${{ needs.select.outputs.source }}
-      notarize: ${{ needs.select.outputs.channel == 'stable' && inputs.publish }}
+      notarize: ${{ needs.select.outputs.macos_signing_mode == 'notarized' }}
     secrets:
-      MACOS_DEVELOPER_ID_P12: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_P12 || '' }}
-      MACOS_DEVELOPER_ID_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_DEVELOPER_ID_PASSWORD || '' }}
-      MACOS_NOTARY_APPLE_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_APPLE_ID || '' }}
-      MACOS_NOTARY_PASSWORD: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_PASSWORD || '' }}
-      MACOS_NOTARY_TEAM_ID: ${{ needs.select.outputs.channel == 'stable' && inputs.publish && secrets.MACOS_NOTARY_TEAM_ID || '' }}
+      MACOS_DEVELOPER_ID_P12: ${{ needs.select.outputs.macos_signing_mode == 'notarized' && secrets.MACOS_DEVELOPER_ID_P12 || '' }}
+      MACOS_DEVELOPER_ID_PASSWORD: ${{ needs.select.outputs.macos_signing_mode == 'notarized' && secrets.MACOS_DEVELOPER_ID_PASSWORD || '' }}
+      MACOS_NOTARY_APPLE_ID: ${{ needs.select.outputs.macos_signing_mode == 'notarized' && secrets.MACOS_NOTARY_APPLE_ID || '' }}
+      MACOS_NOTARY_PASSWORD: ${{ needs.select.outputs.macos_signing_mode == 'notarized' && secrets.MACOS_NOTARY_PASSWORD || '' }}
+      MACOS_NOTARY_TEAM_ID: ${{ needs.select.outputs.macos_signing_mode == 'notarized' && secrets.MACOS_NOTARY_TEAM_ID || '' }}
   linux:
     needs: select
     if: needs.select.outputs.channel != 'nightly'
@@ -101,6 +106,7 @@ jobs:
       CHANNEL: ${{ needs.select.outputs.channel }}
       EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
       VERSION: ${{ needs.select.outputs.version }}
+      MACOS_SIGNING_MODE: ${{ needs.select.outputs.macos_signing_mode }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -172,6 +178,7 @@ jobs:
       CHANNEL: ${{ needs.select.outputs.channel }}
       EXPECTED_SOURCE: ${{ needs.select.outputs.source }}
       VERSION: ${{ needs.select.outputs.version }}
+      MACOS_SIGNING_MODE: ${{ needs.select.outputs.macos_signing_mode }}
     steps:
       - uses: actions/checkout@v6
         with:
