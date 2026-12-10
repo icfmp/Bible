@@ -16,35 +16,35 @@ Bible is designed to make reading and studying Scripture feel natural, focused a
 - Customize typography, colors and fullscreen reading.
 - Available in ten interface languages. [Translation status](po/README.md)
 
-**Beta software.** No Bible translation is bundled, and each resource has its own terms of use.
+Choose translations and study resources from the Library. Each resource has its own terms of use.
 
 ## Downloads
 
 | Platform | Packages |
 | --- | --- |
-| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/beta/Bible.flatpakref) |
-| macOS 15 or later, Apple Silicon | [Download the beta DMG](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.3/Bible-0.1.0-beta.3-macOS-arm64.dmg) |
-| Windows 11 x86-64 | [Download the beta installer](https://github.com/icfmp/Bible/releases/download/0.1.0-beta.3/Bible-0.1.0-beta.3-Windows-x86_64.exe) |
+| Linux x86-64 | [Signed Flatpak](https://icfmp.github.io/Bible/stable/Bible.flatpakref) |
+| macOS 15 or later, Apple Silicon | [Download the DMG](https://github.com/icfmp/Bible/releases/download/1.0.0/Bible-1.0.0-macOS-arm64.dmg) |
+| Windows 11 x86-64 | [Download the installer](https://github.com/icfmp/Bible/releases/download/1.0.0/Bible-1.0.0-Windows-x86_64.exe) |
 
 See the [download page](https://icfmp.github.io/Bible/#downloads) and [release notes and checksums](https://github.com/icfmp/Bible/releases).
 
-### Install the beta
+### Install the stable Flatpak
 
-With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/beta/Bible.flatpakref) in your software manager, or run:
+With [Flatpak](https://flatpak.org/setup/) installed, open [**Install Bible**](https://icfmp.github.io/Bible/stable/Bible.flatpakref) in your software manager, or run:
 
 ```sh
-flatpak install https://icfmp.github.io/Bible/beta/Bible.flatpakref
-flatpak run io.github.icfmp.Bible//beta
+flatpak install https://icfmp.github.io/Bible/stable/Bible.flatpakref
+flatpak run io.github.icfmp.Bible//stable
 ```
 
-The beta comes from the project's signed repository on GitHub Pages. Existing `alpha` installs remain available. Install the `beta` branch to receive numbered beta updates. Bible's GNOME runtime comes from Flathub.
+Bible comes from the project's signed repository on GitHub Pages. Existing `beta` and `alpha` installations update on their own branches. Install `stable` explicitly to move to the stable channel. Bible's GNOME runtime comes from Flathub.
 
 ### Update
 
 Use your software manager or:
 
 ```sh
-flatpak update io.github.icfmp.Bible//beta
+flatpak update io.github.icfmp.Bible//stable
 ```
 
 Automatic updates depend on your software manager's settings. For older standalone bundles, see the [Flatpak migration guide](docs/CANAL_ALPHA_FLATPAK.md#passage-depuis-un-ancien-bundle).
@@ -61,7 +61,7 @@ Automatic updates depend on your software manager's settings. For older standalo
 [Report a bug](https://github.com/icfmp/Bible/issues/new) with the steps to reproduce it, your Linux distribution, a screenshot if useful, and the installed build:
 
 ```sh
-flatpak info io.github.icfmp.Bible//beta
+flatpak info io.github.icfmp.Bible//stable
 ```
 
 ## Run from source
